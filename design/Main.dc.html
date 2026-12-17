@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Bloom home</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#5B2A86;text-decoration:none}a:hover{color:#3E1A5E}
+button{font-family:inherit}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}}
+@keyframes pop{from{opacity:0;transform:scale(.8)}}
+@keyframes spinin{from{transform:rotate(-200deg)}}
+@keyframes pulse{50%{transform:scale(1.4);opacity:.5}}
+@keyframes bob{50%{transform:translateY(-6px)}}
+@keyframes beat{0%,40%,100%{transform:scale(1)}20%{transform:scale(1.18)}}
+.rise{animation:rise .55s cubic-bezier(.2,.8,.2,1) both}.pop{animation:pop .45s cubic-bezier(.3,1.5,.5,1) both}
+.stagger>*{animation:rise .55s cubic-bezier(.2,.8,.2,1) both}
+.stagger>*:nth-child(2){animation-delay:.06s}.stagger>*:nth-child(3){animation-delay:.12s}.stagger>*:nth-child(4){animation-delay:.18s}.stagger>*:nth-child(5){animation-delay:.24s}.stagger>*:nth-child(6){animation-delay:.3s}.stagger>*:nth-child(n+7){animation-delay:.36s}
+.pulse{animation:pulse 1.6s ease-in-out infinite}.bob{animation:bob 2.6s ease-in-out infinite}.beat{animation:beat 1.4s ease-in-out infinite}.spinin{animation:spinin 1s cubic-bezier(.2,.8,.2,1) both}
+button,a{transition:transform .15s,background .25s,color .25s,box-shadow .25s}button:active,a:active{transform:scale(.96)}
+.dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#8C7BA0;animation:bob 1s ease-in-out infinite}.dot:nth-child(2){animation-delay:.15s}.dot:nth-child(3){animation-delay:.3s}
+@media (prefers-reduced-motion: reduce){*,*>*{animation:none!important;transition:none!important}}
+
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #F7F4FA; font-family: 'Plus Jakarta Sans', sans-serif; color: #241B2F; display: flex; flex-direction: column; padding: 28px 20px 28px; gap: 20px; overflow: hidden">
+  <div style="display: flex; justify-content: space-between; align-items: center">
+    <div>
+      <div style="font-size: 14px; color: #6B5F78">Good evening,</div>
+      <h1 style="margin: 2px 0 0; font-size: 26px; font-weight: 800; letter-spacing: -0.5px">Amara</h1>
+    </div>
+    <div style="display: flex; gap: 8px; align-items: center">
+      <a href="Disguise.dc.html" aria-label="Privacy and disguise mode" class="pop" style="width: 44px; height: 44px; border-radius: 14px; background: #fff; display: flex; align-items: center; justify-content: center; box-shadow: 0 1px 3px rgba(36,27,47,.08)">
+        <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#5B2A86" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+      </a>
+      <a href="SOS.dc.html" class="pop" style="min-height: 44px; padding: 0 16px; border-radius: 22px; background: #C2392A; color: #fff; font-weight: 800; font-size: 15px; letter-spacing: 1px; display: flex; align-items: center; gap: 6px; box-shadow: 0 6px 14px rgba(194,57,42,.3)"><span class="pulse" style="width: 8px; height: 8px; border-radius: 50%; background: #fff; display: inline-block"></span>SOS</a>
+    </div>
+  </div>
+
+  <div class="rise" style="background: #5B2A86; color: #fff; border-radius: 22px; padding: 14px 16px; display: flex; gap: 14px; align-items: center">
+    <div class="spinin" style="width: 58px; height: 58px; flex: none; border-radius: 50%; border: 5px solid rgba(255,255,255,.25); border-top-color: #FFB59E; border-right-color: #FFB59E; box-sizing: border-box; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 18px">22</div>
+    <div style="flex: 1">
+      <div style="font-size: 11px; text-transform: uppercase; letter-spacing: 1px; color: #E6D9F2">Week 22 · 2nd trimester</div>
+      <div style="font-size: 16px; font-weight: 700; margin-top: 3px">Baby is the size of a papaya</div>
+      <div style="font-size: 12px; color: #E6D9F2; margin-top: 3px">126 days to go</div>
+    </div>
+  </div>
+
+  <nav aria-label="Bloom menu" class="stagger" style="flex: 1; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: repeat(3, minmax(0, 1fr)); gap: 12px 10px">
+    <sc-for list="{{apps}}" as="t" hint-placeholder-count="9">
+      <a href="{{t.href}}" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; color: #241B2F; border-radius: 20px">
+        <div style="width: 78px; height: 78px; border-radius: 24px; background: {{t.bg}}; display: flex; align-items: center; justify-content: center; position: relative; box-shadow: 0 6px 14px rgba(36,27,47,.12)">
+          <svg aria-hidden="true" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="{{t.d}}"></path></svg>
+          <sc-if value="{{t.hasBadge}}" hint-placeholder-val="{{false}}">
+            <span class="pop" style="position: absolute; top: -6px; right: -6px; min-width: 24px; height: 24px; box-sizing: border-box; padding: 0 6px; border-radius: 12px; background: #D9573E; border: 2px solid #F7F4FA; color: #fff; font-size: 12px; font-weight: 800; display: flex; align-items: center; justify-content: center">{{t.badge}}</span>
+          </sc-if>
+        </div>
+        <span style="font-size: 13px; font-weight: 700; text-align: center; line-height: 1.25">{{t.label}}</span>
+      </a>
+    </sc-for>
+  </nav>
+
+  <a href="Care.dc.html" class="rise" style="min-height: 60px; border-radius: 20px; background: #FFE9E2; display: flex; align-items: center; gap: 12px; padding: 0 16px; color: #241B2F">
+    <svg class="beat" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#B23F28" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8z"></path></svg>
+    <span style="flex: 1; font-weight: 700; font-size: 15px">Talk to someone now</span>
+    <span style="font-size: 12px; font-weight: 700; color: #2E7D5B"><span class="pulse" style="display: inline-block">●</span> 3 online</span>
+  </a>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const apps = [
+      ['My circle', 'Circle.dc.html', '#5B2A86', 18, 'M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z'],
+      ['C-section mamas', 'Circle.dc.html', '#2E7D5B', 6, 'M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8z'],
+      ['Guides', 'Guides.dc.html', '#B85F1F', 0, 'M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5zM4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5'],
+      ['Doctor', 'Care.dc.html', '#C2462F', 0, 'M4.8 2.3A.3.3 0 1 0 5 2H4a2 2 0 0 0-2 2v5a6 6 0 0 0 12 0V4a2 2 0 0 0-2-2h-1a.2.2 0 1 0 .3.3M8 15v1a6 6 0 0 0 12 0v-4M20 8a2 2 0 1 1 0 4 2 2 0 0 1 0-4z'],
+      ['Therapist', 'Care.dc.html', '#7A4FB5', 0, 'M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zM8 14s1.5 2 4 2 4-2 4-2M9 9h.01M15 9h.01'],
+      ['Volunteers', 'Volunteer.dc.html', '#2F6FAE', 0, 'M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 3a4 4 0 1 1 0 8 4 4 0 0 1 0-8zM22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8'],
+      ['Share & Donate', 'Donate.dc.html', '#A83A62', 2, 'M20 12v10H4V12M2 7h20v5H2zM12 22V7M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7zM12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z'],
+      ['Kicks & contractions', 'Tracker.dc.html', '#3B7B7C', 0, 'M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zM12 6v6l4 2'],
+      ['Safe Vault', 'Vault.dc.html', '#241B2F', 0, 'M6 11h12a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2zM8 11V7a4 4 0 0 1 8 0v4']
+    ].map(([label, href, bg, badge, d]) => ({ label, href, bg, badge, d, hasBadge: badge > 0 }));
+    return { apps };
+  }
+}
+</script>
+</body>
+</html>

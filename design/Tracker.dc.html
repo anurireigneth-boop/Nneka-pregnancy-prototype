@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Kick counter and contraction timer</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#5B2A86;text-decoration:none}a:hover{color:#3E1A5E}
+button{font-family:inherit}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}}
+@keyframes pop{from{opacity:0;transform:scale(.8)}}
+@keyframes spinin{from{transform:rotate(-200deg)}}
+@keyframes pulse{50%{transform:scale(1.4);opacity:.5}}
+@keyframes bob{50%{transform:translateY(-6px)}}
+@keyframes beat{0%,40%,100%{transform:scale(1)}20%{transform:scale(1.18)}}
+.rise{animation:rise .55s cubic-bezier(.2,.8,.2,1) both}.pop{animation:pop .45s cubic-bezier(.3,1.5,.5,1) both}
+.stagger>*{animation:rise .55s cubic-bezier(.2,.8,.2,1) both}
+.stagger>*:nth-child(2){animation-delay:.06s}.stagger>*:nth-child(3){animation-delay:.12s}.stagger>*:nth-child(4){animation-delay:.18s}.stagger>*:nth-child(5){animation-delay:.24s}.stagger>*:nth-child(6){animation-delay:.3s}.stagger>*:nth-child(n+7){animation-delay:.36s}
+.pulse{animation:pulse 1.6s ease-in-out infinite}.bob{animation:bob 2.6s ease-in-out infinite}.beat{animation:beat 1.4s ease-in-out infinite}.spinin{animation:spinin 1s cubic-bezier(.2,.8,.2,1) both}
+button,a{transition:transform .15s,background .25s,color .25s,box-shadow .25s}button:active,a:active{transform:scale(.96)}
+.dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#8C7BA0;animation:bob 1s ease-in-out infinite}.dot:nth-child(2){animation-delay:.15s}.dot:nth-child(3){animation-delay:.3s}
+@media (prefers-reduced-motion: reduce){*,*>*{animation:none!important;transition:none!important}}
+
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #F7F4FA; font-family: 'Plus Jakarta Sans', sans-serif; color: #241B2F; display: flex; flex-direction: column; overflow: hidden">
+  <div style="flex: 1; overflow-y: auto; padding: 24px 20px 24px; display: flex; flex-direction: column; gap: 16px">
+    <div style="display: flex; align-items: center; gap: 10px">
+      <a href="Main.dc.html" aria-label="Back" style="width: 44px; height: 44px; flex: none; display: flex; align-items: center; justify-content: center; border-radius: 12px; background: #fff">
+        <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#241B2F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"></path></svg>
+      </a>
+      <h1 style="margin: 0; font-size: 24px; font-weight: 800">Trackers</h1>
+    </div>
+    <div role="tablist" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; background: #EDE6F3; padding: 4px; border-radius: 14px">
+      <sc-for list="{{tabs}}" as="t" hint-placeholder-count="2">
+        <button role="tab" onClick="{{t.pick}}" style="{{t.style}}">{{t.label}}</button>
+      </sc-for>
+    </div>
+
+    <sc-if value="{{showKicks}}" hint-placeholder-val="{{true}}">
+      <div style="display: flex; flex-direction: column; align-items: center; gap: 16px">
+        <div style="font-size: 14px; color: #6B5F78; text-align: center">Tap each time you feel baby move.</div>
+        <button onClick="{{kick}}" aria-label="Count a kick" style="width: 220px; height: 220px; border-radius: 50%; border: 0; background: #5B2A86; color: #fff; cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; box-shadow: 0 0 0 14px #EDE6F3, 0 16px 34px rgba(91,42,134,.35)">
+          <span class="pop" style="font-size: 64px; font-weight: 800; line-height: 1">{{kicks}}</span>
+          <span style="font-size: 14px; color: #E6D9F2; font-weight: 600">of 10 kicks</span>
+        </button>
+        <div style="width: 100%; height: 10px; background: #EDE6F3; border-radius: 5px; overflow: hidden"><div style="height: 100%; width: {{kickPct}}; background: #D9573E; border-radius: 5px; transition: width .4s cubic-bezier(.2,.8,.2,1)"></div></div>
+        <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; width: 100%">
+          <div style="background: #fff; border-radius: 16px; padding: 12px 14px"><div style="font-size: 12px; color: #6B5F78">Session started</div><div style="font-size: 18px; font-weight: 800; margin-top: 2px">9:12 pm</div></div>
+          <div style="background: #fff; border-radius: 16px; padding: 12px 14px"><div style="font-size: 12px; color: #6B5F78">Yesterday</div><div style="font-size: 18px; font-weight: 800; margin-top: 2px">10 in 38 min</div></div>
+        </div>
+        <button onClick="{{resetKicks}}" style="min-height: 44px; border: 0; background: transparent; color: #5B2A86; font-weight: 700; font-size: 14px; cursor: pointer">Start a new session</button>
+        <div style="background: #FFE9E2; border-radius: 16px; padding: 14px; font-size: 13px; line-height: 1.5; color: #5A2A1E; width: 100%; box-sizing: border-box">If baby is moving less than usual, call your midwife or hospital straight away. Don't wait until the next day.</div>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{showContractions}}" hint-placeholder-val="{{false}}">
+      <div style="display: flex; flex-direction: column; gap: 14px">
+        <div style="background: #241B2F; color: #fff; border-radius: 22px; padding: 20px; display: flex; flex-direction: column; align-items: center; gap: 12px">
+          <div style="font-size: 13px; color: #C9BCD8">{{timerLabel}}</div>
+          <div style="font-size: 54px; font-weight: 800; font-variant-numeric: tabular-nums; line-height: 1">{{clock}}</div>
+          <button onClick="{{toggle}}" style="{{btnStyle}}">{{btnLabel}}</button>
+        </div>
+        <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px">
+          <div style="background: #fff; border-radius: 16px; padding: 12px 14px"><div style="font-size: 12px; color: #6B5F78">Avg. length</div><div style="font-size: 18px; font-weight: 800; margin-top: 2px">{{avgLen}}</div></div>
+          <div style="background: #fff; border-radius: 16px; padding: 12px 14px"><div style="font-size: 12px; color: #6B5F78">Avg. apart</div><div style="font-size: 18px; font-weight: 800; margin-top: 2px">{{avgGap}}</div></div>
+        </div>
+        <h2 style="margin: 4px 0 0; font-size: 16px; font-weight: 700">History</h2>
+        <div class="stagger" style="display: flex; flex-direction: column; gap: 8px">
+          <sc-for list="{{log}}" as="l" hint-placeholder-count="3">
+            <div style="background: #fff; border-radius: 14px; padding: 12px 14px; display: flex; justify-content: space-between; font-size: 14px">
+              <span style="font-weight: 700">{{l.at}}</span><span style="color: #4A3F57">lasted {{l.len}}</span><span style="color: #6B5F78">{{l.gap}}</span>
+            </div>
+          </sc-for>
+        </div>
+        <div style="background: #FFE9E2; border-radius: 16px; padding: 14px; font-size: 13px; line-height: 1.5; color: #5A2A1E">Call your midwife when contractions come about every 5 minutes, last about 1 minute, for an hour, or sooner if she told you to. Go in straight away if your waters break or you're bleeding.</div>
+      </div>
+    </sc-if>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(p) {
+    super(p);
+    this.state = { tab: 0, kicks: 6, running: false, start: 0, now: 0,
+      log: [{ t: 21 * 3600 + 40 * 60, len: 52 }, { t: 21 * 3600 + 47 * 60, len: 48 }, { t: 21 * 3600 + 53 * 60 + 30, len: 61 }] };
+  }
+  componentDidMount() { this.iv = setInterval(() => { if (this.state.running) this.setState({ now: Date.now() }); }, 250); }
+  componentWillUnmount() { clearInterval(this.iv); }
+  renderVals() {
+    const st = this.state;
+    const on = 'min-height: 44px; border: 0; border-radius: 10px; background: #fff; color: #5B2A86; font-weight: 700; font-size: 14px; cursor: pointer; box-shadow: 0 1px 3px rgba(36,27,47,.1)';
+    const off = 'min-height: 44px; border: 0; border-radius: 10px; background: transparent; color: #5E526B; font-weight: 600; font-size: 14px; cursor: pointer';
+    const tabs = ['Kick counter', 'Contractions'].map((label, i) => ({ label, style: st.tab === i ? on : off, pick: () => this.setState({ tab: i }) }));
+    const pad = (n) => (n < 10 ? '0' : '') + n;
+    const secs = st.running ? Math.floor((st.now - st.start) / 1000) : 0;
+    const fmtDur = (s) => Math.floor(s / 60) + ':' + pad(s % 60);
+    const fmtTime = (t) => { const h = Math.floor(t / 3600) % 24, m = Math.floor(t / 60) % 60; return ((h % 12) || 12) + ':' + pad(m) + (h >= 12 ? ' pm' : ' am'); };
+    const L = st.log;
+    const gaps = L.slice(1).map((x, i) => x.t - L[i].t);
+    const avgLen = Math.round(L.reduce((a, x) => a + x.len, 0) / L.length);
+    const avgGap = gaps.length ? Math.round(gaps.reduce((a, b) => a + b, 0) / gaps.length) : 0;
+    const log = L.map((x, i) => ({ at: fmtTime(x.t), len: x.len + 's', gap: i ? fmtDur(x.t - L[i - 1].t) + ' apart' : 'first' })).reverse();
+    return {
+      tabs, showKicks: st.tab === 0, showContractions: st.tab === 1,
+      kicks: st.kicks, kickPct: Math.min(100, st.kicks * 10) + '%',
+      kick: () => this.setState({ kicks: Math.min(10, st.kicks + 1) }),
+      resetKicks: () => this.setState({ kicks: 0 }),
+      clock: fmtDur(secs),
+      timerLabel: st.running ? 'Contraction in progress' : 'Tap start when a contraction begins',
+      btnLabel: st.running ? 'Stop' : 'Start',
+      btnStyle: 'min-height: 52px; min-width: 180px; border: 0; border-radius: 26px; font-size: 16px; font-weight: 800; cursor: pointer; ' + (st.running ? 'background: #D9573E; color: #fff' : 'background: #FFB59E; color: #2A1A16'),
+      toggle: () => {
+        if (!st.running) { const n = Date.now(); this.setState({ running: true, start: n, now: n }); return; }
+        const last = L[L.length - 1];
+        const len = Math.max(1, secs);
+        const t = last.t + Math.max(60, Math.round(avgGap || 360));
+        this.setState({ running: false, log: L.concat({ t, len }) });
+      },
+      avgLen: avgLen + ' sec', avgGap: fmtDur(avgGap) + ' min',
+      log
+    };
+  }
+}
+</script>
+</body>
+</html>

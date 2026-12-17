@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Share and donate</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#5B2A86;text-decoration:none}a:hover{color:#3E1A5E}
+button{font-family:inherit}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}}
+@keyframes pop{from{opacity:0;transform:scale(.8)}}
+@keyframes spinin{from{transform:rotate(-200deg)}}
+@keyframes pulse{50%{transform:scale(1.4);opacity:.5}}
+@keyframes bob{50%{transform:translateY(-6px)}}
+@keyframes beat{0%,40%,100%{transform:scale(1)}20%{transform:scale(1.18)}}
+.rise{animation:rise .55s cubic-bezier(.2,.8,.2,1) both}.pop{animation:pop .45s cubic-bezier(.3,1.5,.5,1) both}
+.stagger>*{animation:rise .55s cubic-bezier(.2,.8,.2,1) both}
+.stagger>*:nth-child(2){animation-delay:.06s}.stagger>*:nth-child(3){animation-delay:.12s}.stagger>*:nth-child(4){animation-delay:.18s}.stagger>*:nth-child(5){animation-delay:.24s}.stagger>*:nth-child(6){animation-delay:.3s}.stagger>*:nth-child(n+7){animation-delay:.36s}
+.pulse{animation:pulse 1.6s ease-in-out infinite}.bob{animation:bob 2.6s ease-in-out infinite}.beat{animation:beat 1.4s ease-in-out infinite}.spinin{animation:spinin 1s cubic-bezier(.2,.8,.2,1) both}
+button,a{transition:transform .15s,background .25s,color .25s,box-shadow .25s}button:active,a:active{transform:scale(.96)}
+.dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#8C7BA0;animation:bob 1s ease-in-out infinite}.dot:nth-child(2){animation-delay:.15s}.dot:nth-child(3){animation-delay:.3s}
+@media (prefers-reduced-motion: reduce){*,*>*{animation:none!important;transition:none!important}}
+
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #F7F4FA; font-family: 'Plus Jakarta Sans', sans-serif; color: #241B2F; display: flex; flex-direction: column; overflow: hidden; position: relative">
+  <div class="stagger" style="flex: 1; overflow-y: auto; padding: 24px 20px 96px; display: flex; flex-direction: column; gap: 16px">
+    <div style="display: flex; align-items: center; gap: 10px">
+      <a href="Main.dc.html" aria-label="Back" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; border-radius: 12px; background: #fff">
+        <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#241B2F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"></path></svg>
+      </a>
+      <div style="flex: 1">
+        <h1 style="margin: 0; font-size: 24px; font-weight: 800">Share &amp; Donate</h1>
+        <div style="font-size: 12px; color: #6B5F78">Free items from mums near you</div>
+      </div>
+    </div>
+
+    <div style="display: flex; gap: 8px; flex-wrap: wrap">
+      <sc-for list="{{cats}}" as="c" hint-placeholder-count="5">
+        <button onClick="{{c.pick}}" style="{{c.style}}">{{c.label}}</button>
+      </sc-for>
+    </div>
+
+    <div class="stagger" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px">
+      <sc-for list="{{items}}" as="it" hint-placeholder-count="4">
+        <div style="background: #fff; border-radius: 18px; overflow: hidden; display: flex; flex-direction: column">
+          <div style="height: 110px; background: {{it.tint}}; position: relative; display: flex; align-items: center; justify-content: center">
+            <svg aria-hidden="true" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#5B2A86" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20.4 6.6L16 4a4 4 0 0 1-8 0L3.6 6.6a1 1 0 0 0-.5 1.2l1 3a1 1 0 0 0 1.2.6L7 11v9a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1v-9l1.7.4a1 1 0 0 0 1.2-.6l1-3a1 1 0 0 0-.5-1.2z"></path></svg>
+            <span style="position: absolute; left: 8px; top: 8px; font-size: 11px; font-weight: 800; background: #2E7D5B; color: #fff; border-radius: 8px; padding: 3px 8px">FREE</span>
+          </div>
+          <div style="padding: 10px 12px 12px; display: flex; flex-direction: column; gap: 4px">
+            <div style="font-weight: 700; font-size: 14px; line-height: 1.3">{{it.name}}</div>
+            <div style="font-size: 12px; color: #6B5F78">{{it.meta}}</div>
+            <button style="margin-top: 6px; min-height: 40px; border: 0; border-radius: 12px; background: #EDE6F3; color: #5B2A86; font-size: 13px; font-weight: 700; cursor: pointer">Request</button>
+          </div>
+        </div>
+      </sc-for>
+    </div>
+
+    <div style="background: #E3F1EC; border-radius: 16px; padding: 14px; font-size: 13px; line-height: 1.5; color: #1F4D3A">
+      <strong>Stay safe:</strong> your address is never shown. Arrange pickup in chat and meet at a public place or a Bloom partner clinic.
+    </div>
+  </div>
+
+  <button class="bob" style="position: absolute; left: 20px; right: 20px; bottom: 24px; min-height: 54px; border: 0; border-radius: 18px; background: #5B2A86; color: #fff; font-size: 16px; font-weight: 800; display: flex; align-items: center; justify-content: center; gap: 8px; cursor: pointer; box-shadow: 0 8px 20px rgba(91,42,134,.3)">
+    <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"></path></svg>
+    List an item to donate
+  </button>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { cat: 'All' }; }
+  renderVals() {
+    const all = [
+      { name: 'Maternity dresses (3)', meta: 'Size M · Lekki · 1 km', cat: 'Maternity', tint: '#FFE9E2' },
+      { name: 'Newborn onesies bundle', meta: '0–3 months · Yaba', cat: 'Baby clothes', tint: '#EDE6F3' },
+      { name: 'Baby stroller', meta: 'Good condition · Ikeja', cat: 'Gear', tint: '#E3F1EC' },
+      { name: 'Nursing bras (2)', meta: 'Size 36C · Surulere', cat: 'Maternity', tint: '#FFE9E2' },
+      { name: 'Baby carrier wrap', meta: 'Like new · Ajah', cat: 'Gear', tint: '#E3F1EC' },
+      { name: 'Unopened diapers', meta: 'Size 1 · 2 packs · Yaba', cat: 'Essentials', tint: '#EDE6F3' }
+    ];
+    const labels = ['All', 'Maternity', 'Baby clothes', 'Gear', 'Essentials'];
+    const on = 'min-height: 40px; border: 0; border-radius: 999px; padding: 0 14px; background: #5B2A86; color: #fff; font-size: 13px; font-weight: 700; cursor: pointer';
+    const off = 'min-height: 40px; border: 0; border-radius: 999px; padding: 0 14px; background: #EDE6F3; color: #5B2A86; font-size: 13px; font-weight: 600; cursor: pointer';
+    return {
+      cats: labels.map((label) => ({ label, style: this.state.cat === label ? on : off, pick: () => this.setState({ cat: label }) })),
+      items: this.state.cat === 'All' ? all : all.filter((i) => i.cat === this.state.cat)
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Trimester chat room</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#5B2A86;text-decoration:none}a:hover{color:#3E1A5E}
+button,input{font-family:inherit}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}}
+@keyframes pop{from{opacity:0;transform:scale(.8)}}
+@keyframes spinin{from{transform:rotate(-200deg)}}
+@keyframes pulse{50%{transform:scale(1.4);opacity:.5}}
+@keyframes bob{50%{transform:translateY(-6px)}}
+@keyframes beat{0%,40%,100%{transform:scale(1)}20%{transform:scale(1.18)}}
+.rise{animation:rise .55s cubic-bezier(.2,.8,.2,1) both}.pop{animation:pop .45s cubic-bezier(.3,1.5,.5,1) both}
+.stagger>*{animation:rise .55s cubic-bezier(.2,.8,.2,1) both}
+.stagger>*:nth-child(2){animation-delay:.06s}.stagger>*:nth-child(3){animation-delay:.12s}.stagger>*:nth-child(4){animation-delay:.18s}.stagger>*:nth-child(5){animation-delay:.24s}.stagger>*:nth-child(6){animation-delay:.3s}.stagger>*:nth-child(n+7){animation-delay:.36s}
+.pulse{animation:pulse 1.6s ease-in-out infinite}.bob{animation:bob 2.6s ease-in-out infinite}.beat{animation:beat 1.4s ease-in-out infinite}.spinin{animation:spinin 1s cubic-bezier(.2,.8,.2,1) both}
+button,a{transition:transform .15s,background .25s,color .25s,box-shadow .25s}button:active,a:active{transform:scale(.96)}
+.dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#8C7BA0;animation:bob 1s ease-in-out infinite}.dot:nth-child(2){animation-delay:.15s}.dot:nth-child(3){animation-delay:.3s}
+@media (prefers-reduced-motion: reduce){*,*>*{animation:none!important;transition:none!important}}
+
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #F7F4FA; font-family: 'Plus Jakarta Sans', sans-serif; color: #241B2F; display: flex; flex-direction: column; overflow: hidden">
+  <header style="background: #fff; padding: 22px 16px 12px; border-bottom: 1px solid #ECE6F1; display: flex; flex-direction: column; gap: 10px">
+    <div style="display: flex; align-items: center; gap: 10px">
+      <a href="Main.dc.html" aria-label="Back" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; border-radius: 12px; background: #F7F4FA">
+        <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#241B2F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"></path></svg>
+      </a>
+      <div style="flex: 1; min-width: 0">
+        <h1 style="margin: 0; font-size: 18px; font-weight: 800">Week 20–24 mamas</h1>
+        <div style="font-size: 12px; color: #2E7D5B; font-weight: 600"><span class="pulse" style="display: inline-block">●</span> 22 talking now · 2nd trimester</div>
+      </div>
+      <button aria-label="Room info" style="width: 44px; height: 44px; border: 0; border-radius: 12px; background: #F7F4FA; display: flex; align-items: center; justify-content: center; cursor: pointer">
+        <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#241B2F" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"></circle><path d="M12 11v5M12 8h.01"></path></svg>
+      </button>
+    </div>
+    <div style="display: flex; gap: 8px; overflow: hidden">
+      <span style="font-size: 12px; font-weight: 700; background: #5B2A86; color: #fff; border-radius: 999px; padding: 6px 12px">All</span>
+      <span style="font-size: 12px; font-weight: 600; background: #EDE6F3; color: #5B2A86; border-radius: 999px; padding: 6px 12px">Kicks</span>
+      <span style="font-size: 12px; font-weight: 600; background: #EDE6F3; color: #5B2A86; border-radius: 999px; padding: 6px 12px">Sleep</span>
+      <span style="font-size: 12px; font-weight: 600; background: #EDE6F3; color: #5B2A86; border-radius: 999px; padding: 6px 12px">Feelings</span>
+    </div>
+  </header>
+
+  <div class="stagger" style="flex: 1; overflow-y: auto; padding: 16px; display: flex; flex-direction: column; gap: 14px">
+    <div style="align-self: center; font-size: 12px; color: #6B5F78; background: #EDE6F3; border-radius: 999px; padding: 4px 12px">Moderated by a midwife · Be kind</div>
+    <sc-for list="{{msgs}}" as="m" hint-placeholder-count="4">
+      <sc-if value="{{m.mine}}" hint-placeholder-val="{{false}}">
+        <div style="align-self: flex-end; max-width: 78%; background: #5B2A86; color: #fff; border-radius: 18px 18px 4px 18px; padding: 10px 14px; font-size: 14px; line-height: 1.45">{{m.text}}</div>
+      </sc-if>
+      <sc-if value="{{m.other}}" hint-placeholder-val="{{true}}">
+        <div style="display: flex; gap: 8px; align-items: flex-end; max-width: 86%">
+          <div style="width: 32px; height: 32px; flex: none; border-radius: 50%; background: {{m.tint}}; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 800; color: #5B2A86">{{m.initial}}</div>
+          <div style="background: #fff; border-radius: 18px 18px 18px 4px; padding: 10px 14px">
+            <div style="font-size: 12px; font-weight: 700; color: #5B2A86">{{m.who}}</div>
+            <div style="font-size: 14px; line-height: 1.45; margin-top: 2px">{{m.text}}</div>
+          </div>
+        </div>
+      </sc-if>
+    </sc-for>
+    <div style="display: flex; align-items: center; gap: 8px; font-size: 12px; color: #6B5F78"><span style="background: #fff; border-radius: 14px; padding: 10px 12px; display: flex; gap: 4px"><span class="dot"></span><span class="dot"></span><span class="dot"></span></span>Ruth is typing…</div>
+  </div>
+
+  <div style="background: #fff; border-top: 1px solid #ECE6F1; padding: 10px 12px 24px; display: flex; flex-direction: column; gap: 8px">
+    <label style="display: flex; align-items: center; gap: 8px; font-size: 12px; color: #6B5F78">
+      <input type="checkbox" checked="" style="width: 18px; height: 18px; accent-color: #5B2A86">
+      Post anonymously as “Mama in week 22”
+    </label>
+    <div style="display: flex; gap: 8px">
+      <label for="msg" style="position: absolute; left: -9999px">Message</label>
+      <input id="msg" value="{{draft}}" onChange="{{type}}" placeholder="Share with your circle…" style="flex: 1; min-height: 44px; border: 1px solid #DDD3E6; border-radius: 22px; padding: 0 16px; font-size: 14px; background: #F7F4FA; color: #241B2F">
+      <button onClick="{{send}}" aria-label="Send" style="width: 44px; height: 44px; border: 0; border-radius: 50%; background: #5B2A86; display: flex; align-items: center; justify-content: center; cursor: pointer">
+        <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4z"></path></svg>
+      </button>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(p) {
+    super(p);
+    this.state = { draft: '', sent: [] };
+  }
+  renderVals() {
+    const base = [
+      { who: 'Chioma · wk 23', initial: 'C', tint: '#FFE9E2', text: 'Felt the first proper kick last night at 2am. Cried a little!' },
+      { who: 'Ruth · wk 21', initial: 'R', tint: '#E3F1EC', text: 'Same! Anyone else getting lower back pain when lying down?' },
+      { who: 'Mama in week 22', initial: 'M', tint: '#EDE6F3', text: 'A pillow between the knees helped me a lot. Also left side.' },
+      { who: 'Ife · wk 24', initial: 'I', tint: '#FFE9E2', text: 'Anatomy scan tomorrow and I’m so nervous. Any tips?' }
+    ].map((m) => ({ ...m, mine: false, other: true }));
+    const mine = this.state.sent.map((text) => ({ text, mine: true, other: false }));
+    return {
+      msgs: base.concat(mine),
+      draft: this.state.draft,
+      type: (e) => this.setState({ draft: e.target.value }),
+      send: () => {
+        const t = this.state.draft.trim();
+        if (t) this.setState({ sent: this.state.sent.concat(t), draft: '' });
+      }
+    };
+  }
+}
+</script>
+</body>
+</html>

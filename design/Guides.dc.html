@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Guides by trimester and postpartum</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#5B2A86;text-decoration:none}a:hover{color:#3E1A5E}
+button{font-family:inherit}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}}
+@keyframes pop{from{opacity:0;transform:scale(.8)}}
+@keyframes spinin{from{transform:rotate(-200deg)}}
+@keyframes pulse{50%{transform:scale(1.4);opacity:.5}}
+@keyframes bob{50%{transform:translateY(-6px)}}
+@keyframes beat{0%,40%,100%{transform:scale(1)}20%{transform:scale(1.18)}}
+.rise{animation:rise .55s cubic-bezier(.2,.8,.2,1) both}.pop{animation:pop .45s cubic-bezier(.3,1.5,.5,1) both}
+.stagger>*{animation:rise .55s cubic-bezier(.2,.8,.2,1) both}
+.stagger>*:nth-child(2){animation-delay:.06s}.stagger>*:nth-child(3){animation-delay:.12s}.stagger>*:nth-child(4){animation-delay:.18s}.stagger>*:nth-child(5){animation-delay:.24s}.stagger>*:nth-child(6){animation-delay:.3s}.stagger>*:nth-child(n+7){animation-delay:.36s}
+.pulse{animation:pulse 1.6s ease-in-out infinite}.bob{animation:bob 2.6s ease-in-out infinite}.beat{animation:beat 1.4s ease-in-out infinite}.spinin{animation:spinin 1s cubic-bezier(.2,.8,.2,1) both}
+button,a{transition:transform .15s,background .25s,color .25s,box-shadow .25s}button:active,a:active{transform:scale(.96)}
+.dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#8C7BA0;animation:bob 1s ease-in-out infinite}.dot:nth-child(2){animation-delay:.15s}.dot:nth-child(3){animation-delay:.3s}
+@media (prefers-reduced-motion: reduce){*,*>*{animation:none!important;transition:none!important}}
+
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #F7F4FA; font-family: 'Plus Jakarta Sans', sans-serif; color: #241B2F; display: flex; flex-direction: column; overflow: hidden">
+  <div class="stagger" style="flex: 1; overflow-y: auto; padding: 24px 20px 20px; display: flex; flex-direction: column; gap: 16px">
+    <div style="display: flex; align-items: center; gap: 10px">
+      <a href="Main.dc.html" aria-label="Back" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; border-radius: 12px; background: #fff">
+        <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#241B2F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"></path></svg>
+      </a>
+      <div>
+        <h1 style="margin: 0; font-size: 24px; font-weight: 800">Guides</h1>
+        <div style="font-size: 12px; color: #6B5F78">Reviewed by Bloom midwives</div>
+      </div>
+    </div>
+
+    <div role="tablist" style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; background: #EDE6F3; padding: 4px; border-radius: 14px">
+      <sc-for list="{{tabs}}" as="t" hint-placeholder-count="4">
+        <button role="tab" onClick="{{t.pick}}" style="{{t.style}}">{{t.label}}</button>
+      </sc-for>
+    </div>
+
+    <div style="background: #5B2A86; color: #fff; border-radius: 20px; padding: 16px">
+      <div style="font-size: 12px; text-transform: uppercase; letter-spacing: 1px; color: #E6D9F2">{{weeks}}</div>
+      <div style="font-size: 18px; font-weight: 800; margin-top: 4px">{{headline}}</div>
+      <div style="font-size: 13px; color: #E6D9F2; margin-top: 6px">{{doneText}}</div>
+      <div style="height: 6px; background: rgba(255,255,255,.22); border-radius: 3px; margin-top: 10px; overflow: hidden"><div style="height: 100%; width: {{pct}}; background: #FFB59E; border-radius: 3px; transition: width .5s cubic-bezier(.2,.8,.2,1)"></div></div>
+    </div>
+
+    <div>
+      <h2 style="margin: 0 0 10px; font-size: 16px; font-weight: 700">Your to-do list</h2>
+      <div style="display: flex; flex-direction: column; gap: 8px">
+        <sc-for list="{{todos}}" as="d" hint-placeholder-count="4">
+          <button onClick="{{d.toggle}}" style="min-height: 52px; border: 0; border-radius: 14px; background: #fff; display: flex; align-items: center; gap: 12px; padding: 10px 14px; text-align: left; cursor: pointer; color: #241B2F; font-size: 14px; line-height: 1.4">
+            <span style="{{d.box}}">{{d.mark}}</span>
+            <span style="flex: 1">{{d.text}}</span>
+          </button>
+        </sc-for>
+      </div>
+    </div>
+
+    <div>
+      <h2 style="margin: 0 0 10px; font-size: 16px; font-weight: 700">Read</h2>
+      <div style="display: flex; flex-direction: column; gap: 8px">
+        <sc-for list="{{reads}}" as="r" hint-placeholder-count="3">
+          <div style="background: #fff; border-radius: 14px; padding: 12px 14px; display: flex; align-items: center; gap: 12px">
+            <div style="width: 40px; height: 40px; border-radius: 10px; background: {{r.tint}}; display: flex; align-items: center; justify-content: center; flex: none">
+              <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#5B2A86" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"></path></svg>
+            </div>
+            <div style="flex: 1; min-width: 0">
+              <div style="font-weight: 700; font-size: 14px">{{r.title}}</div>
+              <div style="font-size: 12px; color: #6B5F78">{{r.mins}}</div>
+            </div>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+
+    <div style="background: #FFE9E2; border-radius: 16px; padding: 14px; font-size: 13px; line-height: 1.5; color: #5A2A1E">
+      <strong style="color: #B23F28">Get care right away if you have:</strong> {{warning}}
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { tab: 1, done: {} }; }
+  renderVals() {
+    const data = [
+      { label: '1st', weeks: 'Weeks 1–13', headline: 'Laying the foundation',
+        todos: ['Take folic acid / prenatal vitamins daily', 'Book your first antenatal visit', 'Eat small, frequent meals for nausea', 'Avoid alcohol, smoking and raw meat'],
+        reads: [['What happens at your first scan', '4 min'], ['Morning sickness: what helps', '3 min'], ['Feelings in early pregnancy', '5 min']],
+        warning: 'heavy bleeding, severe belly pain, or vomiting so much you can’t keep water down.' },
+      { label: '2nd', weeks: 'Weeks 14–27', headline: 'Growing and glowing',
+        todos: ['Anatomy scan (around 18–22 weeks)', 'Glucose test (around 24–28 weeks)', 'Start sleeping on your side', 'Notice your baby’s movement pattern'],
+        reads: [['Understanding your anatomy scan', '5 min'], ['Back pain and sleep tips', '3 min'], ['Exercise that’s safe now', '4 min']],
+        warning: 'bleeding, fluid leaking, severe headache or blurry vision, or fewer baby movements.' },
+      { label: '3rd', weeks: 'Weeks 28–40', headline: 'Getting ready to meet baby',
+        todos: ['Pack your hospital bag', 'Write a birth plan with your midwife', 'Learn the signs of labour', 'Plan your route to the hospital'],
+        reads: [['Is this real labour?', '4 min'], ['Planned and emergency C-sections', '6 min'], ['What to pack for you and baby', '3 min']],
+        warning: 'waters breaking, bleeding, severe swelling or headache, or baby moving less than usual.' },
+      { label: 'After', weeks: 'Postpartum · first 6 weeks', headline: 'Healing after birth',
+        todos: ['C-section: keep the wound clean and dry', 'Rest, and don’t lift anything heavier than baby', 'Book your 6-week postnatal check', 'Check in on your mood with someone you trust'],
+        reads: [['C-section recovery week by week', '6 min'], ['Baby blues or postpartum depression?', '5 min'], ['Breastfeeding first steps', '4 min']],
+        warning: 'very heavy bleeding, fever, a red or leaking wound, chest pain, or thoughts of harming yourself or baby.' }
+    ];
+    const on = 'min-height: 44px; border: 0; border-radius: 10px; background: #fff; color: #5B2A86; font-weight: 700; font-size: 13px; cursor: pointer; box-shadow: 0 1px 3px rgba(36,27,47,.1)';
+    const off = 'min-height: 44px; border: 0; border-radius: 10px; background: transparent; color: #5E526B; font-weight: 600; font-size: 13px; cursor: pointer';
+    const cur = data[this.state.tab];
+    const tabs = data.map((d, i) => ({ label: d.label, style: this.state.tab === i ? on : off, pick: () => this.setState({ tab: i }) }));
+    const boxOn = 'width: 24px; height: 24px; flex: none; border-radius: 8px; background: #2E7D5B; color: #fff; display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 800; transform: scale(1.08); transition: background .25s, transform .25s';
+    const boxOff = 'width: 24px; height: 24px; flex: none; border-radius: 8px; border: 2px solid #C9BCD8; box-sizing: border-box; color: transparent; display: flex; align-items: center; justify-content: center; font-size: 14px; transition: background .25s, transform .25s';
+    let count = 0;
+    const todos = cur.todos.map((text, i) => {
+      const key = this.state.tab + '-' + i;
+      const isDone = !!this.state.done[key];
+      if (isDone) count++;
+      return { text, box: isDone ? boxOn : boxOff, mark: '✓',
+        toggle: () => this.setState({ done: { ...this.state.done, [key]: !isDone } }) };
+    });
+    const tints = ['#EDE6F3', '#FFE9E2', '#E3F1EC'];
+    return {
+      tabs, todos,
+      weeks: cur.weeks, headline: cur.headline, warning: cur.warning,
+      pct: Math.round(count / cur.todos.length * 100) + '%',
+      doneText: count + ' of ' + cur.todos.length + ' done',
+      reads: cur.reads.map(([title, mins], i) => ({ title, mins: mins + ' read', tint: tints[i] }))
+    };
+  }
+}
+</script>
+</body>
+</html>

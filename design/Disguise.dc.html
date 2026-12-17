@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Disguise mode</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#5B2A86;text-decoration:none}a:hover{color:#3E1A5E}
+button{font-family:inherit}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}}
+@keyframes pop{from{opacity:0;transform:scale(.8)}}
+@keyframes spinin{from{transform:rotate(-200deg)}}
+@keyframes pulse{50%{transform:scale(1.4);opacity:.5}}
+@keyframes bob{50%{transform:translateY(-6px)}}
+@keyframes beat{0%,40%,100%{transform:scale(1)}20%{transform:scale(1.18)}}
+.rise{animation:rise .55s cubic-bezier(.2,.8,.2,1) both}.pop{animation:pop .45s cubic-bezier(.3,1.5,.5,1) both}
+.stagger>*{animation:rise .55s cubic-bezier(.2,.8,.2,1) both}
+.stagger>*:nth-child(2){animation-delay:.06s}.stagger>*:nth-child(3){animation-delay:.12s}.stagger>*:nth-child(4){animation-delay:.18s}.stagger>*:nth-child(5){animation-delay:.24s}.stagger>*:nth-child(6){animation-delay:.3s}.stagger>*:nth-child(n+7){animation-delay:.36s}
+.pulse{animation:pulse 1.6s ease-in-out infinite}.bob{animation:bob 2.6s ease-in-out infinite}.beat{animation:beat 1.4s ease-in-out infinite}.spinin{animation:spinin 1s cubic-bezier(.2,.8,.2,1) both}
+button,a{transition:transform .15s,background .25s,color .25s,box-shadow .25s}button:active,a:active{transform:scale(.96)}
+.dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#8C7BA0;animation:bob 1s ease-in-out infinite}.dot:nth-child(2){animation-delay:.15s}.dot:nth-child(3){animation-delay:.3s}
+@media (prefers-reduced-motion: reduce){*,*>*{animation:none!important;transition:none!important}}
+
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #F7F4FA; font-family: 'Plus Jakarta Sans', sans-serif; color: #241B2F; display: flex; flex-direction: column; overflow: hidden">
+  <sc-if value="{{showSettings}}" hint-placeholder-val="{{true}}">
+  <div style="flex: 1; overflow-y: auto; padding: 24px 20px 24px; display: flex; flex-direction: column; gap: 16px">
+    <div style="display: flex; align-items: center; gap: 10px">
+      <a href="Main.dc.html" aria-label="Back" style="width: 44px; height: 44px; flex: none; display: flex; align-items: center; justify-content: center; border-radius: 12px; background: #fff">
+        <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#241B2F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"></path></svg>
+      </a>
+      <div>
+        <h1 style="margin: 0; font-size: 24px; font-weight: 800">Disguise mode</h1>
+        <div style="font-size: 12px; color: #6B5F78">Hide Bloom behind an everyday app</div>
+      </div>
+    </div>
+    <p style="margin: 0; font-size: 14px; line-height: 1.5; color: #4A3F57">On your home screen Bloom will look and work like the app you choose. Only your secret code opens Bloom.</p>
+    <div class="stagger" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px">
+      <sc-for list="{{options}}" as="o" hint-placeholder-count="4">
+        <button onClick="{{o.pick}}" style="{{o.style}}">
+          <span style="width: 56px; height: 56px; border-radius: 16px; background: {{o.bg}}; display: flex; align-items: center; justify-content: center">
+            <svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="{{o.d}}"></path></svg>
+          </span>
+          <span style="font-size: 14px; font-weight: 700; color: #241B2F">{{o.label}}</span>
+        </button>
+      </sc-for>
+    </div>
+    <div style="background: #fff; border-radius: 16px; padding: 14px; display: flex; align-items: center; gap: 12px">
+      <div style="flex: 1"><div style="font-weight: 700; font-size: 14px">Secret code</div><div style="font-size: 12px; color: #6B5F78">In this prototype it's 1234, then =</div></div>
+      <span style="font-size: 18px; letter-spacing: 4px; font-weight: 800; color: #5B2A86">••••</span>
+    </div>
+    <div style="background: #fff; border-radius: 16px; padding: 4px 14px">
+      <label style="min-height: 52px; display: flex; align-items: center; gap: 12px; font-size: 14px; border-bottom: 1px solid #F0EAF5"><span style="flex: 1">Hide what notifications say</span><input type="checkbox" checked="" style="width: 22px; height: 22px; accent-color: #5B2A86"></label>
+      <label style="min-height: 52px; display: flex; align-items: center; gap: 12px; font-size: 14px"><span style="flex: 1">Lock the Vault when I leave the app</span><input type="checkbox" checked="" style="width: 22px; height: 22px; accent-color: #5B2A86"></label>
+    </div>
+    <button onClick="{{tryIt}}" style="min-height: 54px; border: 0; border-radius: 18px; background: #5B2A86; color: #fff; font-size: 16px; font-weight: 800; cursor: pointer">Try the disguise</button>
+  </div>
+  </sc-if>
+
+  <sc-if value="{{showCalc}}" hint-placeholder-val="{{false}}">
+  <div class="rise" style="flex: 1; background: #17141C; color: #fff; display: flex; flex-direction: column; justify-content: flex-end; padding: 24px 18px 34px; gap: 14px">
+    <sc-if value="{{unlocked}}" hint-placeholder-val="{{false}}">
+      <a href="Main.dc.html" class="pop" style="align-self: stretch; min-height: 56px; border-radius: 18px; background: #5B2A86; color: #fff; font-weight: 800; font-size: 16px; display: flex; align-items: center; justify-content: center">Code accepted · Open Bloom</a>
+    </sc-if>
+    <div style="text-align: right; font-size: 72px; font-weight: 300; line-height: 1.1; overflow: hidden; white-space: nowrap; font-variant-numeric: tabular-nums" aria-live="polite">{{display}}</div>
+    <div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px">
+      <sc-for list="{{keys}}" as="k" hint-placeholder-count="20">
+        <button onClick="{{k.press}}" aria-label="{{k.aria}}" style="{{k.style}}">{{k.label}}</button>
+      </sc-for>
+    </div>
+    <button onClick="{{back}}" style="min-height: 44px; border: 0; background: transparent; color: #8E8499; font-size: 13px; cursor: pointer">Prototype: back to settings</button>
+  </div>
+  </sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { choice: 'calc', view: 'settings', disp: '0', unlocked: false }; }
+  calc(expr) {
+    const toks = expr.match(/\d+\.?\d*|[+\-×÷]/g) || [];
+    let v = parseFloat(toks[0] || '0');
+    for (let i = 1; i < toks.length - 1; i += 2) {
+      const n = parseFloat(toks[i + 1]), o = toks[i];
+      v = o === '+' ? v + n : o === '-' ? v - n : o === '×' ? v * n : n === 0 ? NaN : v / n;
+    }
+    return isFinite(v) ? String(Math.round(v * 1e8) / 1e8) : 'Error';
+  }
+  renderVals() {
+    const st = this.state;
+    const opts = [
+      ['calc', 'Calculator', '#2B2733', 'M7 2h10a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zM8 6h8v4H8zM8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01M16 18h.01'],
+      ['weather', 'Weather', '#2F6FAE', 'M17.5 19H9a7 7 0 1 1 6.7-9h1.8a4.5 4.5 0 1 1 0 9z'],
+      ['notes', 'Notes', '#B8862B', 'M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6M8 13h8M8 17h5'],
+      ['off', 'No disguise', '#5B2A86', 'M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8z']
+    ];
+    const options = opts.map(([id, label, bg, d]) => ({ label, bg, d,
+      style: 'min-height: 120px; border-radius: 18px; background: #fff; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; cursor: pointer; border: 2px solid ' + (st.choice === id ? '#5B2A86' : 'transparent') + '; box-shadow: 0 1px 3px rgba(36,27,47,.08)',
+      pick: () => this.setState({ choice: id }) }));
+    const labels = ['C', '±', '%', '÷', '7', '8', '9', '×', '4', '5', '6', '-', '1', '2', '3', '+', '0', '00', '.', '='];
+    const ops = ['÷', '×', '-', '+', '='];
+    const press = (k) => {
+      let d = st.disp;
+      if (k === 'C') return this.setState({ disp: '0', unlocked: false });
+      if (k === '=') {
+        if (d === '1234') return this.setState({ unlocked: true });
+        return this.setState({ disp: this.calc(d) });
+      }
+      if (k === '±' || k === '%') return;
+      if (d === '0' || d === 'Error') d = '';
+      this.setState({ disp: (d + k).slice(-10) });
+    };
+    const keys = labels.map((k) => ({ label: k, aria: k === '-' ? 'minus' : k,
+      press: () => press(k),
+      style: 'aspect-ratio: 1 / 1; border: 0; border-radius: 50%; font-size: 26px; cursor: pointer; ' + (ops.includes(k) ? 'background: #E07A3F; color: #fff' : ['C', '±', '%'].includes(k) ? 'background: #A9A3B0; color: #17141C' : 'background: #34303B; color: #fff') }));
+    return {
+      options, keys, display: st.disp, unlocked: st.unlocked,
+      showSettings: st.view === 'settings', showCalc: st.view === 'calc',
+      tryIt: () => this.setState({ view: 'calc', disp: '0', unlocked: false }),
+      back: () => this.setState({ view: 'settings' })
+    };
+  }
+}
+</script>
+</body>
+</html>

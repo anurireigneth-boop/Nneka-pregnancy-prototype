@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Private Safe Vault</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#5B2A86;text-decoration:none}a:hover{color:#3E1A5E}
+button{font-family:inherit}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}}
+@keyframes pop{from{opacity:0;transform:scale(.8)}}
+@keyframes spinin{from{transform:rotate(-200deg)}}
+@keyframes pulse{50%{transform:scale(1.4);opacity:.5}}
+@keyframes bob{50%{transform:translateY(-6px)}}
+@keyframes beat{0%,40%,100%{transform:scale(1)}20%{transform:scale(1.18)}}
+.rise{animation:rise .55s cubic-bezier(.2,.8,.2,1) both}.pop{animation:pop .45s cubic-bezier(.3,1.5,.5,1) both}
+.stagger>*{animation:rise .55s cubic-bezier(.2,.8,.2,1) both}
+.stagger>*:nth-child(2){animation-delay:.06s}.stagger>*:nth-child(3){animation-delay:.12s}.stagger>*:nth-child(4){animation-delay:.18s}.stagger>*:nth-child(5){animation-delay:.24s}.stagger>*:nth-child(6){animation-delay:.3s}.stagger>*:nth-child(n+7){animation-delay:.36s}
+.pulse{animation:pulse 1.6s ease-in-out infinite}.bob{animation:bob 2.6s ease-in-out infinite}.beat{animation:beat 1.4s ease-in-out infinite}.spinin{animation:spinin 1s cubic-bezier(.2,.8,.2,1) both}
+button,a{transition:transform .15s,background .25s,color .25s,box-shadow .25s}button:active,a:active{transform:scale(.96)}
+.dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#8C7BA0;animation:bob 1s ease-in-out infinite}.dot:nth-child(2){animation-delay:.15s}.dot:nth-child(3){animation-delay:.3s}
+@media (prefers-reduced-motion: reduce){*,*>*{animation:none!important;transition:none!important}}
+
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #1E1629; font-family: 'Plus Jakarta Sans', sans-serif; color: #F4EEF9; display: flex; flex-direction: column; overflow: hidden">
+
+  <sc-if value="{{locked}}" hint-placeholder-val="{{false}}">
+    <div style="flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; padding: 32px; text-align: center">
+      <div class="bob" style="width: 76px; height: 76px; border-radius: 24px; background: #3A2A4F; display: flex; align-items: center; justify-content: center">
+        <svg aria-hidden="true" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#FFB59E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"></rect><path d="M8 11V7a4 4 0 0 1 8 0v4"></path></svg>
+      </div>
+      <h1 style="margin: 0; font-size: 24px; font-weight: 800">Your Safe Vault</h1>
+      <p style="margin: 0; font-size: 14px; line-height: 1.5; color: #C9BCD8">Only you can open this. It uses its own PIN, separate from your phone, and nothing here appears in your photo gallery.</p>
+      <div style="display: flex; gap: 12px; margin: 6px 0">
+        <span style="width: 14px; height: 14px; border-radius: 50%; background: #FFB59E"></span>
+        <span style="width: 14px; height: 14px; border-radius: 50%; background: #FFB59E"></span>
+        <span style="width: 14px; height: 14px; border-radius: 50%; border: 2px solid #6E5B85; box-sizing: border-box"></span>
+        <span style="width: 14px; height: 14px; border-radius: 50%; border: 2px solid #6E5B85; box-sizing: border-box"></span>
+      </div>
+      <button onClick="{{unlock}}" style="min-height: 52px; width: 100%; border: 0; border-radius: 16px; background: #FFB59E; color: #2A1A16; font-size: 16px; font-weight: 800; cursor: pointer">Unlock with Face ID</button>
+      <a href="Main.dc.html" style="font-size: 13px; color: #C9BCD8; padding: 12px">Back to Bloom</a>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{open}}" hint-placeholder-val="{{true}}">
+    <div class="rise" style="flex: 1; display: flex; flex-direction: column; min-height: 0">
+      <header style="padding: 22px 18px 12px; display: flex; align-items: center; gap: 10px">
+        <div style="flex: 1">
+          <div style="font-size: 12px; color: #C9BCD8; display: flex; align-items: center; gap: 6px">
+            <svg class="pulse" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#7FD1AE" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+            Encrypted · locks in 60s
+          </div>
+          <h1 style="margin: 2px 0 0; font-size: 24px; font-weight: 800">Safe Vault</h1>
+        </div>
+        <a href="Main.dc.html" style="min-height: 44px; display: flex; align-items: center; gap: 6px; padding: 0 14px; border-radius: 12px; background: #D9573E; color: #fff; font-size: 13px; font-weight: 800">
+          <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6L6 18M6 6l12 12"></path></svg>
+          Quick exit
+        </a>
+      </header>
+
+      <div style="flex: 1; overflow-y: auto; padding: 4px 18px 18px; display: flex; flex-direction: column; gap: 16px">
+        <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px">
+          <button style="min-height: 76px; border: 0; border-radius: 16px; background: #3A2A4F; color: #F4EEF9; font-size: 12px; font-weight: 700; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; cursor: pointer">
+            <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FFB59E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path><circle cx="12" cy="13" r="4"></circle></svg>Photo</button>
+          <button style="min-height: 76px; border: 0; border-radius: 16px; background: #3A2A4F; color: #F4EEF9; font-size: 12px; font-weight: 700; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; cursor: pointer">
+            <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FFB59E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="12" rx="3"></rect><path d="M5 10a7 7 0 0 0 14 0M12 17v5"></path></svg>Voice note</button>
+          <button style="min-height: 76px; border: 0; border-radius: 16px; background: #3A2A4F; color: #F4EEF9; font-size: 12px; font-weight: 700; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; cursor: pointer">
+            <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FFB59E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"></path></svg>Written note</button>
+        </div>
+
+        <div>
+          <div style="display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 10px">
+            <h2 style="margin: 0; font-size: 16px; font-weight: 700">Gallery</h2>
+            <span style="font-size: 12px; color: #C9BCD8">9 items · auto-dated</span>
+          </div>
+          <div class="stagger" style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px">
+            <sc-for list="{{tiles}}" as="t" hint-placeholder-count="9">
+              <div style="aspect-ratio: 1 / 1; border-radius: 12px; background: {{t.bg}}; position: relative; display: flex; align-items: center; justify-content: center">
+                <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><path d="M21 15l-5-5L5 21"></path></svg>
+                <span style="position: absolute; left: 6px; bottom: 6px; font-size: 10px; font-weight: 700; background: rgba(0,0,0,.55); color: #fff; border-radius: 6px; padding: 2px 6px">{{t.date}}</span>
+              </div>
+            </sc-for>
+          </div>
+        </div>
+
+        <div style="background: #2C2140; border-radius: 18px; padding: 14px; display: flex; flex-direction: column; gap: 10px">
+          <h2 style="margin: 0; font-size: 15px; font-weight: 700">If you need help</h2>
+          <button style="min-height: 48px; border: 0; border-radius: 14px; background: #F4EEF9; color: #241B2F; font-size: 14px; font-weight: 700; cursor: pointer; text-align: left; padding: 0 14px">Export dated record for a lawyer or shelter</button>
+          <button style="min-height: 48px; border: 0; border-radius: 14px; background: #3A2A4F; color: #F4EEF9; font-size: 14px; font-weight: 700; cursor: pointer; text-align: left; padding: 0 14px">Share with a trusted contact</button>
+          <a href="Care.dc.html" style="min-height: 48px; border-radius: 14px; background: #3A2A4F; color: #F4EEF9; font-size: 14px; font-weight: 700; display: flex; align-items: center; padding: 0 14px">Talk privately to a counsellor</a>
+          <div style="font-size: 12px; color: #C9BCD8; line-height: 1.5">In danger right now? Call emergency services: [LOCAL EMERGENCY NUMBER]</div>
+        </div>
+      </div>
+    </div>
+  </sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { locked: true }; }
+  renderVals() {
+    const bgs = ['#5B4A70', '#6E4B5E', '#4A5A6E', '#5E6A5A', '#6E5B4A', '#4F4A70', '#6A4F6E', '#4A6A66', '#5A4F5E'];
+    const dates = ['12 Dec', '12 Dec', '9 Dec', '2 Dec', '28 Nov', '28 Nov', '20 Nov', '14 Nov', '3 Nov'];
+    return {
+      locked: this.state.locked,
+      open: !this.state.locked,
+      unlock: () => this.setState({ locked: false }),
+      tiles: bgs.map((bg, i) => ({ bg, date: dates[i] }))
+    };
+  }
+}
+</script>
+</body>
+</html>

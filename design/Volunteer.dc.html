@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Volunteers</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#5B2A86;text-decoration:none}a:hover{color:#3E1A5E}
+button{font-family:inherit}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}}
+@keyframes pop{from{opacity:0;transform:scale(.8)}}
+@keyframes spinin{from{transform:rotate(-200deg)}}
+@keyframes pulse{50%{transform:scale(1.4);opacity:.5}}
+@keyframes bob{50%{transform:translateY(-6px)}}
+@keyframes beat{0%,40%,100%{transform:scale(1)}20%{transform:scale(1.18)}}
+.rise{animation:rise .55s cubic-bezier(.2,.8,.2,1) both}.pop{animation:pop .45s cubic-bezier(.3,1.5,.5,1) both}
+.stagger>*{animation:rise .55s cubic-bezier(.2,.8,.2,1) both}
+.stagger>*:nth-child(2){animation-delay:.06s}.stagger>*:nth-child(3){animation-delay:.12s}.stagger>*:nth-child(4){animation-delay:.18s}.stagger>*:nth-child(5){animation-delay:.24s}.stagger>*:nth-child(6){animation-delay:.3s}.stagger>*:nth-child(n+7){animation-delay:.36s}
+.pulse{animation:pulse 1.6s ease-in-out infinite}.bob{animation:bob 2.6s ease-in-out infinite}.beat{animation:beat 1.4s ease-in-out infinite}.spinin{animation:spinin 1s cubic-bezier(.2,.8,.2,1) both}
+button,a{transition:transform .15s,background .25s,color .25s,box-shadow .25s}button:active,a:active{transform:scale(.96)}
+.dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#8C7BA0;animation:bob 1s ease-in-out infinite}.dot:nth-child(2){animation-delay:.15s}.dot:nth-child(3){animation-delay:.3s}
+@media (prefers-reduced-motion: reduce){*,*>*{animation:none!important;transition:none!important}}
+
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #F7F4FA; font-family: 'Plus Jakarta Sans', sans-serif; color: #241B2F; display: flex; flex-direction: column; overflow: hidden">
+  <div class="stagger" style="flex: 1; overflow-y: auto; padding: 24px 20px 20px; display: flex; flex-direction: column; gap: 16px">
+    <div style="display: flex; align-items: center; gap: 10px">
+      <a href="Main.dc.html" aria-label="Back" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; border-radius: 12px; background: #fff">
+        <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#241B2F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"></path></svg>
+      </a>
+      <div>
+        <h1 style="margin: 0; font-size: 24px; font-weight: 800">Volunteers</h1>
+        <div style="font-size: 12px; color: #6B5F78">Nobody should go through this alone</div>
+      </div>
+    </div>
+
+    <div role="tablist" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; background: #EDE6F3; padding: 4px; border-radius: 14px">
+      <sc-for list="{{tabs}}" as="t" hint-placeholder-count="2">
+        <button role="tab" onClick="{{t.pick}}" style="{{t.style}}">{{t.label}}</button>
+      </sc-for>
+    </div>
+
+    <sc-if value="{{showFind}}" hint-placeholder-val="{{true}}">
+      <div class="stagger" style="display: flex; flex-direction: column; gap: 12px">
+        <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px">
+          <button style="min-height: 104px; border: 0; border-radius: 18px; background: #5B2A86; color: #fff; display: flex; flex-direction: column; align-items: flex-start; justify-content: space-between; padding: 14px; text-align: left; cursor: pointer">
+            <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#FFB59E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"></path></svg>
+            <span style="font-weight: 800; font-size: 15px">Call me</span>
+          </button>
+          <button style="min-height: 104px; border: 0; border-radius: 18px; background: #fff; color: #241B2F; display: flex; flex-direction: column; align-items: flex-start; justify-content: space-between; padding: 14px; text-align: left; cursor: pointer; box-shadow: 0 1px 3px rgba(36,27,47,.08)">
+            <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#5B2A86" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"></path></svg>
+            <span style="font-weight: 800; font-size: 15px; line-height: 1.3">Come with me to antenatal</span>
+          </button>
+        </div>
+
+        <h2 style="margin: 4px 0 0; font-size: 16px; font-weight: 700">Volunteers near you</h2>
+        <sc-for list="{{vols}}" as="v" hint-placeholder-count="3">
+          <div style="background: #fff; border-radius: 18px; padding: 14px; display: flex; flex-direction: column; gap: 10px">
+            <div style="display: flex; gap: 12px; align-items: center">
+              <div style="width: 48px; height: 48px; border-radius: 50%; background: {{v.tint}}; display: flex; align-items: center; justify-content: center; font-weight: 800; color: #5B2A86; position: relative; flex: none">{{v.initials}}<span class="pulse" style="position: absolute; right: 0; bottom: 1px; width: 11px; height: 11px; border-radius: 50%; background: #2E9E6B; border: 2px solid #fff"></span></div>
+              <div style="flex: 1; min-width: 0">
+                <div style="font-weight: 700; font-size: 15px">{{v.name}} <span style="font-size: 11px; font-weight: 700; color: #2E7D5B; background: #E3F1EC; border-radius: 6px; padding: 2px 6px; margin-left: 4px">Verified</span></div>
+                <div style="font-size: 13px; color: #6B5F78; margin-top: 2px">{{v.about}}</div>
+              </div>
+            </div>
+            <div style="display: flex; gap: 6px; flex-wrap: wrap">
+              <span style="font-size: 12px; font-weight: 600; background: #EDE6F3; color: #5B2A86; border-radius: 999px; padding: 5px 10px">{{v.offer}}</span>
+              <span style="font-size: 12px; font-weight: 600; background: #FFE9E2; color: #8A3A26; border-radius: 999px; padding: 5px 10px">{{v.when}}</span>
+            </div>
+          </div>
+        </sc-for>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{showJoin}}" hint-placeholder-val="{{false}}">
+      <div class="stagger" style="display: flex; flex-direction: column; gap: 14px">
+        <div style="background: #5B2A86; color: #fff; border-radius: 20px; padding: 18px">
+          <div style="font-size: 18px; font-weight: 800">Become a Bloom volunteer</div>
+          <div style="font-size: 13px; color: #E6D9F2; margin-top: 6px; line-height: 1.5">Be a friendly voice on the phone, or walk beside a mum to her antenatal visits. Volunteers pass an ID check and a short training first.</div>
+        </div>
+
+        <h2 style="margin: 0; font-size: 16px; font-weight: 700">I can help with</h2>
+        <sc-for list="{{offers}}" as="o" hint-placeholder-count="2">
+          <button onClick="{{o.toggle}}" style="{{o.style}}">
+            <span style="flex: 1">{{o.label}}</span>
+            <span style="{{o.box}}">✓</span>
+          </button>
+        </sc-for>
+
+        <h2 style="margin: 0; font-size: 16px; font-weight: 700">I'm free on</h2>
+        <div style="display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px">
+          <sc-for list="{{days}}" as="d" hint-placeholder-count="7">
+            <button onClick="{{d.toggle}}" aria-label="{{d.full}}" style="{{d.style}}">{{d.short}}</button>
+          </sc-for>
+        </div>
+
+        <sc-if value="{{notJoined}}" hint-placeholder-val="{{true}}">
+          <button onClick="{{join}}" class="pop" style="min-height: 56px; border: 0; border-radius: 18px; background: #D9573E; color: #fff; font-size: 16px; font-weight: 800; cursor: pointer; box-shadow: 0 8px 20px rgba(217,87,62,.3)">I want to volunteer</button>
+        </sc-if>
+        <sc-if value="{{joined}}" hint-placeholder-val="{{false}}">
+          <div class="pop" style="background: #E3F1EC; border-radius: 18px; padding: 16px; display: flex; gap: 12px; align-items: center; color: #1F4D3A">
+            <svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#2E7D5B" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="M8 12l3 3 5-6"></path></svg>
+            <div style="font-size: 14px; line-height: 1.45"><strong>Thank you!</strong> We'll message you to book your ID check and training.</div>
+          </div>
+        </sc-if>
+      </div>
+    </sc-if>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(p) {
+    super(p);
+    this.state = { tab: 0, offers: { calls: true, antenatal: false }, days: { Tue: true, Sat: true }, joined: false };
+  }
+  renderVals() {
+    const on = 'min-height: 44px; border: 0; border-radius: 10px; background: #fff; color: #5B2A86; font-weight: 700; font-size: 14px; cursor: pointer; box-shadow: 0 1px 3px rgba(36,27,47,.1)';
+    const off = 'min-height: 44px; border: 0; border-radius: 10px; background: transparent; color: #5E526B; font-weight: 600; font-size: 14px; cursor: pointer';
+    const tabs = ['Get support', 'Volunteer'].map((label, i) => ({ label, style: this.state.tab === i ? on : off, pick: () => this.setState({ tab: i }) }));
+    const offerList = [['calls', 'Phone calls: a friendly chat'], ['antenatal', 'Going with a mum to antenatal visits']];
+    const offers = offerList.map(([k, label]) => {
+      const sel = !!this.state.offers[k];
+      return {
+        label,
+        style: 'min-height: 56px; border: 2px solid ' + (sel ? '#5B2A86' : '#E4DCEC') + '; border-radius: 16px; background: #fff; display: flex; align-items: center; gap: 12px; padding: 0 14px; text-align: left; font-size: 14px; font-weight: 600; color: #241B2F; cursor: pointer',
+        box: 'width: 24px; height: 24px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 14px; transition: background .25s; ' + (sel ? 'background: #5B2A86; color: #fff' : 'background: #EDE6F3; color: transparent'),
+        toggle: () => this.setState({ offers: { ...this.state.offers, [k]: !sel } })
+      };
+    });
+    const dayList = [['Mon', 'Monday'], ['Tue', 'Tuesday'], ['Wed', 'Wednesday'], ['Thu', 'Thursday'], ['Fri', 'Friday'], ['Sat', 'Saturday'], ['Sun', 'Sunday']];
+    const days = dayList.map(([short, full]) => {
+      const sel = !!this.state.days[short];
+      return {
+        short: short.slice(0, 2), full,
+        style: 'min-height: 44px; border: 0; border-radius: 12px; font-size: 12px; font-weight: 700; cursor: pointer; padding: 0; ' + (sel ? 'background: #5B2A86; color: #fff' : 'background: #fff; color: #5E526B'),
+        toggle: () => this.setState({ days: { ...this.state.days, [short]: !sel } })
+      };
+    });
+    const vols = [
+      { name: 'Bisi O.', initials: 'BO', tint: '#FFE9E2', about: 'Mum of 3 · speaks Yoruba & English', offer: 'Calls + antenatal visits', when: 'Free today' },
+      { name: 'Kemi A.', initials: 'KA', tint: '#E3F1EC', about: 'Retired nurse · Yaba', offer: 'Antenatal companion', when: 'Tue & Thu mornings' },
+      { name: 'Hauwa M.', initials: 'HM', tint: '#EDE6F3', about: 'Had 2 C-sections · Igbo & Hausa', offer: 'Phone calls', when: 'Evenings' }
+    ];
+    return {
+      tabs, offers, days, vols,
+      showFind: this.state.tab === 0,
+      showJoin: this.state.tab === 1,
+      joined: this.state.joined,
+      notJoined: !this.state.joined,
+      join: () => this.setState({ joined: true })
+    };
+  }
+}
+</script>
+</body>
+</html>

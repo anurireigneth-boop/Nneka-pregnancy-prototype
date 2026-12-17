@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Talk to a doctor or therapist</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#5B2A86;text-decoration:none}a:hover{color:#3E1A5E}
+button{font-family:inherit}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}}
+@keyframes pop{from{opacity:0;transform:scale(.8)}}
+@keyframes spinin{from{transform:rotate(-200deg)}}
+@keyframes pulse{50%{transform:scale(1.4);opacity:.5}}
+@keyframes bob{50%{transform:translateY(-6px)}}
+@keyframes beat{0%,40%,100%{transform:scale(1)}20%{transform:scale(1.18)}}
+.rise{animation:rise .55s cubic-bezier(.2,.8,.2,1) both}.pop{animation:pop .45s cubic-bezier(.3,1.5,.5,1) both}
+.stagger>*{animation:rise .55s cubic-bezier(.2,.8,.2,1) both}
+.stagger>*:nth-child(2){animation-delay:.06s}.stagger>*:nth-child(3){animation-delay:.12s}.stagger>*:nth-child(4){animation-delay:.18s}.stagger>*:nth-child(5){animation-delay:.24s}.stagger>*:nth-child(6){animation-delay:.3s}.stagger>*:nth-child(n+7){animation-delay:.36s}
+.pulse{animation:pulse 1.6s ease-in-out infinite}.bob{animation:bob 2.6s ease-in-out infinite}.beat{animation:beat 1.4s ease-in-out infinite}.spinin{animation:spinin 1s cubic-bezier(.2,.8,.2,1) both}
+button,a{transition:transform .15s,background .25s,color .25s,box-shadow .25s}button:active,a:active{transform:scale(.96)}
+.dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#8C7BA0;animation:bob 1s ease-in-out infinite}.dot:nth-child(2){animation-delay:.15s}.dot:nth-child(3){animation-delay:.3s}
+@media (prefers-reduced-motion: reduce){*,*>*{animation:none!important;transition:none!important}}
+
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #F7F4FA; font-family: 'Plus Jakarta Sans', sans-serif; color: #241B2F; display: flex; flex-direction: column; overflow: hidden">
+  <div class="stagger" style="flex: 1; overflow-y: auto; padding: 24px 20px 16px; display: flex; flex-direction: column; gap: 16px">
+    <div style="display: flex; align-items: center; gap: 10px">
+      <a href="Main.dc.html" aria-label="Back" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; border-radius: 12px; background: #fff">
+        <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#241B2F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"></path></svg>
+      </a>
+      <h1 style="margin: 0; font-size: 24px; font-weight: 800">Care</h1>
+    </div>
+
+    <div role="tablist" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; background: #EDE6F3; padding: 4px; border-radius: 14px">
+      <sc-for list="{{tabs}}" as="t" hint-placeholder-count="2">
+        <button role="tab" onClick="{{t.pick}}" style="{{t.style}}">{{t.label}}</button>
+      </sc-for>
+    </div>
+
+    <div style="background: #fff; border-radius: 18px; padding: 14px; display: flex; gap: 12px; align-items: center">
+      <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#2E7D5B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+      <div style="font-size: 13px; line-height: 1.45; color: #4A3F57">{{privacy}}</div>
+    </div>
+
+    <h2 style="margin: 4px 0 0; font-size: 16px; font-weight: 700">Available now</h2>
+    <sc-for list="{{people}}" as="p" hint-placeholder-count="3">
+      <div style="background: #fff; border-radius: 18px; padding: 14px; display: flex; flex-direction: column; gap: 12px">
+        <div style="display: flex; gap: 12px; align-items: center">
+          <div style="width: 52px; height: 52px; border-radius: 50%; background: {{p.tint}}; display: flex; align-items: center; justify-content: center; font-weight: 800; color: #5B2A86; position: relative">{{p.initials}}<span class="pulse" style="position: absolute; right: 0; bottom: 2px; width: 12px; height: 12px; border-radius: 50%; background: #2E9E6B; border: 2px solid #fff"></span></div>
+          <div style="flex: 1; min-width: 0">
+            <div style="font-weight: 700; font-size: 15px">{{p.name}}</div>
+            <div style="font-size: 13px; color: #6B5F78">{{p.role}}</div>
+            <div style="font-size: 12px; color: #5B2A86; font-weight: 600; margin-top: 2px">{{p.meta}}</div>
+          </div>
+        </div>
+        <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px">
+          <button style="min-height: 44px; border: 0; border-radius: 12px; background: #5B2A86; color: #fff; font-size: 13px; font-weight: 700; cursor: pointer">Chat</button>
+          <button style="min-height: 44px; border: 0; border-radius: 12px; background: #EDE6F3; color: #5B2A86; font-size: 13px; font-weight: 700; cursor: pointer">Voice</button>
+          <button style="min-height: 44px; border: 0; border-radius: 12px; background: #EDE6F3; color: #5B2A86; font-size: 13px; font-weight: 700; cursor: pointer">Video</button>
+        </div>
+      </div>
+    </sc-for>
+
+    <a href="Vault.dc.html" style="background: #241B2F; color: #fff; border-radius: 18px; padding: 16px; display: flex; flex-direction: column; gap: 4px">
+      <span style="font-weight: 700; font-size: 15px">Feeling unsafe at home?</span>
+      <span style="font-size: 13px; color: #D9CDE6; line-height: 1.45">Talk to a trained domestic-abuse counsellor. Calls show up as “Bloom Wellness” on your bill.</span>
+    </a>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { tab: 0 }; }
+  renderVals() {
+    const on = 'min-height: 44px; border: 0; border-radius: 10px; background: #fff; color: #5B2A86; font-weight: 700; font-size: 14px; cursor: pointer; box-shadow: 0 1px 3px rgba(36,27,47,.1)';
+    const off = 'min-height: 44px; border: 0; border-radius: 10px; background: transparent; color: #5E526B; font-weight: 600; font-size: 14px; cursor: pointer';
+    const tabs = ['Doctors & midwives', 'Therapists'].map((label, i) => ({ label, style: this.state.tab === i ? on : off, pick: () => this.setState({ tab: i }) }));
+    const docs = [
+      { name: 'Dr. Ngozi Eze', initials: 'NE', tint: '#FFE9E2', role: 'Obstetrician · 12 yrs', meta: 'Replies in ~5 min' },
+      { name: 'Funmi Adeyemi', initials: 'FA', tint: '#E3F1EC', role: 'Certified midwife', meta: 'Replies in ~2 min' },
+      { name: 'Dr. Sarah Okoro', initials: 'SO', tint: '#EDE6F3', role: 'GP · C-section recovery', meta: 'Next slot 11:40 pm' }
+    ];
+    const ther = [
+      { name: 'Aisha Bello', initials: 'AB', tint: '#EDE6F3', role: 'Perinatal therapist', meta: 'Anxiety · low mood' },
+      { name: 'Grace Nwosu', initials: 'GN', tint: '#FFE9E2', role: 'Trauma & abuse counsellor', meta: 'Safe, confidential' },
+      { name: 'Tolu Martins', initials: 'TM', tint: '#E3F1EC', role: 'Postpartum specialist', meta: 'Next slot tomorrow' }
+    ];
+    return {
+      tabs,
+      people: this.state.tab === 0 ? docs : ther,
+      privacy: this.state.tab === 0
+        ? 'Share your scans and notes with a doctor only when you choose. Chats are private.'
+        : 'Therapy sessions are confidential and never shown in your circles or profile.'
+    };
+  }
+}
+</script>
+</body>
+</html>
