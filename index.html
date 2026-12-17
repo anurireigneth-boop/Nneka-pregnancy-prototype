@@ -1,0 +1,1131 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Bloom: pregnancy app prototype</title>
+<meta name="description" content="Interactive prototype of Bloom, a community, care and safety app for pregnant women.">
+<meta name="theme-color" content="#5B2A86">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#5B2A86;text-decoration:none}a:hover{color:#3E1A5E}
+button{font-family:inherit}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}}
+@keyframes pop{from{opacity:0;transform:scale(.8)}}
+@keyframes spinin{from{transform:rotate(-200deg)}}
+@keyframes pulse{50%{transform:scale(1.4);opacity:.5}}
+@keyframes bob{50%{transform:translateY(-6px)}}
+@keyframes beat{0%,40%,100%{transform:scale(1)}20%{transform:scale(1.18)}}
+.rise{animation:rise .55s cubic-bezier(.2,.8,.2,1) both}.pop{animation:pop .45s cubic-bezier(.3,1.5,.5,1) both}
+.stagger>*{animation:rise .55s cubic-bezier(.2,.8,.2,1) both}
+.stagger>*:nth-child(2){animation-delay:.06s}.stagger>*:nth-child(3){animation-delay:.12s}.stagger>*:nth-child(4){animation-delay:.18s}.stagger>*:nth-child(5){animation-delay:.24s}.stagger>*:nth-child(6){animation-delay:.3s}.stagger>*:nth-child(n+7){animation-delay:.36s}
+.pulse{animation:pulse 1.6s ease-in-out infinite}.bob{animation:bob 2.6s ease-in-out infinite}.beat{animation:beat 1.4s ease-in-out infinite}.spinin{animation:spinin 1s cubic-bezier(.2,.8,.2,1) both}
+button,a{transition:transform .15s,background .25s,color .25s,box-shadow .25s}button:active,a:active{transform:scale(.96)}
+.dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#8C7BA0;animation:bob 1s ease-in-out infinite}.dot:nth-child(2){animation-delay:.15s}.dot:nth-child(3){animation-delay:.3s}
+@media (prefers-reduced-motion: reduce){*,*>*{animation:none!important;transition:none!important}}
+button,input{font-family:inherit}
+
+@keyframes ring{from{transform:scale(1);opacity:.55}to{transform:scale(1.9);opacity:0}}.ring{animation:ring 2s ease-out infinite}.ring2{animation-delay:1s}
+html,body{height:100%}
+body{background:#EAE3F1;font-family:'Plus Jakarta Sans',system-ui,sans-serif;overflow:hidden}
+#stage{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;gap:48px}
+#phone{width:390px;height:844px;border-radius:44px;overflow:hidden;background:#fff;box-shadow:0 0 0 10px #1E1629,0 30px 80px rgba(36,27,47,.35);transform-origin:center;flex:none}
+#info{max-width:300px;color:#241B2F}
+#info h1{font-size:34px;margin:0 0 8px;font-weight:800;color:#5B2A86}
+#info p{font-size:15px;line-height:1.55;color:#4A3F57;margin:0 0 12px}
+#info kbd{background:#fff;border-radius:6px;padding:1px 6px;font-weight:700}
+@media (max-width: 860px){#info{display:none}#phone{box-shadow:none;border-radius:0}body{background:#F7F4FA}}
+</style>
+</head>
+<body>
+<div id="stage">
+  <div id="phone"></div>
+  <div id="info">
+    <h1>Bloom</h1>
+    <p>A community, care and safety app for pregnant women. This is an interactive prototype: tap around as if it were the real app.</p>
+    <p>Try the SOS button, unlock the Safe Vault, time a contraction, or open the shield icon and try the calculator disguise (type <kbd>1234</kbd> then <kbd>=</kbd>).</p>
+  </div>
+</div>
+<template id="tpl-Main"><div style="width: 390px; height: 844px; box-sizing: border-box; background: #F7F4FA; font-family: 'Plus Jakarta Sans', sans-serif; color: #241B2F; display: flex; flex-direction: column; padding: 28px 20px 28px; gap: 20px; overflow: hidden">
+  <div style="display: flex; justify-content: space-between; align-items: center">
+    <div>
+      <div style="font-size: 14px; color: #6B5F78">Good evening,</div>
+      <h1 style="margin: 2px 0 0; font-size: 26px; font-weight: 800; letter-spacing: -0.5px">Amara</h1>
+    </div>
+    <div style="display: flex; gap: 8px; align-items: center">
+      <a href="Disguise.dc.html" aria-label="Privacy and disguise mode" class="pop" style="width: 44px; height: 44px; border-radius: 14px; background: #fff; display: flex; align-items: center; justify-content: center; box-shadow: 0 1px 3px rgba(36,27,47,.08)">
+        <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#5B2A86" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+      </a>
+      <a href="SOS.dc.html" class="pop" style="min-height: 44px; padding: 0 16px; border-radius: 22px; background: #C2392A; color: #fff; font-weight: 800; font-size: 15px; letter-spacing: 1px; display: flex; align-items: center; gap: 6px; box-shadow: 0 6px 14px rgba(194,57,42,.3)"><span class="pulse" style="width: 8px; height: 8px; border-radius: 50%; background: #fff; display: inline-block"></span>SOS</a>
+    </div>
+  </div>
+
+  <div class="rise" style="background: #5B2A86; color: #fff; border-radius: 22px; padding: 14px 16px; display: flex; gap: 14px; align-items: center">
+    <div class="spinin" style="width: 58px; height: 58px; flex: none; border-radius: 50%; border: 5px solid rgba(255,255,255,.25); border-top-color: #FFB59E; border-right-color: #FFB59E; box-sizing: border-box; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 18px">22</div>
+    <div style="flex: 1">
+      <div style="font-size: 11px; text-transform: uppercase; letter-spacing: 1px; color: #E6D9F2">Week 22 · 2nd trimester</div>
+      <div style="font-size: 16px; font-weight: 700; margin-top: 3px">Baby is the size of a papaya</div>
+      <div style="font-size: 12px; color: #E6D9F2; margin-top: 3px">126 days to go</div>
+    </div>
+  </div>
+
+  <nav aria-label="Bloom menu" class="stagger" style="flex: 1; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: repeat(3, minmax(0, 1fr)); gap: 12px 10px">
+    <sc-for list="{{apps}}" as="t" hint-placeholder-count="9">
+      <a href="{{t.href}}" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; color: #241B2F; border-radius: 20px">
+        <div style="width: 78px; height: 78px; border-radius: 24px; background: {{t.bg}}; display: flex; align-items: center; justify-content: center; position: relative; box-shadow: 0 6px 14px rgba(36,27,47,.12)">
+          <svg aria-hidden="true" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="{{t.d}}"></path></svg>
+          <sc-if value="{{t.hasBadge}}" hint-placeholder-val="{{false}}">
+            <span class="pop" style="position: absolute; top: -6px; right: -6px; min-width: 24px; height: 24px; box-sizing: border-box; padding: 0 6px; border-radius: 12px; background: #D9573E; border: 2px solid #F7F4FA; color: #fff; font-size: 12px; font-weight: 800; display: flex; align-items: center; justify-content: center">{{t.badge}}</span>
+          </sc-if>
+        </div>
+        <span style="font-size: 13px; font-weight: 700; text-align: center; line-height: 1.25">{{t.label}}</span>
+      </a>
+    </sc-for>
+  </nav>
+
+  <a href="Care.dc.html" class="rise" style="min-height: 60px; border-radius: 20px; background: #FFE9E2; display: flex; align-items: center; gap: 12px; padding: 0 16px; color: #241B2F">
+    <svg class="beat" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#B23F28" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8z"></path></svg>
+    <span style="flex: 1; font-weight: 700; font-size: 15px">Talk to someone now</span>
+    <span style="font-size: 12px; font-weight: 700; color: #2E7D5B"><span class="pulse" style="display: inline-block">●</span> 3 online</span>
+  </a>
+</div></template>
+<template id="tpl-Circle"><div style="width: 390px; height: 844px; box-sizing: border-box; background: #F7F4FA; font-family: 'Plus Jakarta Sans', sans-serif; color: #241B2F; display: flex; flex-direction: column; overflow: hidden">
+  <header style="background: #fff; padding: 22px 16px 12px; border-bottom: 1px solid #ECE6F1; display: flex; flex-direction: column; gap: 10px">
+    <div style="display: flex; align-items: center; gap: 10px">
+      <a href="Main.dc.html" aria-label="Back" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; border-radius: 12px; background: #F7F4FA">
+        <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#241B2F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"></path></svg>
+      </a>
+      <div style="flex: 1; min-width: 0">
+        <h1 style="margin: 0; font-size: 18px; font-weight: 800">Week 20–24 mamas</h1>
+        <div style="font-size: 12px; color: #2E7D5B; font-weight: 600"><span class="pulse" style="display: inline-block">●</span> 22 talking now · 2nd trimester</div>
+      </div>
+      <button aria-label="Room info" style="width: 44px; height: 44px; border: 0; border-radius: 12px; background: #F7F4FA; display: flex; align-items: center; justify-content: center; cursor: pointer">
+        <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#241B2F" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"></circle><path d="M12 11v5M12 8h.01"></path></svg>
+      </button>
+    </div>
+    <div style="display: flex; gap: 8px; overflow: hidden">
+      <span style="font-size: 12px; font-weight: 700; background: #5B2A86; color: #fff; border-radius: 999px; padding: 6px 12px">All</span>
+      <span style="font-size: 12px; font-weight: 600; background: #EDE6F3; color: #5B2A86; border-radius: 999px; padding: 6px 12px">Kicks</span>
+      <span style="font-size: 12px; font-weight: 600; background: #EDE6F3; color: #5B2A86; border-radius: 999px; padding: 6px 12px">Sleep</span>
+      <span style="font-size: 12px; font-weight: 600; background: #EDE6F3; color: #5B2A86; border-radius: 999px; padding: 6px 12px">Feelings</span>
+    </div>
+  </header>
+
+  <div class="stagger" style="flex: 1; overflow-y: auto; padding: 16px; display: flex; flex-direction: column; gap: 14px">
+    <div style="align-self: center; font-size: 12px; color: #6B5F78; background: #EDE6F3; border-radius: 999px; padding: 4px 12px">Moderated by a midwife · Be kind</div>
+    <sc-for list="{{msgs}}" as="m" hint-placeholder-count="4">
+      <sc-if value="{{m.mine}}" hint-placeholder-val="{{false}}">
+        <div style="align-self: flex-end; max-width: 78%; background: #5B2A86; color: #fff; border-radius: 18px 18px 4px 18px; padding: 10px 14px; font-size: 14px; line-height: 1.45">{{m.text}}</div>
+      </sc-if>
+      <sc-if value="{{m.other}}" hint-placeholder-val="{{true}}">
+        <div style="display: flex; gap: 8px; align-items: flex-end; max-width: 86%">
+          <div style="width: 32px; height: 32px; flex: none; border-radius: 50%; background: {{m.tint}}; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 800; color: #5B2A86">{{m.initial}}</div>
+          <div style="background: #fff; border-radius: 18px 18px 18px 4px; padding: 10px 14px">
+            <div style="font-size: 12px; font-weight: 700; color: #5B2A86">{{m.who}}</div>
+            <div style="font-size: 14px; line-height: 1.45; margin-top: 2px">{{m.text}}</div>
+          </div>
+        </div>
+      </sc-if>
+    </sc-for>
+    <div style="display: flex; align-items: center; gap: 8px; font-size: 12px; color: #6B5F78"><span style="background: #fff; border-radius: 14px; padding: 10px 12px; display: flex; gap: 4px"><span class="dot"></span><span class="dot"></span><span class="dot"></span></span>Ruth is typing…</div>
+  </div>
+
+  <div style="background: #fff; border-top: 1px solid #ECE6F1; padding: 10px 12px 24px; display: flex; flex-direction: column; gap: 8px">
+    <label style="display: flex; align-items: center; gap: 8px; font-size: 12px; color: #6B5F78">
+      <input type="checkbox" checked="" style="width: 18px; height: 18px; accent-color: #5B2A86">
+      Post anonymously as “Mama in week 22”
+    </label>
+    <div style="display: flex; gap: 8px">
+      <label for="msg" style="position: absolute; left: -9999px">Message</label>
+      <input id="msg" value="{{draft}}" onChange="{{type}}" placeholder="Share with your circle…" style="flex: 1; min-height: 44px; border: 1px solid #DDD3E6; border-radius: 22px; padding: 0 16px; font-size: 14px; background: #F7F4FA; color: #241B2F">
+      <button onClick="{{send}}" aria-label="Send" style="width: 44px; height: 44px; border: 0; border-radius: 50%; background: #5B2A86; display: flex; align-items: center; justify-content: center; cursor: pointer">
+        <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4z"></path></svg>
+      </button>
+    </div>
+  </div>
+</div></template>
+<template id="tpl-Vault"><div style="width: 390px; height: 844px; box-sizing: border-box; background: #1E1629; font-family: 'Plus Jakarta Sans', sans-serif; color: #F4EEF9; display: flex; flex-direction: column; overflow: hidden">
+
+  <sc-if value="{{locked}}" hint-placeholder-val="{{false}}">
+    <div style="flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; padding: 32px; text-align: center">
+      <div class="bob" style="width: 76px; height: 76px; border-radius: 24px; background: #3A2A4F; display: flex; align-items: center; justify-content: center">
+        <svg aria-hidden="true" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#FFB59E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"></rect><path d="M8 11V7a4 4 0 0 1 8 0v4"></path></svg>
+      </div>
+      <h1 style="margin: 0; font-size: 24px; font-weight: 800">Your Safe Vault</h1>
+      <p style="margin: 0; font-size: 14px; line-height: 1.5; color: #C9BCD8">Only you can open this. It uses its own PIN, separate from your phone, and nothing here appears in your photo gallery.</p>
+      <div style="display: flex; gap: 12px; margin: 6px 0">
+        <span style="width: 14px; height: 14px; border-radius: 50%; background: #FFB59E"></span>
+        <span style="width: 14px; height: 14px; border-radius: 50%; background: #FFB59E"></span>
+        <span style="width: 14px; height: 14px; border-radius: 50%; border: 2px solid #6E5B85; box-sizing: border-box"></span>
+        <span style="width: 14px; height: 14px; border-radius: 50%; border: 2px solid #6E5B85; box-sizing: border-box"></span>
+      </div>
+      <button onClick="{{unlock}}" style="min-height: 52px; width: 100%; border: 0; border-radius: 16px; background: #FFB59E; color: #2A1A16; font-size: 16px; font-weight: 800; cursor: pointer">Unlock with Face ID</button>
+      <a href="Main.dc.html" style="font-size: 13px; color: #C9BCD8; padding: 12px">Back to Bloom</a>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{open}}" hint-placeholder-val="{{true}}">
+    <div class="rise" style="flex: 1; display: flex; flex-direction: column; min-height: 0">
+      <header style="padding: 22px 18px 12px; display: flex; align-items: center; gap: 10px">
+        <div style="flex: 1">
+          <div style="font-size: 12px; color: #C9BCD8; display: flex; align-items: center; gap: 6px">
+            <svg class="pulse" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#7FD1AE" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+            Encrypted · locks in 60s
+          </div>
+          <h1 style="margin: 2px 0 0; font-size: 24px; font-weight: 800">Safe Vault</h1>
+        </div>
+        <a href="Main.dc.html" style="min-height: 44px; display: flex; align-items: center; gap: 6px; padding: 0 14px; border-radius: 12px; background: #D9573E; color: #fff; font-size: 13px; font-weight: 800">
+          <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6L6 18M6 6l12 12"></path></svg>
+          Quick exit
+        </a>
+      </header>
+
+      <div style="flex: 1; overflow-y: auto; padding: 4px 18px 18px; display: flex; flex-direction: column; gap: 16px">
+        <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px">
+          <button style="min-height: 76px; border: 0; border-radius: 16px; background: #3A2A4F; color: #F4EEF9; font-size: 12px; font-weight: 700; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; cursor: pointer">
+            <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FFB59E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path><circle cx="12" cy="13" r="4"></circle></svg>Photo</button>
+          <button style="min-height: 76px; border: 0; border-radius: 16px; background: #3A2A4F; color: #F4EEF9; font-size: 12px; font-weight: 700; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; cursor: pointer">
+            <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FFB59E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="12" rx="3"></rect><path d="M5 10a7 7 0 0 0 14 0M12 17v5"></path></svg>Voice note</button>
+          <button style="min-height: 76px; border: 0; border-radius: 16px; background: #3A2A4F; color: #F4EEF9; font-size: 12px; font-weight: 700; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; cursor: pointer">
+            <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FFB59E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"></path></svg>Written note</button>
+        </div>
+
+        <div>
+          <div style="display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 10px">
+            <h2 style="margin: 0; font-size: 16px; font-weight: 700">Gallery</h2>
+            <span style="font-size: 12px; color: #C9BCD8">9 items · auto-dated</span>
+          </div>
+          <div class="stagger" style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px">
+            <sc-for list="{{tiles}}" as="t" hint-placeholder-count="9">
+              <div style="aspect-ratio: 1 / 1; border-radius: 12px; background: {{t.bg}}; position: relative; display: flex; align-items: center; justify-content: center">
+                <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><path d="M21 15l-5-5L5 21"></path></svg>
+                <span style="position: absolute; left: 6px; bottom: 6px; font-size: 10px; font-weight: 700; background: rgba(0,0,0,.55); color: #fff; border-radius: 6px; padding: 2px 6px">{{t.date}}</span>
+              </div>
+            </sc-for>
+          </div>
+        </div>
+
+        <div style="background: #2C2140; border-radius: 18px; padding: 14px; display: flex; flex-direction: column; gap: 10px">
+          <h2 style="margin: 0; font-size: 15px; font-weight: 700">If you need help</h2>
+          <button style="min-height: 48px; border: 0; border-radius: 14px; background: #F4EEF9; color: #241B2F; font-size: 14px; font-weight: 700; cursor: pointer; text-align: left; padding: 0 14px">Export dated record for a lawyer or shelter</button>
+          <button style="min-height: 48px; border: 0; border-radius: 14px; background: #3A2A4F; color: #F4EEF9; font-size: 14px; font-weight: 700; cursor: pointer; text-align: left; padding: 0 14px">Share with a trusted contact</button>
+          <a href="Care.dc.html" style="min-height: 48px; border-radius: 14px; background: #3A2A4F; color: #F4EEF9; font-size: 14px; font-weight: 700; display: flex; align-items: center; padding: 0 14px">Talk privately to a counsellor</a>
+          <div style="font-size: 12px; color: #C9BCD8; line-height: 1.5">In danger right now? Call emergency services: [LOCAL EMERGENCY NUMBER]</div>
+        </div>
+      </div>
+    </div>
+  </sc-if>
+</div></template>
+<template id="tpl-Care"><div style="width: 390px; height: 844px; box-sizing: border-box; background: #F7F4FA; font-family: 'Plus Jakarta Sans', sans-serif; color: #241B2F; display: flex; flex-direction: column; overflow: hidden">
+  <div class="stagger" style="flex: 1; overflow-y: auto; padding: 24px 20px 16px; display: flex; flex-direction: column; gap: 16px">
+    <div style="display: flex; align-items: center; gap: 10px">
+      <a href="Main.dc.html" aria-label="Back" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; border-radius: 12px; background: #fff">
+        <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#241B2F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"></path></svg>
+      </a>
+      <h1 style="margin: 0; font-size: 24px; font-weight: 800">Care</h1>
+    </div>
+
+    <div role="tablist" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; background: #EDE6F3; padding: 4px; border-radius: 14px">
+      <sc-for list="{{tabs}}" as="t" hint-placeholder-count="2">
+        <button role="tab" onClick="{{t.pick}}" style="{{t.style}}">{{t.label}}</button>
+      </sc-for>
+    </div>
+
+    <div style="background: #fff; border-radius: 18px; padding: 14px; display: flex; gap: 12px; align-items: center">
+      <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#2E7D5B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+      <div style="font-size: 13px; line-height: 1.45; color: #4A3F57">{{privacy}}</div>
+    </div>
+
+    <h2 style="margin: 4px 0 0; font-size: 16px; font-weight: 700">Available now</h2>
+    <sc-for list="{{people}}" as="p" hint-placeholder-count="3">
+      <div style="background: #fff; border-radius: 18px; padding: 14px; display: flex; flex-direction: column; gap: 12px">
+        <div style="display: flex; gap: 12px; align-items: center">
+          <div style="width: 52px; height: 52px; border-radius: 50%; background: {{p.tint}}; display: flex; align-items: center; justify-content: center; font-weight: 800; color: #5B2A86; position: relative">{{p.initials}}<span class="pulse" style="position: absolute; right: 0; bottom: 2px; width: 12px; height: 12px; border-radius: 50%; background: #2E9E6B; border: 2px solid #fff"></span></div>
+          <div style="flex: 1; min-width: 0">
+            <div style="font-weight: 700; font-size: 15px">{{p.name}}</div>
+            <div style="font-size: 13px; color: #6B5F78">{{p.role}}</div>
+            <div style="font-size: 12px; color: #5B2A86; font-weight: 600; margin-top: 2px">{{p.meta}}</div>
+          </div>
+        </div>
+        <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px">
+          <button style="min-height: 44px; border: 0; border-radius: 12px; background: #5B2A86; color: #fff; font-size: 13px; font-weight: 700; cursor: pointer">Chat</button>
+          <button style="min-height: 44px; border: 0; border-radius: 12px; background: #EDE6F3; color: #5B2A86; font-size: 13px; font-weight: 700; cursor: pointer">Voice</button>
+          <button style="min-height: 44px; border: 0; border-radius: 12px; background: #EDE6F3; color: #5B2A86; font-size: 13px; font-weight: 700; cursor: pointer">Video</button>
+        </div>
+      </div>
+    </sc-for>
+
+    <a href="Vault.dc.html" style="background: #241B2F; color: #fff; border-radius: 18px; padding: 16px; display: flex; flex-direction: column; gap: 4px">
+      <span style="font-weight: 700; font-size: 15px">Feeling unsafe at home?</span>
+      <span style="font-size: 13px; color: #D9CDE6; line-height: 1.45">Talk to a trained domestic-abuse counsellor. Calls show up as “Bloom Wellness” on your bill.</span>
+    </a>
+  </div>
+</div></template>
+<template id="tpl-Guides"><div style="width: 390px; height: 844px; box-sizing: border-box; background: #F7F4FA; font-family: 'Plus Jakarta Sans', sans-serif; color: #241B2F; display: flex; flex-direction: column; overflow: hidden">
+  <div class="stagger" style="flex: 1; overflow-y: auto; padding: 24px 20px 20px; display: flex; flex-direction: column; gap: 16px">
+    <div style="display: flex; align-items: center; gap: 10px">
+      <a href="Main.dc.html" aria-label="Back" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; border-radius: 12px; background: #fff">
+        <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#241B2F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"></path></svg>
+      </a>
+      <div>
+        <h1 style="margin: 0; font-size: 24px; font-weight: 800">Guides</h1>
+        <div style="font-size: 12px; color: #6B5F78">Reviewed by Bloom midwives</div>
+      </div>
+    </div>
+
+    <div role="tablist" style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; background: #EDE6F3; padding: 4px; border-radius: 14px">
+      <sc-for list="{{tabs}}" as="t" hint-placeholder-count="4">
+        <button role="tab" onClick="{{t.pick}}" style="{{t.style}}">{{t.label}}</button>
+      </sc-for>
+    </div>
+
+    <div style="background: #5B2A86; color: #fff; border-radius: 20px; padding: 16px">
+      <div style="font-size: 12px; text-transform: uppercase; letter-spacing: 1px; color: #E6D9F2">{{weeks}}</div>
+      <div style="font-size: 18px; font-weight: 800; margin-top: 4px">{{headline}}</div>
+      <div style="font-size: 13px; color: #E6D9F2; margin-top: 6px">{{doneText}}</div>
+      <div style="height: 6px; background: rgba(255,255,255,.22); border-radius: 3px; margin-top: 10px; overflow: hidden"><div style="height: 100%; width: {{pct}}; background: #FFB59E; border-radius: 3px; transition: width .5s cubic-bezier(.2,.8,.2,1)"></div></div>
+    </div>
+
+    <div>
+      <h2 style="margin: 0 0 10px; font-size: 16px; font-weight: 700">Your to-do list</h2>
+      <div style="display: flex; flex-direction: column; gap: 8px">
+        <sc-for list="{{todos}}" as="d" hint-placeholder-count="4">
+          <button onClick="{{d.toggle}}" style="min-height: 52px; border: 0; border-radius: 14px; background: #fff; display: flex; align-items: center; gap: 12px; padding: 10px 14px; text-align: left; cursor: pointer; color: #241B2F; font-size: 14px; line-height: 1.4">
+            <span style="{{d.box}}">{{d.mark}}</span>
+            <span style="flex: 1">{{d.text}}</span>
+          </button>
+        </sc-for>
+      </div>
+    </div>
+
+    <div>
+      <h2 style="margin: 0 0 10px; font-size: 16px; font-weight: 700">Read</h2>
+      <div style="display: flex; flex-direction: column; gap: 8px">
+        <sc-for list="{{reads}}" as="r" hint-placeholder-count="3">
+          <div style="background: #fff; border-radius: 14px; padding: 12px 14px; display: flex; align-items: center; gap: 12px">
+            <div style="width: 40px; height: 40px; border-radius: 10px; background: {{r.tint}}; display: flex; align-items: center; justify-content: center; flex: none">
+              <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#5B2A86" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"></path></svg>
+            </div>
+            <div style="flex: 1; min-width: 0">
+              <div style="font-weight: 700; font-size: 14px">{{r.title}}</div>
+              <div style="font-size: 12px; color: #6B5F78">{{r.mins}}</div>
+            </div>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+
+    <div style="background: #FFE9E2; border-radius: 16px; padding: 14px; font-size: 13px; line-height: 1.5; color: #5A2A1E">
+      <strong style="color: #B23F28">Get care right away if you have:</strong> {{warning}}
+    </div>
+  </div>
+</div></template>
+<template id="tpl-Donate"><div style="width: 390px; height: 844px; box-sizing: border-box; background: #F7F4FA; font-family: 'Plus Jakarta Sans', sans-serif; color: #241B2F; display: flex; flex-direction: column; overflow: hidden; position: relative">
+  <div class="stagger" style="flex: 1; overflow-y: auto; padding: 24px 20px 96px; display: flex; flex-direction: column; gap: 16px">
+    <div style="display: flex; align-items: center; gap: 10px">
+      <a href="Main.dc.html" aria-label="Back" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; border-radius: 12px; background: #fff">
+        <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#241B2F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"></path></svg>
+      </a>
+      <div style="flex: 1">
+        <h1 style="margin: 0; font-size: 24px; font-weight: 800">Share &amp; Donate</h1>
+        <div style="font-size: 12px; color: #6B5F78">Free items from mums near you</div>
+      </div>
+    </div>
+
+    <div style="display: flex; gap: 8px; flex-wrap: wrap">
+      <sc-for list="{{cats}}" as="c" hint-placeholder-count="5">
+        <button onClick="{{c.pick}}" style="{{c.style}}">{{c.label}}</button>
+      </sc-for>
+    </div>
+
+    <div class="stagger" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px">
+      <sc-for list="{{items}}" as="it" hint-placeholder-count="4">
+        <div style="background: #fff; border-radius: 18px; overflow: hidden; display: flex; flex-direction: column">
+          <div style="height: 110px; background: {{it.tint}}; position: relative; display: flex; align-items: center; justify-content: center">
+            <svg aria-hidden="true" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#5B2A86" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20.4 6.6L16 4a4 4 0 0 1-8 0L3.6 6.6a1 1 0 0 0-.5 1.2l1 3a1 1 0 0 0 1.2.6L7 11v9a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1v-9l1.7.4a1 1 0 0 0 1.2-.6l1-3a1 1 0 0 0-.5-1.2z"></path></svg>
+            <span style="position: absolute; left: 8px; top: 8px; font-size: 11px; font-weight: 800; background: #2E7D5B; color: #fff; border-radius: 8px; padding: 3px 8px">FREE</span>
+          </div>
+          <div style="padding: 10px 12px 12px; display: flex; flex-direction: column; gap: 4px">
+            <div style="font-weight: 700; font-size: 14px; line-height: 1.3">{{it.name}}</div>
+            <div style="font-size: 12px; color: #6B5F78">{{it.meta}}</div>
+            <button style="margin-top: 6px; min-height: 40px; border: 0; border-radius: 12px; background: #EDE6F3; color: #5B2A86; font-size: 13px; font-weight: 700; cursor: pointer">Request</button>
+          </div>
+        </div>
+      </sc-for>
+    </div>
+
+    <div style="background: #E3F1EC; border-radius: 16px; padding: 14px; font-size: 13px; line-height: 1.5; color: #1F4D3A">
+      <strong>Stay safe:</strong> your address is never shown. Arrange pickup in chat and meet at a public place or a Bloom partner clinic.
+    </div>
+  </div>
+
+  <button class="bob" style="position: absolute; left: 20px; right: 20px; bottom: 24px; min-height: 54px; border: 0; border-radius: 18px; background: #5B2A86; color: #fff; font-size: 16px; font-weight: 800; display: flex; align-items: center; justify-content: center; gap: 8px; cursor: pointer; box-shadow: 0 8px 20px rgba(91,42,134,.3)">
+    <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"></path></svg>
+    List an item to donate
+  </button>
+</div></template>
+<template id="tpl-Volunteer"><div style="width: 390px; height: 844px; box-sizing: border-box; background: #F7F4FA; font-family: 'Plus Jakarta Sans', sans-serif; color: #241B2F; display: flex; flex-direction: column; overflow: hidden">
+  <div class="stagger" style="flex: 1; overflow-y: auto; padding: 24px 20px 20px; display: flex; flex-direction: column; gap: 16px">
+    <div style="display: flex; align-items: center; gap: 10px">
+      <a href="Main.dc.html" aria-label="Back" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; border-radius: 12px; background: #fff">
+        <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#241B2F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"></path></svg>
+      </a>
+      <div>
+        <h1 style="margin: 0; font-size: 24px; font-weight: 800">Volunteers</h1>
+        <div style="font-size: 12px; color: #6B5F78">Nobody should go through this alone</div>
+      </div>
+    </div>
+
+    <div role="tablist" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; background: #EDE6F3; padding: 4px; border-radius: 14px">
+      <sc-for list="{{tabs}}" as="t" hint-placeholder-count="2">
+        <button role="tab" onClick="{{t.pick}}" style="{{t.style}}">{{t.label}}</button>
+      </sc-for>
+    </div>
+
+    <sc-if value="{{showFind}}" hint-placeholder-val="{{true}}">
+      <div class="stagger" style="display: flex; flex-direction: column; gap: 12px">
+        <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px">
+          <button style="min-height: 104px; border: 0; border-radius: 18px; background: #5B2A86; color: #fff; display: flex; flex-direction: column; align-items: flex-start; justify-content: space-between; padding: 14px; text-align: left; cursor: pointer">
+            <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#FFB59E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"></path></svg>
+            <span style="font-weight: 800; font-size: 15px">Call me</span>
+          </button>
+          <button style="min-height: 104px; border: 0; border-radius: 18px; background: #fff; color: #241B2F; display: flex; flex-direction: column; align-items: flex-start; justify-content: space-between; padding: 14px; text-align: left; cursor: pointer; box-shadow: 0 1px 3px rgba(36,27,47,.08)">
+            <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#5B2A86" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"></path></svg>
+            <span style="font-weight: 800; font-size: 15px; line-height: 1.3">Come with me to antenatal</span>
+          </button>
+        </div>
+
+        <h2 style="margin: 4px 0 0; font-size: 16px; font-weight: 700">Volunteers near you</h2>
+        <sc-for list="{{vols}}" as="v" hint-placeholder-count="3">
+          <div style="background: #fff; border-radius: 18px; padding: 14px; display: flex; flex-direction: column; gap: 10px">
+            <div style="display: flex; gap: 12px; align-items: center">
+              <div style="width: 48px; height: 48px; border-radius: 50%; background: {{v.tint}}; display: flex; align-items: center; justify-content: center; font-weight: 800; color: #5B2A86; position: relative; flex: none">{{v.initials}}<span class="pulse" style="position: absolute; right: 0; bottom: 1px; width: 11px; height: 11px; border-radius: 50%; background: #2E9E6B; border: 2px solid #fff"></span></div>
+              <div style="flex: 1; min-width: 0">
+                <div style="font-weight: 700; font-size: 15px">{{v.name}} <span style="font-size: 11px; font-weight: 700; color: #2E7D5B; background: #E3F1EC; border-radius: 6px; padding: 2px 6px; margin-left: 4px">Verified</span></div>
+                <div style="font-size: 13px; color: #6B5F78; margin-top: 2px">{{v.about}}</div>
+              </div>
+            </div>
+            <div style="display: flex; gap: 6px; flex-wrap: wrap">
+              <span style="font-size: 12px; font-weight: 600; background: #EDE6F3; color: #5B2A86; border-radius: 999px; padding: 5px 10px">{{v.offer}}</span>
+              <span style="font-size: 12px; font-weight: 600; background: #FFE9E2; color: #8A3A26; border-radius: 999px; padding: 5px 10px">{{v.when}}</span>
+            </div>
+          </div>
+        </sc-for>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{showJoin}}" hint-placeholder-val="{{false}}">
+      <div class="stagger" style="display: flex; flex-direction: column; gap: 14px">
+        <div style="background: #5B2A86; color: #fff; border-radius: 20px; padding: 18px">
+          <div style="font-size: 18px; font-weight: 800">Become a Bloom volunteer</div>
+          <div style="font-size: 13px; color: #E6D9F2; margin-top: 6px; line-height: 1.5">Be a friendly voice on the phone, or walk beside a mum to her antenatal visits. Volunteers pass an ID check and a short training first.</div>
+        </div>
+
+        <h2 style="margin: 0; font-size: 16px; font-weight: 700">I can help with</h2>
+        <sc-for list="{{offers}}" as="o" hint-placeholder-count="2">
+          <button onClick="{{o.toggle}}" style="{{o.style}}">
+            <span style="flex: 1">{{o.label}}</span>
+            <span style="{{o.box}}">✓</span>
+          </button>
+        </sc-for>
+
+        <h2 style="margin: 0; font-size: 16px; font-weight: 700">I'm free on</h2>
+        <div style="display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px">
+          <sc-for list="{{days}}" as="d" hint-placeholder-count="7">
+            <button onClick="{{d.toggle}}" aria-label="{{d.full}}" style="{{d.style}}">{{d.short}}</button>
+          </sc-for>
+        </div>
+
+        <sc-if value="{{notJoined}}" hint-placeholder-val="{{true}}">
+          <button onClick="{{join}}" class="pop" style="min-height: 56px; border: 0; border-radius: 18px; background: #D9573E; color: #fff; font-size: 16px; font-weight: 800; cursor: pointer; box-shadow: 0 8px 20px rgba(217,87,62,.3)">I want to volunteer</button>
+        </sc-if>
+        <sc-if value="{{joined}}" hint-placeholder-val="{{false}}">
+          <div class="pop" style="background: #E3F1EC; border-radius: 18px; padding: 16px; display: flex; gap: 12px; align-items: center; color: #1F4D3A">
+            <svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#2E7D5B" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="M8 12l3 3 5-6"></path></svg>
+            <div style="font-size: 14px; line-height: 1.45"><strong>Thank you!</strong> We'll message you to book your ID check and training.</div>
+          </div>
+        </sc-if>
+      </div>
+    </sc-if>
+  </div>
+</div></template>
+<template id="tpl-SOS"><div style="width: 390px; height: 844px; box-sizing: border-box; background: #FFF6F3; font-family: 'Plus Jakarta Sans', sans-serif; color: #241B2F; display: flex; flex-direction: column; overflow: hidden">
+  <div style="flex: 1; overflow-y: auto; padding: 24px 20px 24px; display: flex; flex-direction: column; gap: 16px">
+    <div style="display: flex; align-items: center; gap: 10px">
+      <a href="Main.dc.html" aria-label="Back" style="width: 44px; height: 44px; flex: none; display: flex; align-items: center; justify-content: center; border-radius: 12px; background: #fff">
+        <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#241B2F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"></path></svg>
+      </a>
+      <div>
+        <h1 style="margin: 0; font-size: 24px; font-weight: 800">SOS</h1>
+        <div style="font-size: 12px; color: #6B5F78">For danger or a medical emergency</div>
+      </div>
+    </div>
+
+    <sc-if value="{{idle}}" hint-placeholder-val="{{true}}">
+      <div style="display: flex; flex-direction: column; align-items: center; gap: 18px; padding-top: 18px">
+        <div style="position: relative; width: 210px; height: 210px; display: flex; align-items: center; justify-content: center">
+          <span class="ring" aria-hidden="true" style="position: absolute; inset: 30px; border-radius: 50%; background: #D9573E"></span>
+          <span class="ring ring2" aria-hidden="true" style="position: absolute; inset: 30px; border-radius: 50%; background: #D9573E"></span>
+          <button onClick="{{send}}" style="position: relative; width: 160px; height: 160px; border-radius: 50%; border: 8px solid #FFD3C7; background: #C2392A; color: #fff; font-size: 36px; font-weight: 800; letter-spacing: 2px; cursor: pointer; box-shadow: 0 12px 30px rgba(194,57,42,.4)">SOS</button>
+        </div>
+        <p style="margin: 0; text-align: center; font-size: 14px; line-height: 1.5; color: #4A3F57; max-width: 300px">Tap to send your location to your trusted contacts. You can also press the power button 5 times, even when the phone is locked.</p>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{sent}}" hint-placeholder-val="{{false}}">
+      <div class="pop" style="background: #2E7D5B; color: #fff; border-radius: 20px; padding: 16px; display: flex; gap: 12px; align-items: center">
+        <svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="M8 12l3 3 5-6"></path></svg>
+        <div><div style="font-weight: 800; font-size: 16px">Alert sent</div><div style="font-size: 13px; color: #D8F0E5">Sharing your live location for 1 hour</div></div>
+      </div>
+    </sc-if>
+
+    <div class="stagger" style="display: flex; flex-direction: column; gap: 10px">
+      <h2 style="margin: 0; font-size: 16px; font-weight: 700">Trusted contacts</h2>
+      <sc-for list="{{contacts}}" as="c" hint-placeholder-count="3">
+        <div style="background: #fff; border-radius: 16px; padding: 12px 14px; display: flex; align-items: center; gap: 12px">
+          <div style="width: 40px; height: 40px; border-radius: 50%; background: {{c.tint}}; display: flex; align-items: center; justify-content: center; font-weight: 800; color: #5B2A86; flex: none">{{c.initial}}</div>
+          <div style="flex: 1"><div style="font-weight: 700; font-size: 14px">{{c.name}}</div><div style="font-size: 12px; color: #6B5F78">{{c.rel}}</div></div>
+          <span style="font-size: 12px; font-weight: 700; color: {{c.color}}">{{c.status}}</span>
+        </div>
+      </sc-for>
+    </div>
+
+    <div style="background: #fff; border-radius: 16px; padding: 14px; display: flex; gap: 12px; align-items: center">
+      <svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#C2392A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><path d="M12 7v6M9 10h6"></path></svg>
+      <div style="flex: 1"><div style="font-weight: 700; font-size: 14px">Nearest hospital</div><div style="font-size: 12px; color: #6B5F78">[HOSPITAL NAME] · 2.4 km · 9 min</div></div>
+      <span style="font-size: 13px; font-weight: 700; color: #5B2A86">Directions</span>
+    </div>
+
+    <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px">
+      <button style="min-height: 52px; border: 0; border-radius: 16px; background: #241B2F; color: #fff; font-size: 14px; font-weight: 700; cursor: pointer">Call emergency</button>
+      <button onClick="{{reset}}" style="min-height: 52px; border: 2px solid #DDD3E6; border-radius: 16px; background: #fff; color: #241B2F; font-size: 14px; font-weight: 700; cursor: pointer">I'm safe now</button>
+    </div>
+    <div style="font-size: 12px; color: #6B5F78; text-align: center">Emergency number: [LOCAL EMERGENCY NUMBER]</div>
+  </div>
+</div></template>
+<template id="tpl-Tracker"><div style="width: 390px; height: 844px; box-sizing: border-box; background: #F7F4FA; font-family: 'Plus Jakarta Sans', sans-serif; color: #241B2F; display: flex; flex-direction: column; overflow: hidden">
+  <div style="flex: 1; overflow-y: auto; padding: 24px 20px 24px; display: flex; flex-direction: column; gap: 16px">
+    <div style="display: flex; align-items: center; gap: 10px">
+      <a href="Main.dc.html" aria-label="Back" style="width: 44px; height: 44px; flex: none; display: flex; align-items: center; justify-content: center; border-radius: 12px; background: #fff">
+        <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#241B2F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"></path></svg>
+      </a>
+      <h1 style="margin: 0; font-size: 24px; font-weight: 800">Trackers</h1>
+    </div>
+    <div role="tablist" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; background: #EDE6F3; padding: 4px; border-radius: 14px">
+      <sc-for list="{{tabs}}" as="t" hint-placeholder-count="2">
+        <button role="tab" onClick="{{t.pick}}" style="{{t.style}}">{{t.label}}</button>
+      </sc-for>
+    </div>
+
+    <sc-if value="{{showKicks}}" hint-placeholder-val="{{true}}">
+      <div style="display: flex; flex-direction: column; align-items: center; gap: 16px">
+        <div style="font-size: 14px; color: #6B5F78; text-align: center">Tap each time you feel baby move.</div>
+        <button onClick="{{kick}}" aria-label="Count a kick" style="width: 220px; height: 220px; border-radius: 50%; border: 0; background: #5B2A86; color: #fff; cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; box-shadow: 0 0 0 14px #EDE6F3, 0 16px 34px rgba(91,42,134,.35)">
+          <span class="pop" style="font-size: 64px; font-weight: 800; line-height: 1">{{kicks}}</span>
+          <span style="font-size: 14px; color: #E6D9F2; font-weight: 600">of 10 kicks</span>
+        </button>
+        <div style="width: 100%; height: 10px; background: #EDE6F3; border-radius: 5px; overflow: hidden"><div style="height: 100%; width: {{kickPct}}; background: #D9573E; border-radius: 5px; transition: width .4s cubic-bezier(.2,.8,.2,1)"></div></div>
+        <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; width: 100%">
+          <div style="background: #fff; border-radius: 16px; padding: 12px 14px"><div style="font-size: 12px; color: #6B5F78">Session started</div><div style="font-size: 18px; font-weight: 800; margin-top: 2px">9:12 pm</div></div>
+          <div style="background: #fff; border-radius: 16px; padding: 12px 14px"><div style="font-size: 12px; color: #6B5F78">Yesterday</div><div style="font-size: 18px; font-weight: 800; margin-top: 2px">10 in 38 min</div></div>
+        </div>
+        <button onClick="{{resetKicks}}" style="min-height: 44px; border: 0; background: transparent; color: #5B2A86; font-weight: 700; font-size: 14px; cursor: pointer">Start a new session</button>
+        <div style="background: #FFE9E2; border-radius: 16px; padding: 14px; font-size: 13px; line-height: 1.5; color: #5A2A1E; width: 100%; box-sizing: border-box">If baby is moving less than usual, call your midwife or hospital straight away. Don't wait until the next day.</div>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{showContractions}}" hint-placeholder-val="{{false}}">
+      <div style="display: flex; flex-direction: column; gap: 14px">
+        <div style="background: #241B2F; color: #fff; border-radius: 22px; padding: 20px; display: flex; flex-direction: column; align-items: center; gap: 12px">
+          <div style="font-size: 13px; color: #C9BCD8">{{timerLabel}}</div>
+          <div style="font-size: 54px; font-weight: 800; font-variant-numeric: tabular-nums; line-height: 1">{{clock}}</div>
+          <button onClick="{{toggle}}" style="{{btnStyle}}">{{btnLabel}}</button>
+        </div>
+        <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px">
+          <div style="background: #fff; border-radius: 16px; padding: 12px 14px"><div style="font-size: 12px; color: #6B5F78">Avg. length</div><div style="font-size: 18px; font-weight: 800; margin-top: 2px">{{avgLen}}</div></div>
+          <div style="background: #fff; border-radius: 16px; padding: 12px 14px"><div style="font-size: 12px; color: #6B5F78">Avg. apart</div><div style="font-size: 18px; font-weight: 800; margin-top: 2px">{{avgGap}}</div></div>
+        </div>
+        <h2 style="margin: 4px 0 0; font-size: 16px; font-weight: 700">History</h2>
+        <div class="stagger" style="display: flex; flex-direction: column; gap: 8px">
+          <sc-for list="{{log}}" as="l" hint-placeholder-count="3">
+            <div style="background: #fff; border-radius: 14px; padding: 12px 14px; display: flex; justify-content: space-between; font-size: 14px">
+              <span style="font-weight: 700">{{l.at}}</span><span style="color: #4A3F57">lasted {{l.len}}</span><span style="color: #6B5F78">{{l.gap}}</span>
+            </div>
+          </sc-for>
+        </div>
+        <div style="background: #FFE9E2; border-radius: 16px; padding: 14px; font-size: 13px; line-height: 1.5; color: #5A2A1E">Call your midwife when contractions come about every 5 minutes, last about 1 minute, for an hour, or sooner if she told you to. Go in straight away if your waters break or you're bleeding.</div>
+      </div>
+    </sc-if>
+  </div>
+</div></template>
+<template id="tpl-Disguise"><div style="width: 390px; height: 844px; box-sizing: border-box; background: #F7F4FA; font-family: 'Plus Jakarta Sans', sans-serif; color: #241B2F; display: flex; flex-direction: column; overflow: hidden">
+  <sc-if value="{{showSettings}}" hint-placeholder-val="{{true}}">
+  <div style="flex: 1; overflow-y: auto; padding: 24px 20px 24px; display: flex; flex-direction: column; gap: 16px">
+    <div style="display: flex; align-items: center; gap: 10px">
+      <a href="Main.dc.html" aria-label="Back" style="width: 44px; height: 44px; flex: none; display: flex; align-items: center; justify-content: center; border-radius: 12px; background: #fff">
+        <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#241B2F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"></path></svg>
+      </a>
+      <div>
+        <h1 style="margin: 0; font-size: 24px; font-weight: 800">Disguise mode</h1>
+        <div style="font-size: 12px; color: #6B5F78">Hide Bloom behind an everyday app</div>
+      </div>
+    </div>
+    <p style="margin: 0; font-size: 14px; line-height: 1.5; color: #4A3F57">On your home screen Bloom will look and work like the app you choose. Only your secret code opens Bloom.</p>
+    <div class="stagger" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px">
+      <sc-for list="{{options}}" as="o" hint-placeholder-count="4">
+        <button onClick="{{o.pick}}" style="{{o.style}}">
+          <span style="width: 56px; height: 56px; border-radius: 16px; background: {{o.bg}}; display: flex; align-items: center; justify-content: center">
+            <svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="{{o.d}}"></path></svg>
+          </span>
+          <span style="font-size: 14px; font-weight: 700; color: #241B2F">{{o.label}}</span>
+        </button>
+      </sc-for>
+    </div>
+    <div style="background: #fff; border-radius: 16px; padding: 14px; display: flex; align-items: center; gap: 12px">
+      <div style="flex: 1"><div style="font-weight: 700; font-size: 14px">Secret code</div><div style="font-size: 12px; color: #6B5F78">In this prototype it's 1234, then =</div></div>
+      <span style="font-size: 18px; letter-spacing: 4px; font-weight: 800; color: #5B2A86">••••</span>
+    </div>
+    <div style="background: #fff; border-radius: 16px; padding: 4px 14px">
+      <label style="min-height: 52px; display: flex; align-items: center; gap: 12px; font-size: 14px; border-bottom: 1px solid #F0EAF5"><span style="flex: 1">Hide what notifications say</span><input type="checkbox" checked="" style="width: 22px; height: 22px; accent-color: #5B2A86"></label>
+      <label style="min-height: 52px; display: flex; align-items: center; gap: 12px; font-size: 14px"><span style="flex: 1">Lock the Vault when I leave the app</span><input type="checkbox" checked="" style="width: 22px; height: 22px; accent-color: #5B2A86"></label>
+    </div>
+    <button onClick="{{tryIt}}" style="min-height: 54px; border: 0; border-radius: 18px; background: #5B2A86; color: #fff; font-size: 16px; font-weight: 800; cursor: pointer">Try the disguise</button>
+  </div>
+  </sc-if>
+
+  <sc-if value="{{showCalc}}" hint-placeholder-val="{{false}}">
+  <div class="rise" style="flex: 1; background: #17141C; color: #fff; display: flex; flex-direction: column; justify-content: flex-end; padding: 24px 18px 34px; gap: 14px">
+    <sc-if value="{{unlocked}}" hint-placeholder-val="{{false}}">
+      <a href="Main.dc.html" class="pop" style="align-self: stretch; min-height: 56px; border-radius: 18px; background: #5B2A86; color: #fff; font-weight: 800; font-size: 16px; display: flex; align-items: center; justify-content: center">Code accepted · Open Bloom</a>
+    </sc-if>
+    <div style="text-align: right; font-size: 72px; font-weight: 300; line-height: 1.1; overflow: hidden; white-space: nowrap; font-variant-numeric: tabular-nums" aria-live="polite">{{display}}</div>
+    <div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px">
+      <sc-for list="{{keys}}" as="k" hint-placeholder-count="20">
+        <button onClick="{{k.press}}" aria-label="{{k.aria}}" style="{{k.style}}">{{k.label}}</button>
+      </sc-for>
+    </div>
+    <button onClick="{{back}}" style="min-height: 44px; border: 0; background: transparent; color: #8E8499; font-size: 13px; cursor: pointer">Prototype: back to settings</button>
+  </div>
+  </sc-if>
+</div></template>
+<script>
+/* Tiny runtime that plays the Bloom design screens in a normal browser.
+   Supports what the screens use: {{ path }} holes, <sc-for>, <sc-if>,
+   onClick / onChange handlers, links between screens, and DCLogic classes. */
+
+var SVG_NS = 'http://www.w3.org/2000/svg';
+var HOLE = /\{\{\s*([^}]+?)\s*\}\}/g;
+var WHOLE = /^\s*\{\{\s*([^}]+?)\s*\}\}\s*$/;
+var EVENTS = { onclick: 'click', onchange: 'input', oninput: 'input', onsubmit: 'submit' };
+
+function DCLogic(props) {
+  this.props = props || {};
+  this.state = {};
+}
+DCLogic.prototype.setState = function (patch) {
+  var next = typeof patch === 'function' ? patch(this.state, this.props) : patch;
+  this.state = Object.assign({}, this.state, next);
+  schedule();
+};
+DCLogic.prototype.forceUpdate = function () { schedule(); };
+DCLogic.prototype.renderVals = function () { return {}; };
+
+function lookup(path, scope) {
+  path = path.trim();
+  if (path === 'true') return true;
+  if (path === 'false') return false;
+  if (path === 'null') return null;
+  if (/^-?\d+(\.\d+)?$/.test(path)) return Number(path);
+  if (/^(['"]).*\1$/.test(path)) return path.slice(1, -1);
+  var parts = path.split('.');
+  var v = scope;
+  for (var i = 0; i < parts.length; i++) {
+    if (v == null) return undefined;
+    v = v[parts[i]];
+  }
+  return v;
+}
+
+function interp(str, scope) {
+  return str.replace(HOLE, function (_, p) {
+    var v = lookup(p, scope);
+    return v == null ? '' : String(v);
+  });
+}
+
+/* Render template nodes into fresh DOM nodes. */
+function renderNodes(nodes, scope, inSvg, out) {
+  for (var i = 0; i < nodes.length; i++) renderNode(nodes[i], scope, inSvg, out);
+  return out;
+}
+
+function renderNode(node, scope, inSvg, out) {
+  if (node.nodeType === 3) {
+    out.push(document.createTextNode(interp(node.nodeValue, scope)));
+    return;
+  }
+  if (node.nodeType !== 1) return;
+  var tag = node.localName;
+  if (tag === 'sc-for') {
+    var m = WHOLE.exec(node.getAttribute('list') || '');
+    var list = m ? lookup(m[1], scope) : [];
+    var as = node.getAttribute('as') || 'item';
+    (list || []).forEach(function (item, idx) {
+      var s = Object.create(scope);
+      s[as] = item;
+      s.$index = idx;
+      renderNodes(node.childNodes, s, inSvg, out);
+    });
+    return;
+  }
+  if (tag === 'sc-if') {
+    var c = WHOLE.exec(node.getAttribute('value') || '');
+    if (c && lookup(c[1], scope)) renderNodes(node.childNodes, scope, inSvg, out);
+    return;
+  }
+  var svg = inSvg || tag === 'svg';
+  var el = svg ? document.createElementNS(SVG_NS, tag) : document.createElement(tag);
+  for (var a = 0; a < node.attributes.length; a++) {
+    var attr = node.attributes[a];
+    var name = attr.name;
+    if (name.indexOf('hint-') === 0) continue;
+    var whole = WHOLE.exec(attr.value);
+    if (EVENTS[name]) {
+      var fn = whole ? lookup(whole[1], scope) : null;
+      if (typeof fn === 'function') {
+        el.__h = el.__h || {};
+        el.__h[EVENTS[name]] = fn;
+      }
+      continue;
+    }
+    var val = whole ? lookup(whole[1], scope) : interp(attr.value, scope);
+    if (val === false || val == null) continue;
+    el.setAttribute(name, val === true ? '' : String(val));
+  }
+  var kids = node.localName === 'template' ? node.content.childNodes : node.childNodes;
+  renderNodes(kids, scope, svg, []).forEach(function (k) { el.appendChild(k); });
+  out.push(el);
+}
+
+/* Patch the live DOM to match freshly rendered nodes, keeping existing nodes
+   (so entrance animations don't replay and typing keeps its focus). */
+function morph(parent, fresh) {
+  var old = Array.prototype.slice.call(parent.childNodes);
+  for (var i = 0; i < fresh.length; i++) {
+    var o = old[i], n = fresh[i];
+    if (!o) { parent.appendChild(n); continue; }
+    if (o.nodeType !== n.nodeType || o.nodeName !== n.nodeName) { parent.replaceChild(n, o); continue; }
+    if (o.nodeType === 3) {
+      if (o.nodeValue !== n.nodeValue) o.nodeValue = n.nodeValue;
+      continue;
+    }
+    var na = n.attributes, oa = o.attributes, k;
+    for (k = oa.length - 1; k >= 0; k--) if (!n.hasAttribute(oa[k].name)) o.removeAttribute(oa[k].name);
+    for (k = 0; k < na.length; k++) if (o.getAttribute(na[k].name) !== na[k].value) o.setAttribute(na[k].name, na[k].value);
+    if (o.tagName === 'INPUT') {
+      var v = n.getAttribute('value') || '';
+      if (o.type !== 'checkbox' && o.value !== v) o.value = v;
+    }
+    o.__h = n.__h;
+    morph(o, Array.prototype.slice.call(n.childNodes));
+  }
+  for (var j = old.length - 1; j >= fresh.length; j--) parent.removeChild(old[j]);
+}
+
+var phone, current, currentName, pending = false;
+
+function schedule() {
+  if (pending) return;
+  pending = true;
+  requestAnimationFrame(function () { pending = false; paint(); });
+}
+
+function paint() {
+  if (!current) return;
+  var tpl = document.getElementById('tpl-' + currentName);
+  var vals = current.renderVals() || {};
+  morph(phone, renderNodes(tpl.content.childNodes, vals, false, []));
+}
+
+function go(name) {
+  if (!screens[name]) name = Object.keys(screens)[0];
+  if (current && current.componentWillUnmount) current.componentWillUnmount();
+  currentName = name;
+  current = new screens[name]({});
+  phone.innerHTML = '';
+  paint();
+  if (current.componentDidMount) current.componentDidMount();
+}
+
+function routeFromHash() {
+  var name = decodeURIComponent(location.hash.replace(/^#\/?/, ''));
+  go(name || startName);
+}
+
+function fit() {
+  var w = window.innerWidth, h = window.innerHeight;
+  var narrow = w <= 860;
+  var s = narrow ? Math.min(w / 390, h / 844) : Math.min(1, (h - 60) / 844);
+  phone.style.transform = 'scale(' + s + ')';
+  phone.style.margin = ((844 * s - 844) / 2) + 'px ' + ((390 * s - 390) / 2) + 'px';
+}
+
+function handle(ev) {
+  var t = ev.target;
+  if (ev.type === 'click') {
+    var a = t.closest && t.closest('a[href]');
+    if (a && phone.contains(a)) {
+      var href = a.getAttribute('href');
+      var m = /([A-Za-z0-9_-]+)\.dc\.html$/.exec(href);
+      if (m) {
+        ev.preventDefault();
+        if (('#' + m[1]) === location.hash || (!location.hash && m[1] === startName)) go(m[1]);
+        else location.hash = m[1];
+        return;
+      }
+    }
+  }
+  for (var el = t; el && el !== phone; el = el.parentNode) {
+    if (el.__h && el.__h[ev.type]) {
+      el.__h[ev.type](ev);
+      if (ev.type === 'submit') ev.preventDefault();
+      return;
+    }
+  }
+}
+
+var startName;
+function start(first) {
+  startName = first;
+  phone = document.getElementById('phone');
+  ['click', 'input', 'submit'].forEach(function (type) { phone.addEventListener(type, handle); });
+  window.addEventListener('hashchange', routeFromHash);
+  window.addEventListener('resize', fit);
+  fit();
+  routeFromHash();
+}
+
+var screens = {};
+screens["Main"] = (function () {
+class Component extends DCLogic {
+  renderVals() {
+    const apps = [
+      ['My circle', 'Circle.dc.html', '#5B2A86', 18, 'M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z'],
+      ['C-section mamas', 'Circle.dc.html', '#2E7D5B', 6, 'M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8z'],
+      ['Guides', 'Guides.dc.html', '#B85F1F', 0, 'M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5zM4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5'],
+      ['Doctor', 'Care.dc.html', '#C2462F', 0, 'M4.8 2.3A.3.3 0 1 0 5 2H4a2 2 0 0 0-2 2v5a6 6 0 0 0 12 0V4a2 2 0 0 0-2-2h-1a.2.2 0 1 0 .3.3M8 15v1a6 6 0 0 0 12 0v-4M20 8a2 2 0 1 1 0 4 2 2 0 0 1 0-4z'],
+      ['Therapist', 'Care.dc.html', '#7A4FB5', 0, 'M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zM8 14s1.5 2 4 2 4-2 4-2M9 9h.01M15 9h.01'],
+      ['Volunteers', 'Volunteer.dc.html', '#2F6FAE', 0, 'M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 3a4 4 0 1 1 0 8 4 4 0 0 1 0-8zM22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8'],
+      ['Share & Donate', 'Donate.dc.html', '#A83A62', 2, 'M20 12v10H4V12M2 7h20v5H2zM12 22V7M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7zM12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z'],
+      ['Kicks & contractions', 'Tracker.dc.html', '#3B7B7C', 0, 'M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zM12 6v6l4 2'],
+      ['Safe Vault', 'Vault.dc.html', '#241B2F', 0, 'M6 11h12a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2zM8 11V7a4 4 0 0 1 8 0v4']
+    ].map(([label, href, bg, badge, d]) => ({ label, href, bg, badge, d, hasBadge: badge > 0 }));
+    return { apps };
+  }
+}
+return Component;
+})();
+screens["Circle"] = (function () {
+class Component extends DCLogic {
+  constructor(p) {
+    super(p);
+    this.state = { draft: '', sent: [] };
+  }
+  renderVals() {
+    const base = [
+      { who: 'Chioma · wk 23', initial: 'C', tint: '#FFE9E2', text: 'Felt the first proper kick last night at 2am. Cried a little!' },
+      { who: 'Ruth · wk 21', initial: 'R', tint: '#E3F1EC', text: 'Same! Anyone else getting lower back pain when lying down?' },
+      { who: 'Mama in week 22', initial: 'M', tint: '#EDE6F3', text: 'A pillow between the knees helped me a lot. Also left side.' },
+      { who: 'Ife · wk 24', initial: 'I', tint: '#FFE9E2', text: 'Anatomy scan tomorrow and I’m so nervous. Any tips?' }
+    ].map((m) => ({ ...m, mine: false, other: true }));
+    const mine = this.state.sent.map((text) => ({ text, mine: true, other: false }));
+    return {
+      msgs: base.concat(mine),
+      draft: this.state.draft,
+      type: (e) => this.setState({ draft: e.target.value }),
+      send: () => {
+        const t = this.state.draft.trim();
+        if (t) this.setState({ sent: this.state.sent.concat(t), draft: '' });
+      }
+    };
+  }
+}
+return Component;
+})();
+screens["Vault"] = (function () {
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { locked: true }; }
+  renderVals() {
+    const bgs = ['#5B4A70', '#6E4B5E', '#4A5A6E', '#5E6A5A', '#6E5B4A', '#4F4A70', '#6A4F6E', '#4A6A66', '#5A4F5E'];
+    const dates = ['12 Dec', '12 Dec', '9 Dec', '2 Dec', '28 Nov', '28 Nov', '20 Nov', '14 Nov', '3 Nov'];
+    return {
+      locked: this.state.locked,
+      open: !this.state.locked,
+      unlock: () => this.setState({ locked: false }),
+      tiles: bgs.map((bg, i) => ({ bg, date: dates[i] }))
+    };
+  }
+}
+return Component;
+})();
+screens["Care"] = (function () {
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { tab: 0 }; }
+  renderVals() {
+    const on = 'min-height: 44px; border: 0; border-radius: 10px; background: #fff; color: #5B2A86; font-weight: 700; font-size: 14px; cursor: pointer; box-shadow: 0 1px 3px rgba(36,27,47,.1)';
+    const off = 'min-height: 44px; border: 0; border-radius: 10px; background: transparent; color: #5E526B; font-weight: 600; font-size: 14px; cursor: pointer';
+    const tabs = ['Doctors & midwives', 'Therapists'].map((label, i) => ({ label, style: this.state.tab === i ? on : off, pick: () => this.setState({ tab: i }) }));
+    const docs = [
+      { name: 'Dr. Ngozi Eze', initials: 'NE', tint: '#FFE9E2', role: 'Obstetrician · 12 yrs', meta: 'Replies in ~5 min' },
+      { name: 'Funmi Adeyemi', initials: 'FA', tint: '#E3F1EC', role: 'Certified midwife', meta: 'Replies in ~2 min' },
+      { name: 'Dr. Sarah Okoro', initials: 'SO', tint: '#EDE6F3', role: 'GP · C-section recovery', meta: 'Next slot 11:40 pm' }
+    ];
+    const ther = [
+      { name: 'Aisha Bello', initials: 'AB', tint: '#EDE6F3', role: 'Perinatal therapist', meta: 'Anxiety · low mood' },
+      { name: 'Grace Nwosu', initials: 'GN', tint: '#FFE9E2', role: 'Trauma & abuse counsellor', meta: 'Safe, confidential' },
+      { name: 'Tolu Martins', initials: 'TM', tint: '#E3F1EC', role: 'Postpartum specialist', meta: 'Next slot tomorrow' }
+    ];
+    return {
+      tabs,
+      people: this.state.tab === 0 ? docs : ther,
+      privacy: this.state.tab === 0
+        ? 'Share your scans and notes with a doctor only when you choose. Chats are private.'
+        : 'Therapy sessions are confidential and never shown in your circles or profile.'
+    };
+  }
+}
+return Component;
+})();
+screens["Guides"] = (function () {
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { tab: 1, done: {} }; }
+  renderVals() {
+    const data = [
+      { label: '1st', weeks: 'Weeks 1–13', headline: 'Laying the foundation',
+        todos: ['Take folic acid / prenatal vitamins daily', 'Book your first antenatal visit', 'Eat small, frequent meals for nausea', 'Avoid alcohol, smoking and raw meat'],
+        reads: [['What happens at your first scan', '4 min'], ['Morning sickness: what helps', '3 min'], ['Feelings in early pregnancy', '5 min']],
+        warning: 'heavy bleeding, severe belly pain, or vomiting so much you can’t keep water down.' },
+      { label: '2nd', weeks: 'Weeks 14–27', headline: 'Growing and glowing',
+        todos: ['Anatomy scan (around 18–22 weeks)', 'Glucose test (around 24–28 weeks)', 'Start sleeping on your side', 'Notice your baby’s movement pattern'],
+        reads: [['Understanding your anatomy scan', '5 min'], ['Back pain and sleep tips', '3 min'], ['Exercise that’s safe now', '4 min']],
+        warning: 'bleeding, fluid leaking, severe headache or blurry vision, or fewer baby movements.' },
+      { label: '3rd', weeks: 'Weeks 28–40', headline: 'Getting ready to meet baby',
+        todos: ['Pack your hospital bag', 'Write a birth plan with your midwife', 'Learn the signs of labour', 'Plan your route to the hospital'],
+        reads: [['Is this real labour?', '4 min'], ['Planned and emergency C-sections', '6 min'], ['What to pack for you and baby', '3 min']],
+        warning: 'waters breaking, bleeding, severe swelling or headache, or baby moving less than usual.' },
+      { label: 'After', weeks: 'Postpartum · first 6 weeks', headline: 'Healing after birth',
+        todos: ['C-section: keep the wound clean and dry', 'Rest, and don’t lift anything heavier than baby', 'Book your 6-week postnatal check', 'Check in on your mood with someone you trust'],
+        reads: [['C-section recovery week by week', '6 min'], ['Baby blues or postpartum depression?', '5 min'], ['Breastfeeding first steps', '4 min']],
+        warning: 'very heavy bleeding, fever, a red or leaking wound, chest pain, or thoughts of harming yourself or baby.' }
+    ];
+    const on = 'min-height: 44px; border: 0; border-radius: 10px; background: #fff; color: #5B2A86; font-weight: 700; font-size: 13px; cursor: pointer; box-shadow: 0 1px 3px rgba(36,27,47,.1)';
+    const off = 'min-height: 44px; border: 0; border-radius: 10px; background: transparent; color: #5E526B; font-weight: 600; font-size: 13px; cursor: pointer';
+    const cur = data[this.state.tab];
+    const tabs = data.map((d, i) => ({ label: d.label, style: this.state.tab === i ? on : off, pick: () => this.setState({ tab: i }) }));
+    const boxOn = 'width: 24px; height: 24px; flex: none; border-radius: 8px; background: #2E7D5B; color: #fff; display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 800; transform: scale(1.08); transition: background .25s, transform .25s';
+    const boxOff = 'width: 24px; height: 24px; flex: none; border-radius: 8px; border: 2px solid #C9BCD8; box-sizing: border-box; color: transparent; display: flex; align-items: center; justify-content: center; font-size: 14px; transition: background .25s, transform .25s';
+    let count = 0;
+    const todos = cur.todos.map((text, i) => {
+      const key = this.state.tab + '-' + i;
+      const isDone = !!this.state.done[key];
+      if (isDone) count++;
+      return { text, box: isDone ? boxOn : boxOff, mark: '✓',
+        toggle: () => this.setState({ done: { ...this.state.done, [key]: !isDone } }) };
+    });
+    const tints = ['#EDE6F3', '#FFE9E2', '#E3F1EC'];
+    return {
+      tabs, todos,
+      weeks: cur.weeks, headline: cur.headline, warning: cur.warning,
+      pct: Math.round(count / cur.todos.length * 100) + '%',
+      doneText: count + ' of ' + cur.todos.length + ' done',
+      reads: cur.reads.map(([title, mins], i) => ({ title, mins: mins + ' read', tint: tints[i] }))
+    };
+  }
+}
+return Component;
+})();
+screens["Donate"] = (function () {
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { cat: 'All' }; }
+  renderVals() {
+    const all = [
+      { name: 'Maternity dresses (3)', meta: 'Size M · Lekki · 1 km', cat: 'Maternity', tint: '#FFE9E2' },
+      { name: 'Newborn onesies bundle', meta: '0–3 months · Yaba', cat: 'Baby clothes', tint: '#EDE6F3' },
+      { name: 'Baby stroller', meta: 'Good condition · Ikeja', cat: 'Gear', tint: '#E3F1EC' },
+      { name: 'Nursing bras (2)', meta: 'Size 36C · Surulere', cat: 'Maternity', tint: '#FFE9E2' },
+      { name: 'Baby carrier wrap', meta: 'Like new · Ajah', cat: 'Gear', tint: '#E3F1EC' },
+      { name: 'Unopened diapers', meta: 'Size 1 · 2 packs · Yaba', cat: 'Essentials', tint: '#EDE6F3' }
+    ];
+    const labels = ['All', 'Maternity', 'Baby clothes', 'Gear', 'Essentials'];
+    const on = 'min-height: 40px; border: 0; border-radius: 999px; padding: 0 14px; background: #5B2A86; color: #fff; font-size: 13px; font-weight: 700; cursor: pointer';
+    const off = 'min-height: 40px; border: 0; border-radius: 999px; padding: 0 14px; background: #EDE6F3; color: #5B2A86; font-size: 13px; font-weight: 600; cursor: pointer';
+    return {
+      cats: labels.map((label) => ({ label, style: this.state.cat === label ? on : off, pick: () => this.setState({ cat: label }) })),
+      items: this.state.cat === 'All' ? all : all.filter((i) => i.cat === this.state.cat)
+    };
+  }
+}
+return Component;
+})();
+screens["Volunteer"] = (function () {
+class Component extends DCLogic {
+  constructor(p) {
+    super(p);
+    this.state = { tab: 0, offers: { calls: true, antenatal: false }, days: { Tue: true, Sat: true }, joined: false };
+  }
+  renderVals() {
+    const on = 'min-height: 44px; border: 0; border-radius: 10px; background: #fff; color: #5B2A86; font-weight: 700; font-size: 14px; cursor: pointer; box-shadow: 0 1px 3px rgba(36,27,47,.1)';
+    const off = 'min-height: 44px; border: 0; border-radius: 10px; background: transparent; color: #5E526B; font-weight: 600; font-size: 14px; cursor: pointer';
+    const tabs = ['Get support', 'Volunteer'].map((label, i) => ({ label, style: this.state.tab === i ? on : off, pick: () => this.setState({ tab: i }) }));
+    const offerList = [['calls', 'Phone calls: a friendly chat'], ['antenatal', 'Going with a mum to antenatal visits']];
+    const offers = offerList.map(([k, label]) => {
+      const sel = !!this.state.offers[k];
+      return {
+        label,
+        style: 'min-height: 56px; border: 2px solid ' + (sel ? '#5B2A86' : '#E4DCEC') + '; border-radius: 16px; background: #fff; display: flex; align-items: center; gap: 12px; padding: 0 14px; text-align: left; font-size: 14px; font-weight: 600; color: #241B2F; cursor: pointer',
+        box: 'width: 24px; height: 24px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 14px; transition: background .25s; ' + (sel ? 'background: #5B2A86; color: #fff' : 'background: #EDE6F3; color: transparent'),
+        toggle: () => this.setState({ offers: { ...this.state.offers, [k]: !sel } })
+      };
+    });
+    const dayList = [['Mon', 'Monday'], ['Tue', 'Tuesday'], ['Wed', 'Wednesday'], ['Thu', 'Thursday'], ['Fri', 'Friday'], ['Sat', 'Saturday'], ['Sun', 'Sunday']];
+    const days = dayList.map(([short, full]) => {
+      const sel = !!this.state.days[short];
+      return {
+        short: short.slice(0, 2), full,
+        style: 'min-height: 44px; border: 0; border-radius: 12px; font-size: 12px; font-weight: 700; cursor: pointer; padding: 0; ' + (sel ? 'background: #5B2A86; color: #fff' : 'background: #fff; color: #5E526B'),
+        toggle: () => this.setState({ days: { ...this.state.days, [short]: !sel } })
+      };
+    });
+    const vols = [
+      { name: 'Bisi O.', initials: 'BO', tint: '#FFE9E2', about: 'Mum of 3 · speaks Yoruba & English', offer: 'Calls + antenatal visits', when: 'Free today' },
+      { name: 'Kemi A.', initials: 'KA', tint: '#E3F1EC', about: 'Retired nurse · Yaba', offer: 'Antenatal companion', when: 'Tue & Thu mornings' },
+      { name: 'Hauwa M.', initials: 'HM', tint: '#EDE6F3', about: 'Had 2 C-sections · Igbo & Hausa', offer: 'Phone calls', when: 'Evenings' }
+    ];
+    return {
+      tabs, offers, days, vols,
+      showFind: this.state.tab === 0,
+      showJoin: this.state.tab === 1,
+      joined: this.state.joined,
+      notJoined: !this.state.joined,
+      join: () => this.setState({ joined: true })
+    };
+  }
+}
+return Component;
+})();
+screens["SOS"] = (function () {
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { sent: false }; }
+  renderVals() {
+    const sent = this.state.sent;
+    const people = [['Mama (Mum)', 'Family', 'M', '#FFE9E2'], ['Tolu', 'Best friend', 'T', '#E3F1EC'], ['Bisi O.', 'Bloom volunteer', 'B', '#EDE6F3']];
+    return {
+      sent, idle: !sent,
+      send: () => this.setState({ sent: true }),
+      reset: () => this.setState({ sent: false }),
+      contacts: people.map(([name, rel, initial, tint]) => ({ name, rel, initial, tint, status: sent ? 'Notified' : 'Ready', color: sent ? '#2E7D5B' : '#6B5F78' }))
+    };
+  }
+}
+return Component;
+})();
+screens["Tracker"] = (function () {
+class Component extends DCLogic {
+  constructor(p) {
+    super(p);
+    this.state = { tab: 0, kicks: 6, running: false, start: 0, now: 0,
+      log: [{ t: 21 * 3600 + 40 * 60, len: 52 }, { t: 21 * 3600 + 47 * 60, len: 48 }, { t: 21 * 3600 + 53 * 60 + 30, len: 61 }] };
+  }
+  componentDidMount() { this.iv = setInterval(() => { if (this.state.running) this.setState({ now: Date.now() }); }, 250); }
+  componentWillUnmount() { clearInterval(this.iv); }
+  renderVals() {
+    const st = this.state;
+    const on = 'min-height: 44px; border: 0; border-radius: 10px; background: #fff; color: #5B2A86; font-weight: 700; font-size: 14px; cursor: pointer; box-shadow: 0 1px 3px rgba(36,27,47,.1)';
+    const off = 'min-height: 44px; border: 0; border-radius: 10px; background: transparent; color: #5E526B; font-weight: 600; font-size: 14px; cursor: pointer';
+    const tabs = ['Kick counter', 'Contractions'].map((label, i) => ({ label, style: st.tab === i ? on : off, pick: () => this.setState({ tab: i }) }));
+    const pad = (n) => (n < 10 ? '0' : '') + n;
+    const secs = st.running ? Math.floor((st.now - st.start) / 1000) : 0;
+    const fmtDur = (s) => Math.floor(s / 60) + ':' + pad(s % 60);
+    const fmtTime = (t) => { const h = Math.floor(t / 3600) % 24, m = Math.floor(t / 60) % 60; return ((h % 12) || 12) + ':' + pad(m) + (h >= 12 ? ' pm' : ' am'); };
+    const L = st.log;
+    const gaps = L.slice(1).map((x, i) => x.t - L[i].t);
+    const avgLen = Math.round(L.reduce((a, x) => a + x.len, 0) / L.length);
+    const avgGap = gaps.length ? Math.round(gaps.reduce((a, b) => a + b, 0) / gaps.length) : 0;
+    const log = L.map((x, i) => ({ at: fmtTime(x.t), len: x.len + 's', gap: i ? fmtDur(x.t - L[i - 1].t) + ' apart' : 'first' })).reverse();
+    return {
+      tabs, showKicks: st.tab === 0, showContractions: st.tab === 1,
+      kicks: st.kicks, kickPct: Math.min(100, st.kicks * 10) + '%',
+      kick: () => this.setState({ kicks: Math.min(10, st.kicks + 1) }),
+      resetKicks: () => this.setState({ kicks: 0 }),
+      clock: fmtDur(secs),
+      timerLabel: st.running ? 'Contraction in progress' : 'Tap start when a contraction begins',
+      btnLabel: st.running ? 'Stop' : 'Start',
+      btnStyle: 'min-height: 52px; min-width: 180px; border: 0; border-radius: 26px; font-size: 16px; font-weight: 800; cursor: pointer; ' + (st.running ? 'background: #D9573E; color: #fff' : 'background: #FFB59E; color: #2A1A16'),
+      toggle: () => {
+        if (!st.running) { const n = Date.now(); this.setState({ running: true, start: n, now: n }); return; }
+        const last = L[L.length - 1];
+        const len = Math.max(1, secs);
+        const t = last.t + Math.max(60, Math.round(avgGap || 360));
+        this.setState({ running: false, log: L.concat({ t, len }) });
+      },
+      avgLen: avgLen + ' sec', avgGap: fmtDur(avgGap) + ' min',
+      log
+    };
+  }
+}
+return Component;
+})();
+screens["Disguise"] = (function () {
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { choice: 'calc', view: 'settings', disp: '0', unlocked: false }; }
+  calc(expr) {
+    const toks = expr.match(/\d+\.?\d*|[+\-×÷]/g) || [];
+    let v = parseFloat(toks[0] || '0');
+    for (let i = 1; i < toks.length - 1; i += 2) {
+      const n = parseFloat(toks[i + 1]), o = toks[i];
+      v = o === '+' ? v + n : o === '-' ? v - n : o === '×' ? v * n : n === 0 ? NaN : v / n;
+    }
+    return isFinite(v) ? String(Math.round(v * 1e8) / 1e8) : 'Error';
+  }
+  renderVals() {
+    const st = this.state;
+    const opts = [
+      ['calc', 'Calculator', '#2B2733', 'M7 2h10a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zM8 6h8v4H8zM8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01M16 18h.01'],
+      ['weather', 'Weather', '#2F6FAE', 'M17.5 19H9a7 7 0 1 1 6.7-9h1.8a4.5 4.5 0 1 1 0 9z'],
+      ['notes', 'Notes', '#B8862B', 'M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6M8 13h8M8 17h5'],
+      ['off', 'No disguise', '#5B2A86', 'M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8z']
+    ];
+    const options = opts.map(([id, label, bg, d]) => ({ label, bg, d,
+      style: 'min-height: 120px; border-radius: 18px; background: #fff; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; cursor: pointer; border: 2px solid ' + (st.choice === id ? '#5B2A86' : 'transparent') + '; box-shadow: 0 1px 3px rgba(36,27,47,.08)',
+      pick: () => this.setState({ choice: id }) }));
+    const labels = ['C', '±', '%', '÷', '7', '8', '9', '×', '4', '5', '6', '-', '1', '2', '3', '+', '0', '00', '.', '='];
+    const ops = ['÷', '×', '-', '+', '='];
+    const press = (k) => {
+      let d = st.disp;
+      if (k === 'C') return this.setState({ disp: '0', unlocked: false });
+      if (k === '=') {
+        if (d === '1234') return this.setState({ unlocked: true });
+        return this.setState({ disp: this.calc(d) });
+      }
+      if (k === '±' || k === '%') return;
+      if (d === '0' || d === 'Error') d = '';
+      this.setState({ disp: (d + k).slice(-10) });
+    };
+    const keys = labels.map((k) => ({ label: k, aria: k === '-' ? 'minus' : k,
+      press: () => press(k),
+      style: 'aspect-ratio: 1 / 1; border: 0; border-radius: 50%; font-size: 26px; cursor: pointer; ' + (ops.includes(k) ? 'background: #E07A3F; color: #fff' : ['C', '±', '%'].includes(k) ? 'background: #A9A3B0; color: #17141C' : 'background: #34303B; color: #fff') }));
+    return {
+      options, keys, display: st.disp, unlocked: st.unlocked,
+      showSettings: st.view === 'settings', showCalc: st.view === 'calc',
+      tryIt: () => this.setState({ view: 'calc', disp: '0', unlocked: false }),
+      back: () => this.setState({ view: 'settings' })
+    };
+  }
+}
+return Component;
+})();
+start("Main");
+</script>
+</body>
+</html>

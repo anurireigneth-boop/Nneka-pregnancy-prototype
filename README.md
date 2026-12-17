@@ -1,6 +1,24 @@
 # bloom-pregnancy-prototype
 
 
+## Try it
+
+Open `index.html` in any browser. It's a standalone, clickable version of all 10 screens.
+On a computer it shows in a phone frame; on a phone it fills the screen.
+Link straight to a screen with `#` + its name, e.g. `index.html#SOS` or `index.html#Vault`.
+
+## Deploy on Vercel
+
+Import this repo on vercel.com, leave Framework Preset on **Other**, and click Deploy.
+No build step is needed: Vercel serves `index.html` as it is.
+
+## Updating the screens
+
+Edit the files in `design/`, then run `python3 build.py` to rebuild `index.html`
+(`runtime.js` is the small player that runs the screens outside the design canvas).
+
+## Design source
+
 These are the source files of the Bloom app design (10 phone screens, 390 × 844).
 
 | File | Screen |
