@@ -3,7 +3,7 @@
 
 ## Try it
 
-Open `index.html` in any browser. It's a standalone, clickable version of all 10 screens.
+Open `index.html` in any browser. It's a standalone, clickable version of all 11 screens.
 On a computer it shows in a phone frame; on a phone it fills the screen.
 Link straight to a screen with `#` + its name, e.g. `index.html#SOS` or `index.html#Vault`.
 
@@ -19,10 +19,11 @@ Edit the files in `design/`, then run `python3 build.py` to rebuild `index.html`
 
 ## Design source
 
-These are the source files of the Bloom app design (10 phone screens, 390 × 844).
+These are the source files of the Bloom app design (11 phone screens, 390 × 844).
 
 | File | Screen |
 |---|---|
+| design/Welcome.dc.html | Welcome: logo, tap to open |
 | design/Main.dc.html | Home: app-style menu |
 | design/Circle.dc.html | Trimester chat room |
 | design/Vault.dc.html | Private Safe Vault |

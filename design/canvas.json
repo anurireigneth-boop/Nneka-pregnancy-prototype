@@ -1,114 +1,106 @@
 {
   "v": 3,
-  "attachments": {},
-  "boards": {
-    "Care.dc.html": {
-      "h": 844,
-      "is_interactive": true,
-      "title": "4 · Talk to a doctor or therapist",
-      "w": 390,
-      "x": 1410,
-      "y": 0
-    },
-    "Circle.dc.html": {
-      "h": 844,
-      "is_interactive": true,
-      "title": "2 · Trimester chat room",
-      "w": 390,
-      "x": 470,
-      "y": 0
-    },
-    "Disguise.dc.html": {
-      "h": 844,
-      "is_interactive": true,
-      "title": "10 · Disguise mode",
-      "w": 390,
-      "x": 4230,
-      "y": 0
-    },
-    "Donate.dc.html": {
-      "h": 844,
-      "is_interactive": true,
-      "title": "6 · Share & Donate",
-      "w": 390,
-      "x": 2350,
-      "y": 0
-    },
-    "Guides.dc.html": {
-      "h": 844,
-      "is_interactive": true,
-      "title": "5 · Guides: trimesters & postpartum",
-      "w": 390,
-      "x": 1880,
-      "y": 0
-    },
-    "Main.dc.html": {
-      "h": 844,
-      "is_interactive": true,
-      "title": "1 · Home & trimester circles",
-      "w": 390,
-      "x": 0,
-      "y": 0
-    },
-    "SOS.dc.html": {
-      "h": 844,
-      "is_interactive": true,
-      "title": "8 · SOS",
-      "w": 390,
-      "x": 3290,
-      "y": 0
-    },
-    "Tracker.dc.html": {
-      "h": 844,
-      "is_interactive": true,
-      "title": "9 · Kick counter & contraction timer",
-      "w": 390,
-      "x": 3760,
-      "y": 0
-    },
-    "Vault.dc.html": {
-      "h": 844,
-      "is_interactive": true,
-      "title": "3 · Private Safe Vault",
-      "w": 390,
-      "x": 940,
-      "y": 0
-    },
-    "Volunteer.dc.html": {
-      "h": 844,
-      "is_interactive": true,
-      "title": "7 · Volunteers: calls & antenatal company",
-      "w": 390,
-      "x": 2820,
-      "y": 0
-    }
-  },
   "createdOnFiles": {
-    "at": "2026-12-17T22:30:00Z",
-    "v": 1
+    "v": 1,
+    "at": "2026-12-17T22:30:00Z"
   },
-  "designSystems": [],
+  "title": "Bloom pregnancy app UX",
   "launch": {
     "view": "canvas"
   },
-  "notes": {
-    "title": {
-      "kind": "title1",
-      "maxW": 4620,
-      "text": "Bloom: community, safety & care for pregnant women",
-      "w": 240,
+  "pages": [],
+  "boards": {
+    "Main.dc.html": {
       "x": 0,
-      "y": -300
-    },
-    "vaultnote": {
-      "fill": "purple",
-      "text": "Safety design: the Vault has its own PIN, never shows in the phone's photo roll, has a one-tap Quick Exit back to a harmless screen, and can export dated evidence for a lawyer or shelter.",
+      "y": 0,
       "w": 390,
+      "h": 844,
+      "title": "1 · Home & trimester circles",
+      "is_interactive": true
+    },
+    "Circle.dc.html": {
+      "x": 470,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "2 · Trimester chat room",
+      "is_interactive": true
+    },
+    "Vault.dc.html": {
       "x": 940,
-      "y": 900
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "3 · Private Safe Vault",
+      "is_interactive": true
+    },
+    "Care.dc.html": {
+      "x": 1410,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "4 · Talk to a doctor or therapist",
+      "is_interactive": true
+    },
+    "Guides.dc.html": {
+      "x": 1880,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "5 · Guides: trimesters & postpartum",
+      "is_interactive": true
+    },
+    "Donate.dc.html": {
+      "x": 2350,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "6 · Share & Donate",
+      "is_interactive": true
+    },
+    "Volunteer.dc.html": {
+      "x": 2820,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "7 · Volunteers: calls & antenatal company",
+      "is_interactive": true
+    },
+    "SOS.dc.html": {
+      "x": 3290,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "8 · SOS",
+      "is_interactive": true
+    },
+    "Tracker.dc.html": {
+      "x": 3760,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "9 · Kick counter & contraction timer",
+      "is_interactive": true
+    },
+    "Disguise.dc.html": {
+      "x": 4230,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "10 · Disguise mode",
+      "is_interactive": true
+    },
+    "Welcome.dc.html": {
+      "x": -470,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "0 · Welcome",
+      "is_interactive": true
     }
   },
   "order": [
+    "Welcome.dc.html",
     "Main.dc.html",
     "Circle.dc.html",
     "Vault.dc.html",
@@ -120,6 +112,23 @@
     "Tracker.dc.html",
     "Disguise.dc.html"
   ],
-  "pages": [],
-  "title": "Bloom pregnancy app UX"
+  "notes": {
+    "title": {
+      "x": -470,
+      "y": -300,
+      "text": "Bloom: community, safety & care for pregnant women",
+      "kind": "title1",
+      "maxW": 5090,
+      "w": 240
+    },
+    "vaultnote": {
+      "x": 940,
+      "y": 900,
+      "w": 390,
+      "text": "Safety design: the Vault has its own PIN, never shows in the phone's photo roll, has a one-tap Quick Exit back to a harmless screen, and can export dated evidence for a lawyer or shelter.",
+      "fill": "purple"
+    }
+  },
+  "designSystems": [],
+  "attachments": {}
 }

@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Bloom welcome</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+<style>
+body{margin:0}
+a{color:#5B2A86;text-decoration:none}a:hover{color:#3E1A5E}
+button{font-family:inherit}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}}
+@keyframes pop{from{opacity:0;transform:scale(.8)}}
+@keyframes spinin{from{transform:rotate(-200deg)}}
+@keyframes pulse{50%{transform:scale(1.4);opacity:.5}}
+@keyframes bob{50%{transform:translateY(-6px)}}
+@keyframes beat{0%,40%,100%{transform:scale(1)}20%{transform:scale(1.18)}}
+.rise{animation:rise .55s cubic-bezier(.2,.8,.2,1) both}.pop{animation:pop .45s cubic-bezier(.3,1.5,.5,1) both}
+.stagger>*{animation:rise .55s cubic-bezier(.2,.8,.2,1) both}
+.stagger>*:nth-child(2){animation-delay:.06s}.stagger>*:nth-child(3){animation-delay:.12s}.stagger>*:nth-child(4){animation-delay:.18s}.stagger>*:nth-child(5){animation-delay:.24s}.stagger>*:nth-child(6){animation-delay:.3s}.stagger>*:nth-child(n+7){animation-delay:.36s}
+.pulse{animation:pulse 1.6s ease-in-out infinite}.bob{animation:bob 2.6s ease-in-out infinite}.beat{animation:beat 1.4s ease-in-out infinite}.spinin{animation:spinin 1s cubic-bezier(.2,.8,.2,1) both}
+button,a{transition:transform .15s,background .25s,color .25s,box-shadow .25s}button:active,a:active{transform:scale(.96)}
+.dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#8C7BA0;animation:bob 1s ease-in-out infinite}.dot:nth-child(2){animation-delay:.15s}.dot:nth-child(3){animation-delay:.3s}
+@keyframes petalfall{0%{transform:translate(0,calc(-1 * var(--y) - 40px)) rotate(0deg)}50%{transform:translate(var(--dx),calc((900px - var(--y)) / 2 - var(--y) / 2)) rotate(180deg)}100%{transform:translate(calc(var(--dx) * -1),calc(900px - var(--y))) rotate(360deg)}}
+.petal{position:absolute;animation:petalfall var(--t) linear infinite;animation-delay:var(--d)}
+@media (prefers-reduced-motion: reduce){*,*>*{animation:none!important;transition:none!important}}
+
+@keyframes bloomin{from{transform:scale(.2) rotate(-120deg);opacity:0}}
+.bloomin{animation:bloomin 1.2s cubic-bezier(.2,.9,.3,1.2) both}
+@keyframes breathe{50%{opacity:.55}}
+.breathe{animation:breathe 2s ease-in-out infinite}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #FFF7FA; font-family: 'Plus Jakarta Sans', sans-serif; color: #241B2F; display: flex; flex-direction: column; overflow: hidden">
+  <a href="Main.dc.html" aria-label="Open Bloom" style="flex: 1; position: relative; isolation: isolate; overflow: hidden; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; padding: 40px 32px; text-decoration: none; color: #241B2F">
+  <div aria-hidden="true" style="position: absolute; inset: 0; z-index: -1; pointer-events: none; overflow: hidden">
+    <sc-for list="{{petals}}" as="p" hint-placeholder-count="22">
+      <span class="petal" style="{{p.style}}"><svg width="100%" height="100%" viewBox="0 0 20 20"><path d="M10 1.5 L8.2 3.4 C4.6 5.6 3 9.6 4.4 13.4 C5.6 16.6 8.4 18.4 10 18.6 C11.6 18.4 14.4 16.6 15.6 13.4 C17 9.6 15.4 5.6 11.8 3.4z" fill="{{p.fill}}"></path></svg></span>
+    </sc-for>
+  </div>
+    <div class="bloomin" style="width: 190px; height: 190px; border-radius: 50%; background: #fff; display: flex; align-items: center; justify-content: center; box-shadow: 0 0 0 16px rgba(249,184,203,.25), 0 20px 50px rgba(91,42,134,.18)">
+      <svg role="img" aria-label="Bloom logo" width="150" height="150" viewBox="-60 -60 120 120"><path d="M0 -6 C-14 -16 -18 -36 -7 -48 L0 -42 L7 -48 C18 -36 14 -16 0 -6z" fill="#F9B8CB" stroke="#E78AA5" stroke-width="1.5" transform="rotate(0)"></path><path d="M0 -6 C-14 -16 -18 -36 -7 -48 L0 -42 L7 -48 C18 -36 14 -16 0 -6z" fill="#FCD5E0" stroke="#E78AA5" stroke-width="1.5" transform="rotate(72)"></path><path d="M0 -6 C-14 -16 -18 -36 -7 -48 L0 -42 L7 -48 C18 -36 14 -16 0 -6z" fill="#F9B8CB" stroke="#E78AA5" stroke-width="1.5" transform="rotate(144)"></path><path d="M0 -6 C-14 -16 -18 -36 -7 -48 L0 -42 L7 -48 C18 -36 14 -16 0 -6z" fill="#FCD5E0" stroke="#E78AA5" stroke-width="1.5" transform="rotate(216)"></path><path d="M0 -6 C-14 -16 -18 -36 -7 -48 L0 -42 L7 -48 C18 -36 14 -16 0 -6z" fill="#F9B8CB" stroke="#E78AA5" stroke-width="1.5" transform="rotate(288)"></path><circle r="17" fill="#5B2A86"></circle><path d="M0 7 C-9 0 -10 -7 -5.5 -9 C-3 -10 -1 -8.5 0 -6.5 C1 -8.5 3 -10 5.5 -9 C10 -7 9 0 0 7z" fill="#FFB59E"></path><circle cx="14.7" cy="-20.2" r="2.4" fill="#C2185B"></circle><circle cx="23.8" cy="7.7" r="2.4" fill="#C2185B"></circle><circle cx="0.0" cy="25.0" r="2.4" fill="#C2185B"></circle><circle cx="-23.8" cy="7.7" r="2.4" fill="#C2185B"></circle><circle cx="-14.7" cy="-20.2" r="2.4" fill="#C2185B"></circle></svg>
+    </div>
+    <div class="rise" style="display: flex; flex-direction: column; align-items: center; gap: 8px; animation-delay: .5s">
+      <h1 style="margin: 8px 0 0; font-size: 52px; font-weight: 800; letter-spacing: -1.5px; color: #5B2A86">Bloom</h1>
+      <p style="margin: 0; font-size: 16px; line-height: 1.5; color: #4A3F57; text-align: center; max-width: 280px">Community, care and safety for every stage of pregnancy</p>
+    </div>
+    <div class="rise" style="position: absolute; left: 0; right: 0; bottom: 64px; display: flex; flex-direction: column; align-items: center; gap: 12px; animation-delay: 1s">
+      <span style="min-height: 56px; padding: 0 36px; border-radius: 28px; background: #5B2A86; color: #fff; font-size: 17px; font-weight: 800; display: flex; align-items: center; gap: 10px; box-shadow: 0 12px 28px rgba(91,42,134,.3)">
+        Open my profile
+        <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
+      </span>
+      <span class="breathe" style="font-size: 13px; color: #6B5F78">Tap anywhere to begin</span>
+    </div>
+  </a>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const petals = [];
+    for (let i = 0; i < 22; i++) {
+      const r = (n) => ((Math.sin(i * 12.9898 + n * 78.233) * 43758.5453) % 1 + 1) % 1;
+      const size = Math.round(10 + r(1) * 10);
+      petals.push({
+        fill: r(2) > 0.5 ? '#F9B8CB' : '#FCD5E0',
+        style: 'left: ' + Math.round(r(3) * 370) + 'px; top: ' + Math.round(r(4) * 800) + 'px; width: ' + size + 'px; height: ' + size + 'px; opacity: ' + (0.55 + r(5) * 0.4).toFixed(2) + '; --y: ' + Math.round(r(4) * 800) + 'px; --dx: ' + Math.round(10 + r(6) * 30) + 'px; --t: ' + (9 + r(7) * 8).toFixed(1) + 's; --d: -' + (r(8) * 12).toFixed(1) + 's'
+      });
+    }
+    return { petals };
+  }
+}
+</script>
+</body>
+</html>
