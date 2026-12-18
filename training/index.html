@@ -309,8 +309,11 @@ const Q = [
  ["You feel low after a hard call. What can you do?", ["Talk to the Bloom volunteer lead without naming the mum", "Post about it online", "Tell friends the mum's story", "Stop answering without telling anyone"], "g-you"],
  ["What is a safe word for?", ["A password to the Bloom app", "A signal from the mum that she can't talk or needs help now", "A code for volunteers' discounts", "A greeting at the clinic"], "g-risk"]
 ];
-// Paste your Google Apps Script web app URL here (see the bloom-volunteer-training README). It ends in /exec.
+// Optional: your Google Apps Script web app URL (see README.md), ending in /exec.
+// Leave empty to use the simple mode: the page marks the quiz and emails each result to EMAIL_TO.
 const ENDPOINT = '';
+const EMAIL_TO = 'anurireigneth@gmail.com';
+const KEY = [2, 0, 2, 1, 2, 1, 2, 0, 2, 1, 1, 0, 0, 2, 1, 0, 0, 1, 1, 2, 0, 1, 1, 2, 1, 2, 0, 1, 0, 1];
 const PASS = 24, MAX = 2;
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -330,7 +333,13 @@ addEventListener('hashchange', show); show();
 
 const normPhone = p => { let d = p.replace(/\D/g, ''); if (d.startsWith('234')) d = '0' + d.slice(3); return d; };
 
+function local(k, v) { try { if (v === undefined) return JSON.parse(localStorage.getItem(k) || 'null'); localStorage.setItem(k, JSON.stringify(v)); } catch (e) { return null; } }
+function localStatus(email, phone) {
+  const a = local('bloomQuiz:e:' + email) || { count: 0, passed: false }, b = local('bloomQuiz:p:' + normPhone(phone)) || { count: 0, passed: false };
+  return { count: Math.max(a.count, b.count), passed: a.passed || b.passed };
+}
 async function getCount(email, phone) {
+  if (!ENDPOINT) return localStatus(email, phone);
   const r = await fetch(ENDPOINT + '?email=' + encodeURIComponent(email) + '&phone=' + encodeURIComponent(phone));
   const d = await r.json();
   if (!d.ok) throw new Error(d.error || 'check failed');
@@ -347,7 +356,6 @@ $('detailsForm').addEventListener('submit', async e => {
   set('fEmail', 'eEmail', /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email) ? '' : 'Please enter a valid email address.');
   $('eForm').textContent = '';
   if (!ok) return;
-  if (!ENDPOINT) { $('eForm').textContent = 'The quiz is not connected yet. The organiser needs to add the Google Apps Script link (see the bloom-volunteer-training README).'; return; }
   $('startBtn').disabled = true; $('startBtn').textContent = 'Checking…';
   let c;
   try { c = await getCount(email, phone); } catch (err) { $('eForm').textContent = 'We could not reach the quiz server. Please check your connection and try again.'; $('startBtn').disabled = false; $('startBtn').textContent = 'Start the quiz'; return; }
@@ -383,12 +391,25 @@ $('qForm').addEventListener('submit', async e => {
 async function finish() {
   $('nextBtn').disabled = true; $('nextBtn').textContent = 'Sending…';
   let d;
-  try {
+  if (!ENDPOINT) {
+    const wrongIdx = KEY.map((a, i) => answers[i] === a ? null : i).filter(i => i !== null);
+    const sc = KEY.length - wrongIdx.length, ps = sc >= PASS, at = prevCount + 1;
+    const st = { count: at, passed: ps };
+    local('bloomQuiz:e:' + me.email, st); local('bloomQuiz:p:' + normPhone(me.phone), st);
+    let sent = false;
+    try {
+      const r = await fetch('https://formsubmit.co/ajax/' + EMAIL_TO, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify({ _subject: 'Bloom volunteer quiz: ' + me.name + (ps ? ' PASSED' : ' did not pass') + ' (' + sc + '/' + KEY.length + ')', _template: 'table', _captcha: 'false',
+          'Full name': me.name, 'Phone': me.phone, 'Email': me.email, 'Attempt': at + ' of ' + MAX, 'Score': sc + ' / ' + KEY.length, 'Result': ps ? 'PASSED - invite to ID check and training' : 'Not passed', 'Time': new Date().toString() }) });
+      const j = await r.json(); sent = r.ok && String(j.success) === 'true';
+    } catch (err) { sent = false; }
+    d = { ok: sent, score: sc, passed: ps, attempt: at, wrong: wrongIdx, unsent: !sent };
+  } else try {
     const r = await fetch(ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ name: me.name, phone: me.phone, email: me.email, answers }) });
     d = await r.json();
   } catch (err) { d = { ok: false, error: 'network' }; }
   $('nextBtn').disabled = false; $('nextBtn').textContent = 'Submit answers';
-  if (!d.ok) {
+  if (!d.ok && !d.unsent) {
     $('eQ').textContent = d.error === 'no_attempts_left' ? 'You have used both attempts.' : d.error === 'already_passed' ? 'You have already passed.' : 'Your answers could not be sent. Please check your connection and press Submit again.';
     if (d.error === 'no_attempts_left' || d.error === 'already_passed') { $('qForm').hidden = true; const rr = $('resultBox'); rr.hidden = false; rr.className = 'panel result'; rr.innerHTML = '<h2>' + (d.error === 'already_passed' ? 'You have already passed' : 'No attempts left') + '</h2><p class="sub">' + (d.error === 'already_passed' ? 'Bloom will contact you about your ID check and training.' : 'You have used both attempts, so the quiz is now closed to you. Thank you for your interest in Bloom.') + '</p>'; }
     return;
@@ -404,7 +425,7 @@ async function finish() {
       ? 'Thank you, ' + esc(me.name.split(' ')[0]) + '. Bloom will contact you on ' + esc(me.email) + ' or ' + esc(me.phone) + ' to book your ID check and training.'
       : 'You need ' + PASS + ' to pass. ' + (left > 0 ? 'You have 1 attempt left. Re-read these parts of the guide first:' : 'You have used both attempts, so the quiz is now closed to you. Thank you for your interest in Bloom.')}</p>
     ${!passed && left > 0 ? '<div class="topics"><ul style="margin:0">' + wrong.map(t => `<li><a href="#${t}">${esc(topicName[t])}</a></li>`).join('') + '</ul></div><div class="nav" style="justify-content:center"><a class="btn ghost" href="#guide">Back to the guide</a><button class="btn primary" type="button" id="retry">Try again</button></div>' : ''}
-    ${saved ? '<p class="note">Your result has been sent to the Bloom volunteer team.</p>' : ''}`;
+    ${saved ? '<p class="note">Your result has been sent to the Bloom volunteer team.</p>' : '<p class="note">We could not send your result automatically. Please send a screenshot of this screen to ' + EMAIL_TO + '.</p>'}`;
   const rb = document.getElementById('retry');
   if (rb) rb.addEventListener('click', () => { r.hidden = true; $('detailsForm').hidden = false; window.scrollTo(0, 0); });
 }
