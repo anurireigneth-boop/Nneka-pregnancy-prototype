@@ -18,6 +18,10 @@ Open `index.html` in any browser. It's a standalone, clickable version of all 12
 On a computer it shows in a phone frame; on a phone it fills the screen.
 Link straight to a screen with `#` + its name, e.g. `index.html#SOS` or `index.html#Vault`.
 
+## Volunteer training
+
+`training/index.html` is the volunteer guide and 30-question quiz, opened from the app's Volunteer tab (`/training/`). Results are marked and emailed by a Google Apps Script; setup steps are in the separate `bloom-volunteer-training` repo's README. Paste the script's `/exec` link into `ENDPOINT` in `training/index.html`.
+
 ## Deploy on Vercel
 
 Import this repo on vercel.com, leave Framework Preset on **Other**, and click Deploy.
