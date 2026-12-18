@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Bloom Companion</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+<style>
+body{margin:0}
+a{color:#5B2A86;text-decoration:none}a:hover{color:#3E1A5E}
+button{font-family:inherit}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}}
+@keyframes pop{from{opacity:0;transform:scale(.8)}}
+@keyframes spinin{from{transform:rotate(-200deg)}}
+@keyframes pulse{50%{transform:scale(1.4);opacity:.5}}
+@keyframes bob{50%{transform:translateY(-6px)}}
+@keyframes beat{0%,40%,100%{transform:scale(1)}20%{transform:scale(1.18)}}
+.rise{animation:rise .55s cubic-bezier(.2,.8,.2,1) both}.pop{animation:pop .45s cubic-bezier(.3,1.5,.5,1) both}
+.stagger>*{animation:rise .55s cubic-bezier(.2,.8,.2,1) both}
+.stagger>*:nth-child(2){animation-delay:.06s}.stagger>*:nth-child(3){animation-delay:.12s}.stagger>*:nth-child(4){animation-delay:.18s}.stagger>*:nth-child(5){animation-delay:.24s}.stagger>*:nth-child(6){animation-delay:.3s}.stagger>*:nth-child(n+7){animation-delay:.36s}
+.pulse{animation:pulse 1.6s ease-in-out infinite}.bob{animation:bob 2.6s ease-in-out infinite}.beat{animation:beat 1.4s ease-in-out infinite}.spinin{animation:spinin 1s cubic-bezier(.2,.8,.2,1) both}
+button,a{transition:transform .15s,background .25s,color .25s,box-shadow .25s}button:active,a:active{transform:scale(.96)}
+.dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#8C7BA0;animation:bob 1s ease-in-out infinite}.dot:nth-child(2){animation-delay:.15s}.dot:nth-child(3){animation-delay:.3s}
+@keyframes petalfall{0%{transform:translate(0,calc(-1 * var(--y) - 40px)) rotate(0deg)}50%{transform:translate(var(--dx),calc((900px - var(--y)) / 2 - var(--y) / 2)) rotate(180deg)}100%{transform:translate(calc(var(--dx) * -1),calc(900px - var(--y))) rotate(360deg)}}
+.petal{position:absolute;animation:petalfall var(--t) linear infinite;animation-delay:var(--d)}
+@media (prefers-reduced-motion: reduce){*,*>*{animation:none!important;transition:none!important}}
+
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #F7F4FA; font-family: 'Plus Jakarta Sans', sans-serif; color: #241B2F; display: flex; flex-direction: column; overflow: hidden">
+  <header style="background: #fff; padding: 22px 16px 12px; border-bottom: 1px solid #ECE6F1; display: flex; flex-direction: column; gap: 8px">
+    <div style="display: flex; align-items: center; gap: 10px">
+      <a href="Main.dc.html" aria-label="Back" style="width: 44px; height: 44px; flex: none; display: flex; align-items: center; justify-content: center; border-radius: 12px; background: #fff">
+        <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#241B2F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"></path></svg>
+      </a>
+      <div style="width: 44px; height: 44px; border-radius: 50%; background: #5B2A86; display: flex; align-items: center; justify-content: center; flex: none" class="pop"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#FFB59E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"></path><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"></path></svg></div>
+      <div style="flex: 1; min-width: 0">
+        <h1 style="margin: 0; font-size: 18px; font-weight: 800">Bloom Companion</h1>
+        <div style="font-size: 12px; color: #2E7D5B; font-weight: 600"><span class="pulse" style="display: inline-block">●</span> Morning check-in</div>
+      </div>
+      <button onClick="{{toggleMem}}" style="min-height: 44px; border: 0; border-radius: 12px; background: #EDE6F3; color: #5B2A86; font-size: 12px; font-weight: 800; padding: 0 12px; cursor: pointer">{{memLabel}}</button>
+    </div>
+    <div style="font-size: 11.5px; color: #6B5F78; line-height: 1.4">Bloom Companion is an AI. It remembers what you tell it so you never repeat yourself, but it doesn't replace your midwife or doctor.</div>
+  </header>
+
+  <sc-if value="{{showMem}}" hint-placeholder-val="{{false}}">
+    <div class="rise" style="background: #fff; border-bottom: 1px solid #ECE6F1; padding: 12px 16px 16px; display: flex; flex-direction: column; gap: 8px">
+      <div style="font-size: 13px; font-weight: 800">What I remember about you</div>
+      <sc-for list="{{mem}}" as="k" hint-placeholder-count="4">
+        <div style="display: flex; align-items: center; gap: 8px; background: #F7F4FA; border-radius: 12px; padding: 4px 4px 4px 12px">
+          <span style="flex: 1; font-size: 13px">{{k.text}}</span>
+          <button onClick="{{k.forget}}" aria-label="Forget this" style="width: 36px; height: 36px; border: 0; border-radius: 10px; background: #fff; color: #B23F28; font-size: 18px; font-weight: 800; cursor: pointer">×</button>
+        </div>
+      </sc-for>
+      <sc-if value="{{memEmpty}}" hint-placeholder-val="{{false}}"><div style="font-size: 13px; color: #6B5F78">Nothing saved. Everything is forgotten.</div></sc-if>
+      <div style="font-size: 11.5px; color: #6B5F78">Only you can see this. Tap × to make me forget something.</div>
+    </div>
+  </sc-if>
+
+  <div class="stagger" style="flex: 1; overflow-y: auto; padding: 16px; display: flex; flex-direction: column; gap: 12px">
+    <div style="align-self: center; font-size: 12px; color: #6B5F78; background: #EDE6F3; border-radius: 999px; padding: 4px 12px">Today · 7:30 am</div>
+    <sc-for list="{{msgs}}" as="m" hint-placeholder-count="2">
+      <sc-if value="{{m.ai}}" hint-placeholder-val="{{true}}">
+        <div class="rise" style="align-self: flex-start; max-width: 82%; background: #fff; border-radius: 18px 18px 18px 4px; padding: 10px 14px; font-size: 14px; line-height: 1.45; box-shadow: 0 1px 2px rgba(36,27,47,.06)">{{m.text}}</div>
+      </sc-if>
+      <sc-if value="{{m.me}}" hint-placeholder-val="{{false}}">
+        <div class="rise" style="align-self: flex-end; max-width: 78%; background: #5B2A86; color: #fff; border-radius: 18px 18px 4px 18px; padding: 10px 14px; font-size: 14px; line-height: 1.45">{{m.text}}</div>
+      </sc-if>
+    </sc-for>
+    <sc-if value="{{alert}}" hint-placeholder-val="{{false}}">
+      <div class="pop" style="background: #FFE9E2; border-radius: 18px; padding: 14px; display: flex; flex-direction: column; gap: 10px">
+        <div style="font-size: 14px; font-weight: 800; color: #8A2A18">This needs checking today</div>
+        <a href="Care.dc.html" style="min-height: 48px; border-radius: 14px; background: #C2392A; color: #fff; font-size: 15px; font-weight: 800; display: flex; align-items: center; justify-content: center">Talk to a midwife now</a>
+        <a href="SOS.dc.html" style="min-height: 44px; border-radius: 14px; background: #fff; color: #8A2A18; font-size: 14px; font-weight: 700; display: flex; align-items: center; justify-content: center">It's an emergency: SOS</a>
+      </div>
+    </sc-if>
+    <sc-if value="{{therapist}}" hint-placeholder-val="{{false}}">
+      <a href="Care.dc.html" class="pop" style="min-height: 48px; border-radius: 14px; background: #7A4FB5; color: #fff; font-size: 15px; font-weight: 800; display: flex; align-items: center; justify-content: center">Talk to a therapist today</a>
+    </sc-if>
+    <sc-if value="{{showMoods}}" hint-placeholder-val="{{true}}">
+      <div style="display: flex; flex-wrap: wrap; gap: 8px">
+        <sc-for list="{{moods}}" as="o" hint-placeholder-count="5">
+          <button onClick="{{o.pick}}" style="min-height: 44px; border: 1.5px solid #DDD3E6; border-radius: 999px; background: #fff; color: #5B2A86; font-size: 14px; font-weight: 700; padding: 0 16px; cursor: pointer">{{o.label}}</button>
+        </sc-for>
+      </div>
+    </sc-if>
+  </div>
+
+  <div style="background: #fff; border-top: 1px solid #ECE6F1; padding: 10px 12px 24px; display: flex; gap: 8px">
+    <label for="cmsg" style="position: absolute; left: -9999px">Message</label>
+    <input id="cmsg" value="{{draft}}" onChange="{{type}}" placeholder="Tell me how you feel…" style="flex: 1; min-height: 44px; border: 1px solid #DDD3E6; border-radius: 22px; padding: 0 16px; font-size: 14px; background: #F7F4FA; color: #241B2F">
+    <button onClick="{{send}}" aria-label="Send" style="width: 44px; height: 44px; border: 0; border-radius: 50%; background: #5B2A86; display: flex; align-items: center; justify-content: center; cursor: pointer">
+      <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4z"></path></svg>
+    </button>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(p) {
+    super(p);
+    this.state = {
+      msgs: [{ who: 'ai', text: 'Good morning, Amara. You are 22 weeks today, and baby is about the size of a papaya. How are you feeling this morning?' }],
+      moodsOn: true, draft: '', alert: false, therapist: false, showMem: false,
+      mem: ['Due 14 April 2027, week 22', 'First pregnancy', 'Back has been aching since Tuesday', 'Likes to chat in English and Pidgin', 'Antenatal visit next Thursday']
+    };
+  }
+  say(mine, reply, extra) {
+    this.setState({ msgs: this.state.msgs.concat({ who: 'me', text: mine }), moodsOn: false, draft: '' });
+    setTimeout(() => this.setState(Object.assign({ msgs: this.state.msgs.concat({ who: 'ai', text: reply }) }, extra || {})), 700);
+  }
+  renderVals() {
+    const st = this.state;
+    const replies = {
+      Great: 'I love that! Yesterday you said your back was aching. Is it any better? Remember to drink water and sleep on your side tonight.',
+      Okay: 'Thank you for checking in. Is anything on your mind today? I am here, and I will remind you about your antenatal visit on Thursday.',
+      Tired: 'Feeling tired at 22 weeks is very common. Try a short rest after lunch. If you also feel dizzy or short of breath, tell me and I will connect you to a midwife.',
+      Worried: 'I am sorry you are feeling worried. Do you want to tell me what is on your mind? Nothing is too small to ask.',
+      Low: 'Thank you for telling me. Low days happen, and you do not have to carry them alone. Would you like to talk to a therapist today?'
+    };
+    const moods = ['Great', 'Okay', 'Tired', 'Worried', 'Low'].map((label) => ({
+      label, pick: () => this.say(label, replies[label], label === 'Low' ? { therapist: true } : null)
+    }));
+    const urgent = /bleed|blood|moving less|not moving|less movement|pain|headache|blurr|fluid|water broke|waters|fever|dizz|swollen|swelling/i;
+    const mem = st.mem.map((text, i) => ({ text, forget: () => this.setState({ mem: st.mem.filter((_, j) => j !== i) }) }));
+    return {
+      msgs: st.msgs.map((m) => ({ text: m.text, ai: m.who === 'ai', me: m.who === 'me' })),
+      moods, showMoods: st.moodsOn, alert: st.alert, therapist: st.therapist,
+      showMem: st.showMem, memLabel: st.showMem ? 'Close' : 'Memory',
+      toggleMem: () => this.setState({ showMem: !st.showMem }),
+      mem, memEmpty: mem.length === 0,
+      draft: st.draft,
+      type: (e) => this.setState({ draft: e.target.value }),
+      send: () => {
+        const t = st.draft.trim();
+        if (!t) return;
+        if (urgent.test(t)) {
+          this.say(t, 'Thank you for telling me. That should be checked by a midwife today, so please do not wait. I can connect you now.', { alert: true });
+        } else {
+          this.say(t, 'Thank you for sharing that. I will remember it and ask you about it tomorrow morning.', { mem: [t.length > 60 ? t.slice(0, 57) + '...' : t].concat(st.mem) });
+        }
+      }
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -14,7 +14,7 @@ This is a design only and isn't in the playable app yet. Source: `docs/sign-up/s
 
 ## Try it
 
-Open `index.html` in any browser. It's a standalone, clickable version of all 11 screens.
+Open `index.html` in any browser. It's a standalone, clickable version of all 12 screens.
 On a computer it shows in a phone frame; on a phone it fills the screen.
 Link straight to a screen with `#` + its name, e.g. `index.html#SOS` or `index.html#Vault`.
 
@@ -30,7 +30,7 @@ Edit the files in `design/`, then run `python3 build.py` to rebuild `index.html`
 
 ## Design source
 
-These are the source files of the Bloom app design (11 phone screens, 390 × 844).
+These are the source files of the Bloom app design (12 phone screens, 390 × 844).
 
 | File | Screen |
 |---|---|
@@ -42,6 +42,7 @@ These are the source files of the Bloom app design (11 phone screens, 390 × 844
 | design/Guides.dc.html | Trimester & postpartum guides |
 | design/Donate.dc.html | Share & Donate |
 | design/Volunteer.dc.html | Volunteers: calls & antenatal company |
+| design/Companion.dc.html | Bloom Companion: AI morning check-in that remembers her |
 | design/SOS.dc.html | SOS emergency |
 | design/Tracker.dc.html | Kick counter & contraction timer |
 | design/Disguise.dc.html | Disguise mode (calculator) |

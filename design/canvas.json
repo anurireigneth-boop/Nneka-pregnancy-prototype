@@ -97,6 +97,14 @@
       "h": 844,
       "title": "0 · Welcome",
       "is_interactive": true
+    },
+    "Companion.dc.html": {
+      "x": 4700,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "11 · Bloom Companion (AI check-in)",
+      "is_interactive": true
     }
   },
   "order": [
@@ -110,7 +118,8 @@
     "Volunteer.dc.html",
     "SOS.dc.html",
     "Tracker.dc.html",
-    "Disguise.dc.html"
+    "Disguise.dc.html",
+    "Companion.dc.html"
   ],
   "notes": {
     "title": {
@@ -118,7 +127,7 @@
       "y": -300,
       "text": "Bloom: community, safety & care for pregnant women",
       "kind": "title1",
-      "maxW": 5090,
+      "maxW": 5560,
       "w": 240
     },
     "vaultnote": {
