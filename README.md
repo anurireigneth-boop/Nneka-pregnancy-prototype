@@ -1,6 +1,17 @@
 # bloom-pregnancy-prototype
 
 
+## Sign-up flow (design)
+
+![Bloom sign-up flow](docs/sign-up/Bloom-sign-up-flow.png)
+
+A planned sign-up of 8 steps, about a minute: phone **or** email with a one-time code (no password),
+a nickname instead of a real name, due date (which picks her week and circle), language and preferences,
+optional privacy settings (private PIN, calculator disguise, trusted contacts, hidden notification text),
+and a community promise. Codes sent by text or email never mention Bloom.
+
+This is a design only and isn't in the playable app yet. Source: `docs/sign-up/sign-up-flow.html`.
+
 ## Try it
 
 Open `index.html` in any browser. It's a standalone, clickable version of all 11 screens.
