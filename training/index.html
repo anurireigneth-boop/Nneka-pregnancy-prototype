@@ -22,6 +22,17 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
 </style>
 </head>
 <body>
+<style>
+#proc{position:fixed;inset:0;z-index:50;background:rgba(36,27,47,.55);display:flex;align-items:center;justify-content:center;padding:24px}
+#proc[hidden]{display:none}
+#proc .box{background:#fff;border-radius:24px;padding:32px 28px;max-width:340px;width:100%;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.25)}
+#proc .spin{width:56px;height:56px;margin:0 auto 18px;border-radius:50%;border:6px solid #EDE4F5;border-top-color:#5B2A86;animation:procspin .9s linear infinite}
+#proc h3{margin:0 0 6px;font-size:20px;color:#241B2F}#proc p{margin:0;color:#6b6175;font-size:15px;line-height:1.45}
+@keyframes procspin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){#proc .spin{animation-duration:2.5s}}
+</style>
+<div id="proc" hidden role="alertdialog" aria-live="assertive" aria-label="Processing"><div class="box"><div class="spin" aria-hidden="true"></div><h3>Processing your answers…</h3><p id="procMsg">Marking your quiz and sending your result to the Bloom team. Please don’t close this page.</p></div></div>
+
 
 <style>
 header{padding:18px 0}header .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px}
@@ -389,7 +400,8 @@ $('qForm').addEventListener('submit', async e => {
 });
 
 async function finish() {
-  $('nextBtn').disabled = true; $('nextBtn').textContent = 'Sending…';
+  $('nextBtn').disabled = true; $('prevBtn').disabled = true; $('nextBtn').textContent = 'Processing…';
+  $('proc').hidden = false; const procStart = Date.now();
   let d;
   if (!ENDPOINT) {
     const wrongIdx = KEY.map((a, i) => answers[i] === a ? null : i).filter(i => i !== null);
@@ -408,7 +420,9 @@ async function finish() {
     const r = await fetch(ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ name: me.name, phone: me.phone, email: me.email, answers }) });
     d = await r.json();
   } catch (err) { d = { ok: false, error: 'network' }; }
-  $('nextBtn').disabled = false; $('nextBtn').textContent = 'Submit answers';
+  const wait = 1500 - (Date.now() - procStart); if (wait > 0) await new Promise(res => setTimeout(res, wait));
+  $('proc').hidden = true;
+  $('nextBtn').disabled = false; $('prevBtn').disabled = cur === 0; $('nextBtn').textContent = 'Submit answers';
   if (!d.ok && !d.unsent) {
     $('eQ').textContent = d.error === 'no_attempts_left' ? 'You have used both attempts.' : d.error === 'already_passed' ? 'You have already passed.' : 'Your answers could not be sent. Please check your connection and press Submit again.';
     if (d.error === 'no_attempts_left' || d.error === 'already_passed') { $('qForm').hidden = true; const rr = $('resultBox'); rr.hidden = false; rr.className = 'panel result'; rr.innerHTML = '<h2>' + (d.error === 'already_passed' ? 'You have already passed' : 'No attempts left') + '</h2><p class="sub">' + (d.error === 'already_passed' ? 'Bloom will contact you about your ID check and training.' : 'You have used both attempts, so the quiz is now closed to you. Thank you for your interest in Bloom.') + '</p>'; }
