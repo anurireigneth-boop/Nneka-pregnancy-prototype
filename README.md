@@ -3,12 +3,12 @@
 
 ## Sign-up flow (design)
 
-![Bloom sign-up flow](docs/sign-up/Bloom-sign-up-flow.png)
+![Nneka sign-up flow](docs/sign-up/Nneka-sign-up-flow.png)
 
 A planned sign-up of 8 steps, about a minute: phone **or** email with a one-time code (no password),
 a nickname instead of a real name, due date (which picks her week and circle), language and preferences,
 optional privacy settings (private PIN, calculator disguise, trusted contacts, hidden notification text),
-and a community promise. Codes sent by text or email never mention Bloom.
+and a community promise. Codes sent by text or email never mention Nneka.
 
 This is a design only and isn't in the playable app yet. Source: `docs/sign-up/sign-up-flow.html`.
 
@@ -34,7 +34,7 @@ Edit the files in `design/`, then run `python3 build.py` to rebuild `index.html`
 
 ## Design source
 
-These are the source files of the Bloom app design (12 phone screens, 390 × 844).
+These are the source files of the Nneka app design (12 phone screens, 390 × 844).
 
 | File | Screen |
 |---|---|
@@ -46,7 +46,7 @@ These are the source files of the Bloom app design (12 phone screens, 390 × 844
 | design/Guides.dc.html | Trimester & postpartum guides |
 | design/Donate.dc.html | Share & Donate |
 | design/Volunteer.dc.html | Volunteers: calls & antenatal company |
-| design/Companion.dc.html | Bloom Companion: AI morning check-in that remembers her |
+| design/Companion.dc.html | Nneka Companion: AI morning check-in that remembers her |
 | design/SOS.dc.html | SOS emergency |
 | design/Tracker.dc.html | Kick counter & contraction timer |
 | design/Disguise.dc.html | Disguise mode (calculator) |

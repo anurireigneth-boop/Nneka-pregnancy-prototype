@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Bloom volunteer training</title>
-<meta name="claude:search" content="A training page for people who want to volunteer with Bloom, a pregnancy support app. Visitors choose to read the volunteer guide or take a 30-question multiple choice quiz after entering their name, phone and email. It looks like a soft pink and plum app landing page with two large choice cards, a long guide with section links, and a one-question-at-a-time quiz with a progress bar.">
+<title>Nneka volunteer training</title>
+<meta name="claude:search" content="A training page for people who want to volunteer with Nneka, a pregnancy support app. Visitors choose to read the volunteer guide or take a 30-question multiple choice quiz after entering their name, phone and email. It looks like a soft pink and plum app landing page with two large choice cards, a long guide with section links, and a one-question-at-a-time quiz with a progress bar.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#FFF4F7,#1E1629);--card:light-dark(#FFFFFF,#2C2140);--ink:light-dark(#241B2F,#F4EEF9);--soft:light-dark(#4A3F57,#CFC2DE);--plum:light-dark(#5B2A86,#C9A7F0);--plumbg:#5B2A86;--pink:light-dark(#B23A6F,#F49AB9);--peach:#FFB59E;--line:light-dark(#EADFF0,#3A2C52);--ok:light-dark(#2E7D5B,#7FD1AE);--bad:light-dark(#B23F28,#F49A86);--tint:light-dark(#F6EAF0,#2A1F3B)}
@@ -31,7 +31,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
 @keyframes procspin{to{transform:rotate(360deg)}}
 @media (prefers-reduced-motion:reduce){#proc .spin{animation-duration:2.5s}}
 </style>
-<div id="proc" hidden role="alertdialog" aria-live="assertive" aria-label="Processing"><div class="box"><div class="spin" aria-hidden="true"></div><h3>Processing your answers…</h3><p id="procMsg">Marking your quiz and sending your result to the Bloom team. Please don’t close this page.</p></div></div>
+<div id="proc" hidden role="alertdialog" aria-live="assertive" aria-label="Processing"><div class="box"><div class="spin" aria-hidden="true"></div><h3>Processing your answers…</h3><p id="procMsg">Marking your quiz and sending your result to the Nneka team. Please don’t close this page.</p></div></div>
 
 
 <style>
@@ -41,8 +41,8 @@ header{padding:18px 0}header .wrap{display:flex;align-items:center;justify-conte
 nav.top{display:flex;gap:8px}nav.top a{font-weight:700;font-size:14px;text-decoration:none;padding:10px 12px;border-radius:12px;color:var(--soft)}nav.top a.on{background:var(--card);color:var(--plum)}
 </style>
 <header><div class="wrap">
-  <a class="logo" href="#home"><span class="mark"><svg width="28" height="28" viewBox="-60 -60 120 120" aria-hidden="true"><g fill="#F9B8CB" stroke="#E78AA5" stroke-width="2"><path d="M0 -6 C-14 -16 -18 -36 -7 -48 L0 -42 L7 -48 C18 -36 14 -16 0 -6z"/><path transform="rotate(72)" d="M0 -6 C-14 -16 -18 -36 -7 -48 L0 -42 L7 -48 C18 -36 14 -16 0 -6z"/><path transform="rotate(144)" d="M0 -6 C-14 -16 -18 -36 -7 -48 L0 -42 L7 -48 C18 -36 14 -16 0 -6z"/><path transform="rotate(216)" d="M0 -6 C-14 -16 -18 -36 -7 -48 L0 -42 L7 -48 C18 -36 14 -16 0 -6z"/><path transform="rotate(288)" d="M0 -6 C-14 -16 -18 -36 -7 -48 L0 -42 L7 -48 C18 -36 14 -16 0 -6z"/></g><circle r="17" fill="#5B2A86"/><path d="M0 7 C-9 0 -10 -7 -5.5 -9 C-3 -10 -1 -8.5 0 -6.5 C1 -8.5 3 -10 5.5 -9 C10 -7 9 0 0 7z" fill="#FFB59E"/></svg></span>Bloom volunteers</a>
-  <nav class="top" aria-label="Sections"><a href="../">Bloom app</a><a href="#guide" id="nGuide">Guide</a><a href="#quiz" id="nQuiz">Quiz</a></nav>
+  <a class="logo" href="#home"><span class="mark"><svg width="28" height="28" viewBox="-60 -60 120 120" aria-hidden="true"><g fill="#F9B8CB" stroke="#E78AA5" stroke-width="2"><path d="M0 -6 C-14 -16 -18 -36 -7 -48 L0 -42 L7 -48 C18 -36 14 -16 0 -6z"/><path transform="rotate(72)" d="M0 -6 C-14 -16 -18 -36 -7 -48 L0 -42 L7 -48 C18 -36 14 -16 0 -6z"/><path transform="rotate(144)" d="M0 -6 C-14 -16 -18 -36 -7 -48 L0 -42 L7 -48 C18 -36 14 -16 0 -6z"/><path transform="rotate(216)" d="M0 -6 C-14 -16 -18 -36 -7 -48 L0 -42 L7 -48 C18 -36 14 -16 0 -6z"/><path transform="rotate(288)" d="M0 -6 C-14 -16 -18 -36 -7 -48 L0 -42 L7 -48 C18 -36 14 -16 0 -6z"/></g><circle r="17" fill="#5B2A86"/><path d="M0 7 C-9 0 -10 -7 -5.5 -9 C-3 -10 -1 -8.5 0 -6.5 C1 -8.5 3 -10 5.5 -9 C10 -7 9 0 0 7z" fill="#FFB59E"/></svg></span>Nneka volunteers</a>
+  <nav class="top" aria-label="Sections"><a href="../">Nneka app</a><a href="#guide" id="nGuide">Guide</a><a href="#quiz" id="nQuiz">Quiz</a></nav>
 </div></header>
 
 <!-- HOME -->
@@ -68,7 +68,7 @@ nav.top{display:flex;gap:8px}nav.top a{font-weight:700;font-size:14px;text-decor
 <main id="home" class="view">
   <div class="wrap hero">
     <h1>Be the friend a mum needs on the hardest days</h1>
-    <p class="lead">Bloom volunteers call pregnant women for a friendly chat and go with them to antenatal visits. Learn the role, then take the quiz to join.</p>
+    <p class="lead">Nneka volunteers call pregnant women for a friendly chat and go with them to antenatal visits. Learn the role, then take the quiz to join.</p>
     <div class="choices">
       <a class="choice learn" href="#guide">
         <span class="ic"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#B23A6F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></span>
@@ -86,7 +86,7 @@ nav.top{display:flex;gap:8px}nav.top a{font-weight:700;font-size:14px;text-decor
     <div class="steps">
       <div><b>1. Read the guide</b>Everything in the quiz is in it.</div>
       <div><b>2. Pass the quiz</b>24 out of 30, two tries.</div>
-      <div><b>3. ID check and training</b>Bloom contacts you to book them.</div>
+      <div><b>3. ID check and training</b>Nneka contacts you to book them.</div>
       <div><b>4. Verified</b>You're matched with mums.</div>
     </div>
   </div>
@@ -120,36 +120,36 @@ nav.top{display:flex;gap:8px}nav.top a{font-weight:700;font-size:14px;text-decor
     <a href="#g-role">Your role</a><a href="#g-conduct">Code of conduct</a><a href="#g-preg">Pregnancy basics</a><a href="#g-danger">Danger signs</a><a href="#g-risk">Women at risk</a><a href="#g-whatsapp">Calls &amp; WhatsApp</a><a href="#g-antenatal">Antenatal visits</a><a href="#g-you">Looking after you</a>
   </div></div>
   <div class="g">
-    <section><h2>The Bloom volunteer guide</h2>
+    <section><h2>The Nneka volunteer guide</h2>
       <p>Many pregnant women in Nigeria go through pregnancy alone, without a skilled carer, or in homes where they are not safe. As a volunteer you are a friendly voice on the phone and a steady companion at antenatal visits. Read every section: the quiz is built from it.</p>
     </section>
 
     <section id="g-role"><h2>Your role</h2>
-      <p>A Bloom volunteer gives friendship, company and practical help. You are <strong>not</strong> a doctor, midwife, nurse or counsellor, even if you have trained as one, because in Bloom that is not the role you were checked for.</p>
+      <p>A Nneka volunteer gives friendship, company and practical help. You are <strong>not</strong> a doctor, midwife, nurse or counsellor, even if you have trained as one, because in Nneka that is not the role you were checked for.</p>
       <table><tr><th>You do</th><th>You never do</th></tr>
         <tr><td>Call a mum for a friendly chat when she asks</td><td>Diagnose, or tell her a symptom is "nothing"</td></tr>
         <tr><td>Go with her to antenatal appointments</td><td>Recommend, give or sell medicine, herbs or remedies</td></tr>
         <tr><td>Listen without judging</td><td>Give your opinion on her partner, family, religion or choices</td></tr>
         <tr><td>Remind her of appointments and danger signs</td><td>Make decisions for her</td></tr>
-        <tr><td>Help her reach a Bloom midwife, doctor or therapist</td><td>Take money, gifts or loans, or offer them</td></tr>
-        <tr><td>Tell Bloom straight away if she may be in danger</td><td>Promise to keep a secret that puts her or her baby at risk</td></tr>
-        <tr><td>Keep everything she tells you private</td><td>Share her name, photo, location or story outside Bloom</td></tr>
+        <tr><td>Help her reach a Nneka midwife, doctor or therapist</td><td>Take money, gifts or loans, or offer them</td></tr>
+        <tr><td>Tell Nneka straight away if she may be in danger</td><td>Promise to keep a secret that puts her or her baby at risk</td></tr>
+        <tr><td>Keep everything she tells you private</td><td>Share her name, photo, location or story outside Nneka</td></tr>
       </table>
       <p>You offer <strong>phone calls</strong> (a friendly chat the mum starts through the app or WhatsApp), going with her as an <strong>antenatal companion</strong>, or both.</p>
     </section>
 
     <section id="g-conduct"><h2>How to act: the code of conduct</h2>
-      <p>Every volunteer agrees to these ten rules. Breaking one can mean being removed from Bloom.</p>
+      <p>Every volunteer agrees to these ten rules. Breaking one can mean being removed from Nneka.</p>
       <ol>
         <li><strong>Respect.</strong> Treat every mum with kindness, whatever her age, tribe, religion, marital status, skin, disability or choices.</li>
-        <li><strong>Privacy.</strong> What she tells you stays between you, her and the Bloom team. Never post about her, even without her name.</li>
+        <li><strong>Privacy.</strong> What she tells you stays between you, her and the Nneka team. Never post about her, even without her name.</li>
         <li><strong>Listen more than you talk.</strong> Let her lead. Ask open questions such as "How are you feeling today?"</li>
-        <li><strong>No medical advice.</strong> Say "That's a good question for your midwife. Shall I help you ask one on Bloom?"</li>
+        <li><strong>No medical advice.</strong> Say "That's a good question for your midwife. Shall I help you ask one on Nneka?"</li>
         <li><strong>No judging.</strong> Never shame her about weight, food, sex, her partner, her past or her decisions.</li>
         <li><strong>No money or gifts.</strong> Don't give or take money, gifts, loans or favours.</li>
-        <li><strong>Keep your word.</strong> Turn up on time. If you can't make a call or visit, tell her and Bloom at least 24 hours before.</li>
+        <li><strong>Keep your word.</strong> Turn up on time. If you can't make a call or visit, tell her and Nneka at least 24 hours before.</li>
         <li><strong>Respect her language.</strong> Speak the language she chooses, in plain words.</li>
-        <li><strong>Keep boundaries.</strong> Contact her only through Bloom or the WhatsApp chat she started, at times she agreed. Never visit her home unless Bloom arranges it.</li>
+        <li><strong>Keep boundaries.</strong> Contact her only through Nneka or the WhatsApp chat she started, at times she agreed. Never visit her home unless Nneka arranges it.</li>
         <li><strong>Report danger at once.</strong> Danger signs, harm, or thoughts of hurting herself or her baby are always passed on, even if she asks you not to. Tell her kindly that you must.</li>
       </ol>
     </section>
@@ -176,11 +176,11 @@ nav.top{display:flex;gap:8px}nav.top a{font-weight:700;font-size:14px;text-decor
       <h3 style="margin-top:22px">When she tells you a symptom</h3>
       <div class="flow">
         <div class="q">1. Is it an emergency right now? (heavy bleeding, a fit, fainting, can't breathe)</div>
-        <div class="row"><span class="lab">Yes</span><div class="a r"><strong>Call emergency services now</strong> (112 in Nigeria), press SOS with her, then tell Bloom.</div></div>
+        <div class="row"><span class="lab">Yes</span><div class="a r"><strong>Call emergency services now</strong> (112 in Nigeria), press SOS with her, then tell Nneka.</div></div>
         <div class="q">2. If not, is it on the danger sign list?</div>
-        <div class="row"><span class="lab">Yes</span><div class="a y"><strong>Get her to care today:</strong> help her reach a Bloom midwife, or go to her clinic now.</div></div>
+        <div class="row"><span class="lab">Yes</span><div class="a y"><strong>Get her to care today:</strong> help her reach a Nneka midwife, or go to her clinic now.</div></div>
         <div class="row"><span class="lab">No</span><div class="a g2"><strong>Listen and note it.</strong> Suggest she asks about it at her next clinic visit.</div></div>
-        <div class="q" style="background:var(--plumbg);color:#fff">Always: tell the Bloom safety lead the same day, even if she asks you not to. If you're unsure whether it's an emergency, treat it as one.</div>
+        <div class="q" style="background:var(--plumbg);color:#fff">Always: tell the Nneka safety lead the same day, even if she asks you not to. If you're unsure whether it's an emergency, treat it as one.</div>
       </div>
     </section>
 
@@ -194,16 +194,16 @@ nav.top{display:flex;gap:8px}nav.top a{font-weight:700;font-size:14px;text-decor
       <ul>
         <li><strong>Believe her</strong> and say it is not her fault.</li>
         <li><strong>Never confront</strong> her partner or family, and never contact them about it.</li>
-        <li><strong>Never mention Bloom's safety tools</strong> where someone else could hear or see. Let her choose when to talk.</li>
-        <li><strong>Offer</strong> a private call with Bloom's trauma and abuse counsellor, and remind her of the Safe Vault and SOS only when she is alone.</li>
+        <li><strong>Never mention Nneka's safety tools</strong> where someone else could hear or see. Let her choose when to talk.</li>
+        <li><strong>Offer</strong> a private call with Nneka's trauma and abuse counsellor, and remind her of the Safe Vault and SOS only when she is alone.</li>
         <li><strong>Agree a safe word</strong> with her that means "I can't talk, end the call" or "I need help now".</li>
-        <li><strong>Report</strong> to the Bloom safety lead the same day. If she or the baby is in immediate danger, call emergency services first (112).</li>
+        <li><strong>Report</strong> to the Nneka safety lead the same day. If she or the baby is in immediate danger, call emergency services first (112).</li>
       </ul>
       <p>Never post, screenshot or forward anything she shares. A message reaching the wrong phone can put her in danger.</p>
     </section>
 
     <section id="g-whatsapp"><h2>Phone calls and WhatsApp</h2>
-      <p>Mums reach you through the <strong>Chat on WhatsApp</strong> button in Bloom. She always starts the chat; you never message a mum first or pass her number to anyone.</p>
+      <p>Mums reach you through the <strong>Chat on WhatsApp</strong> button in Nneka. She always starts the chat; you never message a mum first or pass her number to anyone.</p>
       <ul>
         <li><strong>Start every call by checking she can talk:</strong> "Is now a good time? Are you somewhere you can talk freely?" If she says no, end kindly.</li>
         <li><strong>Use her nickname,</strong> not her full name, unless she uses it.</li>
@@ -212,24 +212,24 @@ nav.top{display:flex;gap:8px}nav.top a{font-weight:700;font-size:14px;text-decor
         <li><strong>Don't add her</strong> to groups, share her number, or follow her on social media.</li>
         <li><strong>Your safety too:</strong> hide your profile photo and last-seen from people not in your contacts.</li>
       </ul>
-      <p>Bloom keeps personal information under the <strong>Nigeria Data Protection Act</strong>. Mishandling a mum's information is a serious breach of this guide.</p>
+      <p>Nneka keeps personal information under the <strong>Nigeria Data Protection Act</strong>. Mishandling a mum's information is a serious breach of this guide.</p>
     </section>
 
     <section id="g-antenatal"><h2>Going with a mum to antenatal</h2>
-      <div class="box"><h3>Before</h3><ul><li>Confirm the day, time and clinic the day before.</li><li>Meet at the clinic or a public place she chooses, never at her home unless Bloom arranges it.</li><li>Help her write down her questions; remind her to bring her antenatal card.</li></ul></div>
-      <div class="box"><h3>During</h3><ul><li>Wear your Bloom badge and introduce yourself as a Bloom volunteer, not family.</li><li>Wait outside the consulting room unless she asks you to come in.</li><li>Never answer for her or discuss her health with staff without her say-so.</li></ul></div>
-      <div class="box"><h3>After</h3><ul><li>Ask how it went and whether she understood everything.</li><li>Remind her of the next visit and log it in Bloom.</li><li>Report anything worrying the same day.</li></ul></div>
-      <p>Transport costs are agreed with Bloom in advance. Never take money from the mum.</p>
+      <div class="box"><h3>Before</h3><ul><li>Confirm the day, time and clinic the day before.</li><li>Meet at the clinic or a public place she chooses, never at her home unless Nneka arranges it.</li><li>Help her write down her questions; remind her to bring her antenatal card.</li></ul></div>
+      <div class="box"><h3>During</h3><ul><li>Wear your Nneka badge and introduce yourself as a Nneka volunteer, not family.</li><li>Wait outside the consulting room unless she asks you to come in.</li><li>Never answer for her or discuss her health with staff without her say-so.</li></ul></div>
+      <div class="box"><h3>After</h3><ul><li>Ask how it went and whether she understood everything.</li><li>Remind her of the next visit and log it in Nneka.</li><li>Report anything worrying the same day.</li></ul></div>
+      <p>Transport costs are agreed with Nneka in advance. Never take money from the mum.</p>
     </section>
 
     <section id="g-you"><h2>Looking after yourself</h2>
       <ul>
         <li>Take on only as many mums as you can give your full attention.</li>
-        <li>After a hard call, talk it through with the Bloom volunteer lead, without naming the mum.</li>
-        <li>You can pause volunteering at any time; tell Bloom so your mums are passed on kindly.</li>
-        <li>If a call brings up your own pain, Bloom's therapists are there for volunteers too.</li>
+        <li>After a hard call, talk it through with the Nneka volunteer lead, without naming the mum.</li>
+        <li>You can pause volunteering at any time; tell Nneka so your mums are passed on kindly.</li>
+        <li>If a call brings up your own pain, Nneka's therapists are there for volunteers too.</li>
       </ul>
-      <p style="font-size:14px">This guide is not medical advice. Bloom's midwives review it before use.</p>
+      <p style="font-size:14px">This guide is not medical advice. Nneka's midwives review it before use.</p>
       <div class="endcta"><div><h3>Ready?</h3><p style="margin:4px 0 0;color:#E6DAF0">30 questions · pass mark 24 · 2 attempts</p></div><a class="btn" href="#quiz">Take the quiz →</a></div>
     </section>
   </div>
@@ -262,13 +262,13 @@ nav.top{display:flex;gap:8px}nav.top a{font-weight:700;font-size:14px;text-decor
 <main id="quiz" class="view" hidden><div class="wrap">
 
   <form class="panel" id="detailsForm" novalidate>
-    <h2>Bloom volunteer quiz</h2>
+    <h2>Nneka volunteer quiz</h2>
     <p class="sub">Every question comes from the volunteer guide. Please read it first if you haven't.</p>
     <ul class="rules"><li>30 questions</li><li>Pass mark 24</li><li>2 attempts</li><li>No time limit</li></ul>
     <div class="field"><label for="fName">Full name</label><input id="fName" autocomplete="name" placeholder="First and last name"><span class="err" id="eName"></span></div>
     <div class="field"><label for="fPhone">Phone number</label><input id="fPhone" type="tel" autocomplete="tel" placeholder="0801 234 5678"><span class="err" id="ePhone"></span></div>
     <div class="field"><label for="fEmail">Email address</label><input id="fEmail" type="email" autocomplete="email" placeholder="you@example.com"><span class="err" id="eEmail"></span></div>
-    <p class="note" style="margin:0 0 16px">Your attempts are counted by your email and phone number, so use the same ones each time. Your details and result are sent only to the Bloom volunteer team.</p>
+    <p class="note" style="margin:0 0 16px">Your attempts are counted by your email and phone number, so use the same ones each time. Your details and result are sent only to the Nneka volunteer team.</p>
     <div class="err" id="eForm" role="alert"></div>
     <div class="nav"><a class="btn ghost" href="#guide">Read the guide first</a><button class="btn primary" type="submit" id="startBtn">Start the quiz</button></div>
   </form>
@@ -290,35 +290,35 @@ nav.top{display:flex;gap:8px}nav.top a{font-weight:700;font-size:14px;text-decor
 {
 const Q = [
  ["What score do you need on this quiz to become a volunteer?", ["15 or more", "20 or more", "24 or more", "All 30"], "g-role"],
- ["What is a Bloom volunteer's role?", ["To give friendship, company and practical help", "To diagnose and treat pregnancy problems", "To give counselling for abuse", "To decide what is best for the mum"], "g-role"],
- ["A mum asks if she should take a herbal remedy her aunt suggested. What do you do?", ["Tell her which herbs are safe", "Say it's fine if her aunt used it", "Say it's a good question for her midwife and help her ask one on Bloom", "Bring her a remedy you trust"], "g-role"],
- ["A mum offers you money for your transport after a clinic visit. What do you do?", ["Accept it, it's only fair", "Politely refuse: transport is agreed with Bloom in advance", "Accept only half", "Ask her to send it later"], "g-antenatal"],
- ["A mum says her partner hits her and asks you to keep it secret. What do you do?", ["Promise to keep the secret", "Call her partner to warn him", "Believe her, explain kindly that you must tell the Bloom safety lead, and offer the counsellor", "Post about it so others can help"], "g-risk"],
- ["You call and her partner answers the phone. What should you avoid?", ["Saying hello politely", "Mentioning Bloom's Safe Vault or SOS", "Asking if she's available", "Ending the call kindly"], "g-risk"],
+ ["What is a Nneka volunteer's role?", ["To give friendship, company and practical help", "To diagnose and treat pregnancy problems", "To give counselling for abuse", "To decide what is best for the mum"], "g-role"],
+ ["A mum asks if she should take a herbal remedy her aunt suggested. What do you do?", ["Tell her which herbs are safe", "Say it's fine if her aunt used it", "Say it's a good question for her midwife and help her ask one on Nneka", "Bring her a remedy you trust"], "g-role"],
+ ["A mum offers you money for your transport after a clinic visit. What do you do?", ["Accept it, it's only fair", "Politely refuse: transport is agreed with Nneka in advance", "Accept only half", "Ask her to send it later"], "g-antenatal"],
+ ["A mum says her partner hits her and asks you to keep it secret. What do you do?", ["Promise to keep the secret", "Call her partner to warn him", "Believe her, explain kindly that you must tell the Nneka safety lead, and offer the counsellor", "Post about it so others can help"], "g-risk"],
+ ["You call and her partner answers the phone. What should you avoid?", ["Saying hello politely", "Mentioning Nneka's Safe Vault or SOS", "Asking if she's available", "Ending the call kindly"], "g-risk"],
  ["How many antenatal contacts does the World Health Organization recommend as a minimum?", ["2", "4", "8", "12"], "g-preg"],
  ["By when should a mum have her first antenatal contact?", ["In the first 12 weeks", "At 20 weeks", "At 30 weeks", "Only when she feels unwell"], "g-preg"],
  ["About how many weeks does a full pregnancy last?", ["28", "32", "40", "48"], "g-preg"],
  ["Which weeks are the 2nd trimester?", ["1–13", "14–27", "28–40", "After birth"], "g-preg"],
  ["A mum says her baby is moving less than usual today. What should happen?", ["Wait and see tomorrow", "Get her to care today", "Mention it at her next visit", "Tell her it's normal"], "g-danger"],
- ["A mum is bleeding heavily. What do you do first?", ["Call emergency services now and press SOS with her, then tell Bloom", "Send her a message to rest", "Book her next clinic visit", "Ask another volunteer what they think"], "g-danger"],
+ ["A mum is bleeding heavily. What do you do first?", ["Call emergency services now and press SOS with her, then tell Nneka", "Send her a message to rest", "Book her next clinic visit", "Ask another volunteer what they think"], "g-danger"],
  ["You're not sure whether a symptom is an emergency. What should you do?", ["Treat it as an emergency", "Wait until you're sure", "Search online first", "Ask her to decide alone"], "g-danger"],
  ["A mum at 22 weeks has mild back ache and no other signs. What is the right response?", ["Call emergency services", "Rush her to hospital", "Listen, note it, and suggest she asks at her next visit", "Tell her to take painkillers"], "g-danger"],
  ["Which of these is a danger sign in pregnancy?", ["Feeling hungry", "A severe headache with blurred vision", "Wanting to sleep more", "Craving certain foods"], "g-danger"],
  ["Which of these is also a danger sign?", ["Sudden swelling of the face or hands", "Mild tiredness", "Back ache after a long walk", "Feeling the baby kick"], "g-danger"],
- ["When must you tell the Bloom safety lead about a danger sign?", ["The same day, even if she asks you not to", "Only if she agrees", "At the end of the month", "Never, it's private"], "g-danger"],
+ ["When must you tell the Nneka safety lead about a danger sign?", ["The same day, even if she asks you not to", "Only if she agrees", "At the end of the month", "Never, it's private"], "g-danger"],
  ["Who starts a WhatsApp chat between a mum and a volunteer?", ["The volunteer", "Always the mum", "Her partner", "Any other volunteer"], "g-whatsapp"],
  ["What should you do at the start of every call?", ["Ask for her full address", "Check she can talk freely and that it's a good time", "Ask about her finances", "Ask her partner's name"], "g-whatsapp"],
- ["A mum sends you a lovely photo of her bump. Can you share it in a volunteer group?", ["Yes, if you hide her name", "Yes, volunteers are part of Bloom", "No, never share her photos or messages", "Only if it's a happy photo"], "g-whatsapp"],
- ["Which law covers how Bloom keeps personal information?", ["Nigeria Data Protection Act", "Child Rights Act", "Copyright Act", "Labour Act"], "g-whatsapp"],
+ ["A mum sends you a lovely photo of her bump. Can you share it in a volunteer group?", ["Yes, if you hide her name", "Yes, volunteers are part of Nneka", "No, never share her photos or messages", "Only if it's a happy photo"], "g-whatsapp"],
+ ["Which law covers how Nneka keeps personal information?", ["Nigeria Data Protection Act", "Child Rights Act", "Copyright Act", "Labour Act"], "g-whatsapp"],
  ["Where should you meet a mum before an antenatal visit?", ["At her home", "At the clinic or a public place she chooses", "At your home", "Wherever is easiest for you"], "g-antenatal"],
  ["During her consultation, where should you be?", ["In the room, always", "Waiting outside unless she asks you to come in", "Talking to the nurse about her", "At home"], "g-antenatal"],
- ["How do you introduce yourself at the clinic?", ["As her sister", "As her husband's relative", "As a Bloom volunteer", "As a nurse"], "g-antenatal"],
- ["You can't make a visit you promised. What do you do?", ["Just don't go", "Tell her and Bloom at least 24 hours before", "Send another friend", "Tell her afterwards"], "g-conduct"],
- ["A mum mentions thoughts of hurting herself or her baby. What should happen?", ["Change the subject", "Keep it between you", "Get her professional help straight away and tell Bloom the same day", "Wait to see if it passes"], "g-preg"],
+ ["How do you introduce yourself at the clinic?", ["As her sister", "As her husband's relative", "As a Nneka volunteer", "As a nurse"], "g-antenatal"],
+ ["You can't make a visit you promised. What do you do?", ["Just don't go", "Tell her and Nneka at least 24 hours before", "Send another friend", "Tell her afterwards"], "g-conduct"],
+ ["A mum mentions thoughts of hurting herself or her baby. What should happen?", ["Change the subject", "Keep it between you", "Get her professional help straight away and tell Nneka the same day", "Wait to see if it passes"], "g-preg"],
  ["What is true about recovery after a C-section?", ["She should avoid heavy lifting and needs help at home", "She can lift anything after a week", "It's a minor procedure", "She doesn't need a postnatal check"], "g-preg"],
- ["A mum's religion is different from yours. What do you do?", ["Share your views on religion", "Respect her and never give your opinion on it", "Avoid her", "Ask Bloom to change mums"], "g-conduct"],
- ["You feel low after a hard call. What can you do?", ["Talk to the Bloom volunteer lead without naming the mum", "Post about it online", "Tell friends the mum's story", "Stop answering without telling anyone"], "g-you"],
- ["What is a safe word for?", ["A password to the Bloom app", "A signal from the mum that she can't talk or needs help now", "A code for volunteers' discounts", "A greeting at the clinic"], "g-risk"]
+ ["A mum's religion is different from yours. What do you do?", ["Share your views on religion", "Respect her and never give your opinion on it", "Avoid her", "Ask Nneka to change mums"], "g-conduct"],
+ ["You feel low after a hard call. What can you do?", ["Talk to the Nneka volunteer lead without naming the mum", "Post about it online", "Tell friends the mum's story", "Stop answering without telling anyone"], "g-you"],
+ ["What is a safe word for?", ["A password to the Nneka app", "A signal from the mum that she can't talk or needs help now", "A code for volunteers' discounts", "A greeting at the clinic"], "g-risk"]
 ];
 // Optional: your Google Apps Script web app URL (see README.md), ending in /exec.
 // Leave empty to use the simple mode: the page marks the quiz and emails each result to EMAIL_TO.
@@ -371,8 +371,8 @@ $('detailsForm').addEventListener('submit', async e => {
   let c;
   try { c = await getCount(email, phone); } catch (err) { $('eForm').textContent = 'We could not reach the quiz server. Please check your connection and try again.'; $('startBtn').disabled = false; $('startBtn').textContent = 'Start the quiz'; return; }
   $('startBtn').disabled = false; $('startBtn').textContent = 'Start the quiz';
-  if (c.passed) { $('eForm').textContent = 'You have already passed the quiz. Bloom will contact you about your ID check and training.'; return; }
-  if (c.count >= MAX) { $('eForm').textContent = 'You have used both attempts, so the quiz is now closed to you. Thank you for your interest in Bloom.'; return; }
+  if (c.passed) { $('eForm').textContent = 'You have already passed the quiz. Nneka will contact you about your ID check and training.'; return; }
+  if (c.count >= MAX) { $('eForm').textContent = 'You have used both attempts, so the quiz is now closed to you. Thank you for your interest in Nneka.'; return; }
   me = { name, phone, email }; prevCount = c.count;
   answers = new Array(Q.length).fill(null); cur = 0; order = Q.map(q => shuffle(q[1].map((_, i) => i)));
   $('detailsForm').hidden = true; $('qForm').hidden = false; drawQ();
@@ -411,7 +411,7 @@ async function finish() {
     let sent = false;
     try {
       const r = await fetch('https://formsubmit.co/ajax/' + EMAIL_TO, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-        body: JSON.stringify({ _subject: 'Bloom volunteer quiz: ' + me.name + (ps ? ' PASSED' : ' did not pass') + ' (' + sc + '/' + KEY.length + ')', _template: 'table', _captcha: 'false',
+        body: JSON.stringify({ _subject: 'Nneka volunteer quiz: ' + me.name + (ps ? ' PASSED' : ' did not pass') + ' (' + sc + '/' + KEY.length + ')', _template: 'table', _captcha: 'false',
           'Full name': me.name, 'Phone': me.phone, 'Email': me.email, 'Attempt': at + ' of ' + MAX, 'Score': sc + ' / ' + KEY.length, 'Result': ps ? 'PASSED - invite to ID check and training' : 'Not passed', 'Time': new Date().toString() }) });
       const j = await r.json(); sent = r.ok && String(j.success) === 'true';
     } catch (err) { sent = false; }
@@ -425,7 +425,7 @@ async function finish() {
   $('nextBtn').disabled = false; $('prevBtn').disabled = cur === 0; $('nextBtn').textContent = 'Submit answers';
   if (!d.ok && !d.unsent) {
     $('eQ').textContent = d.error === 'no_attempts_left' ? 'You have used both attempts.' : d.error === 'already_passed' ? 'You have already passed.' : 'Your answers could not be sent. Please check your connection and press Submit again.';
-    if (d.error === 'no_attempts_left' || d.error === 'already_passed') { $('qForm').hidden = true; const rr = $('resultBox'); rr.hidden = false; rr.className = 'panel result'; rr.innerHTML = '<h2>' + (d.error === 'already_passed' ? 'You have already passed' : 'No attempts left') + '</h2><p class="sub">' + (d.error === 'already_passed' ? 'Bloom will contact you about your ID check and training.' : 'You have used both attempts, so the quiz is now closed to you. Thank you for your interest in Bloom.') + '</p>'; }
+    if (d.error === 'no_attempts_left' || d.error === 'already_passed') { $('qForm').hidden = true; const rr = $('resultBox'); rr.hidden = false; rr.className = 'panel result'; rr.innerHTML = '<h2>' + (d.error === 'already_passed' ? 'You have already passed' : 'No attempts left') + '</h2><p class="sub">' + (d.error === 'already_passed' ? 'Nneka will contact you about your ID check and training.' : 'You have used both attempts, so the quiz is now closed to you. Thank you for your interest in Nneka.') + '</p>'; }
     return;
   }
   const score = d.score ?? 0, passed = !!d.passed, count = d.attempt ?? prevCount + 1, saved = !!d.ok;
@@ -436,10 +436,10 @@ async function finish() {
   r.innerHTML = `<h2>${passed ? 'Congratulations, you passed!' : 'Not quite this time'}</h2>
     <p class="score">${score}<span style="font-size:28px;color:var(--soft)"> / ${Q.length}</span></p>
     <p class="sub" style="margin:0 auto;max-width:460px">${passed
-      ? 'Thank you, ' + esc(me.name.split(' ')[0]) + '. Bloom will contact you on ' + esc(me.email) + ' or ' + esc(me.phone) + ' to book your ID check and training.'
-      : 'You need ' + PASS + ' to pass. ' + (left > 0 ? 'You have 1 attempt left. Re-read these parts of the guide first:' : 'You have used both attempts, so the quiz is now closed to you. Thank you for your interest in Bloom.')}</p>
+      ? 'Thank you, ' + esc(me.name.split(' ')[0]) + '. Nneka will contact you on ' + esc(me.email) + ' or ' + esc(me.phone) + ' to book your ID check and training.'
+      : 'You need ' + PASS + ' to pass. ' + (left > 0 ? 'You have 1 attempt left. Re-read these parts of the guide first:' : 'You have used both attempts, so the quiz is now closed to you. Thank you for your interest in Nneka.')}</p>
     ${!passed && left > 0 ? '<div class="topics"><ul style="margin:0">' + wrong.map(t => `<li><a href="#${t}">${esc(topicName[t])}</a></li>`).join('') + '</ul></div><div class="nav" style="justify-content:center"><a class="btn ghost" href="#guide">Back to the guide</a><button class="btn primary" type="button" id="retry">Try again</button></div>' : ''}
-    ${saved ? '<p class="note">Your result has been sent to the Bloom volunteer team.</p>' : '<p class="note">We could not send your result automatically. Please send a screenshot of this screen to ' + EMAIL_TO + '.</p>'}`;
+    ${saved ? '<p class="note">Your result has been sent to the Nneka volunteer team.</p>' : '<p class="note">We could not send your result automatically. Please send a screenshot of this screen to ' + EMAIL_TO + '.</p>'}`;
   const rb = document.getElementById('retry');
   if (rb) rb.addEventListener('click', () => { r.hidden = true; $('detailsForm').hidden = false; window.scrollTo(0, 0); });
 }

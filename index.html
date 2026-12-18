@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Bloom: pregnancy app prototype</title>
-<meta name="description" content="Interactive prototype of Bloom, a community, care and safety app for pregnant women.">
+<title>Nneka: pregnancy app prototype</title>
+<meta name="description" content="Interactive prototype of Nneka, a community, care and safety app for pregnant women.">
 <meta name="theme-color" content="#5B2A86">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap">
@@ -49,20 +49,20 @@ body{background:#EAE3F1;font-family:'Plus Jakarta Sans',system-ui,sans-serif;ove
 <div id="stage">
   <div id="phone"></div>
   <div id="info">
-    <h1>Bloom</h1>
+    <h1>Nneka</h1>
     <p>A community, care and safety app for pregnant women. This is an interactive prototype: tap around as if it were the real app.</p>
     <p>Try the SOS button, unlock the Safe Vault, time a contraction, or open the shield icon and try the calculator disguise (type <kbd>1234</kbd> then <kbd>=</kbd>).</p>
   </div>
 </div>
 <template id="tpl-Welcome"><div style="width: 390px; height: 844px; box-sizing: border-box; background: #FFF7FA; font-family: 'Plus Jakarta Sans', sans-serif; color: #241B2F; display: flex; flex-direction: column; overflow: hidden">
-  <a href="Main.dc.html" aria-label="Open Bloom" style="flex: 1; position: relative; isolation: isolate; overflow: hidden; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; padding: 40px 32px 170px; text-decoration: none; color: #241B2F">
+  <a href="Main.dc.html" aria-label="Open Nneka" style="flex: 1; position: relative; isolation: isolate; overflow: hidden; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; padding: 40px 32px 170px; text-decoration: none; color: #241B2F">
   <div aria-hidden="true" style="position: absolute; inset: 0; z-index: -1; pointer-events: none; overflow: hidden">
     <sc-for list="{{petals}}" as="p" hint-placeholder-count="22">
       <span class="petal" style="{{p.style}}"><svg width="100%" height="100%" viewBox="0 0 20 20"><path d="M10 1.5 L8.2 3.4 C4.6 5.6 3 9.6 4.4 13.4 C5.6 16.6 8.4 18.4 10 18.6 C11.6 18.4 14.4 16.6 15.6 13.4 C17 9.6 15.4 5.6 11.8 3.4z" fill="{{p.fill}}"></path></svg></span>
     </sc-for>
   </div>
     <div class="bloomin" style="width: 112px; height: 112px; border-radius: 50%; background: #fff; display: flex; align-items: center; justify-content: center; box-shadow: 0 0 0 10px rgba(249,184,203,.25), 0 14px 34px rgba(91,42,134,.16)">
-      <svg role="img" aria-label="Bloom logo" width="88" height="88" viewBox="-60 -60 120 120"><path d="M0 -6 C-14 -16 -18 -36 -7 -48 L0 -42 L7 -48 C18 -36 14 -16 0 -6z" fill="#F9B8CB" stroke="#E78AA5" stroke-width="1.5" transform="rotate(0)"></path><path d="M0 -6 C-14 -16 -18 -36 -7 -48 L0 -42 L7 -48 C18 -36 14 -16 0 -6z" fill="#FCD5E0" stroke="#E78AA5" stroke-width="1.5" transform="rotate(72)"></path><path d="M0 -6 C-14 -16 -18 -36 -7 -48 L0 -42 L7 -48 C18 -36 14 -16 0 -6z" fill="#F9B8CB" stroke="#E78AA5" stroke-width="1.5" transform="rotate(144)"></path><path d="M0 -6 C-14 -16 -18 -36 -7 -48 L0 -42 L7 -48 C18 -36 14 -16 0 -6z" fill="#FCD5E0" stroke="#E78AA5" stroke-width="1.5" transform="rotate(216)"></path><path d="M0 -6 C-14 -16 -18 -36 -7 -48 L0 -42 L7 -48 C18 -36 14 -16 0 -6z" fill="#F9B8CB" stroke="#E78AA5" stroke-width="1.5" transform="rotate(288)"></path><circle r="17" fill="#5B2A86"></circle><path d="M0 7 C-9 0 -10 -7 -5.5 -9 C-3 -10 -1 -8.5 0 -6.5 C1 -8.5 3 -10 5.5 -9 C10 -7 9 0 0 7z" fill="#FFB59E"></path><circle cx="14.7" cy="-20.2" r="2.4" fill="#C2185B"></circle><circle cx="23.8" cy="7.7" r="2.4" fill="#C2185B"></circle><circle cx="0.0" cy="25.0" r="2.4" fill="#C2185B"></circle><circle cx="-23.8" cy="7.7" r="2.4" fill="#C2185B"></circle><circle cx="-14.7" cy="-20.2" r="2.4" fill="#C2185B"></circle></svg>
+      <svg role="img" aria-label="Nneka logo" width="88" height="88" viewBox="-60 -60 120 120"><path d="M0 -6 C-14 -16 -18 -36 -7 -48 L0 -42 L7 -48 C18 -36 14 -16 0 -6z" fill="#F9B8CB" stroke="#E78AA5" stroke-width="1.5" transform="rotate(0)"></path><path d="M0 -6 C-14 -16 -18 -36 -7 -48 L0 -42 L7 -48 C18 -36 14 -16 0 -6z" fill="#FCD5E0" stroke="#E78AA5" stroke-width="1.5" transform="rotate(72)"></path><path d="M0 -6 C-14 -16 -18 -36 -7 -48 L0 -42 L7 -48 C18 -36 14 -16 0 -6z" fill="#F9B8CB" stroke="#E78AA5" stroke-width="1.5" transform="rotate(144)"></path><path d="M0 -6 C-14 -16 -18 -36 -7 -48 L0 -42 L7 -48 C18 -36 14 -16 0 -6z" fill="#FCD5E0" stroke="#E78AA5" stroke-width="1.5" transform="rotate(216)"></path><path d="M0 -6 C-14 -16 -18 -36 -7 -48 L0 -42 L7 -48 C18 -36 14 -16 0 -6z" fill="#F9B8CB" stroke="#E78AA5" stroke-width="1.5" transform="rotate(288)"></path><circle r="17" fill="#5B2A86"></circle><path d="M0 7 C-9 0 -10 -7 -5.5 -9 C-3 -10 -1 -8.5 0 -6.5 C1 -8.5 3 -10 5.5 -9 C10 -7 9 0 0 7z" fill="#FFB59E"></path><circle cx="14.7" cy="-20.2" r="2.4" fill="#C2185B"></circle><circle cx="23.8" cy="7.7" r="2.4" fill="#C2185B"></circle><circle cx="0.0" cy="25.0" r="2.4" fill="#C2185B"></circle><circle cx="-23.8" cy="7.7" r="2.4" fill="#C2185B"></circle><circle cx="-14.7" cy="-20.2" r="2.4" fill="#C2185B"></circle></svg>
     </div>
     <div class="stagger" style="display: flex; align-items: flex-end; justify-content: center; gap: 0; margin-top: 6px">
       <div class="bob" style="width: 86px; height: 191px; margin: 0 -6px; animation-delay: 0.00s"><svg role="img" aria-label="Pregnant Black woman with dark skin" viewBox="0 0 100 222" width="100%" height="100%">
@@ -143,7 +143,7 @@ body{background:#EAE3F1;font-family:'Plus Jakarta Sans',system-ui,sans-serif;ove
 </svg></div>
     </div>
     <div class="rise" style="display: flex; flex-direction: column; align-items: center; gap: 8px; animation-delay: .5s">
-      <h1 style="margin: 0; font-size: 46px; font-weight: 800; letter-spacing: -1.5px; color: #5B2A86">Bloom</h1>
+      <h1 style="margin: 0; font-size: 46px; font-weight: 800; letter-spacing: -1.5px; color: #5B2A86">Nneka</h1>
       <p style="margin: 0; font-size: 16px; line-height: 1.5; color: #4A3F57; text-align: center; max-width: 280px">Community, care and safety for every stage of pregnancy</p>
     </div>
     <div class="rise" style="position: absolute; left: 0; right: 0; bottom: 64px; display: flex; flex-direction: column; align-items: center; gap: 12px; animation-delay: 1s">
@@ -184,7 +184,7 @@ body{background:#EAE3F1;font-family:'Plus Jakarta Sans',system-ui,sans-serif;ove
     </div>
   </div>
 
-  <nav aria-label="Bloom menu" class="stagger" style="flex: 1; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: repeat(3, minmax(0, 1fr)); gap: 12px 10px">
+  <nav aria-label="Nneka menu" class="stagger" style="flex: 1; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: repeat(3, minmax(0, 1fr)); gap: 12px 10px">
     <sc-for list="{{apps}}" as="t" hint-placeholder-count="9">
       <a href="{{t.href}}" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; color: #241B2F; border-radius: 20px">
         <div style="width: 78px; height: 78px; border-radius: 24px; background: {{t.bg}}; display: flex; align-items: center; justify-content: center; position: relative; box-shadow: 0 6px 14px rgba(36,27,47,.12)">
@@ -279,7 +279,7 @@ body{background:#EAE3F1;font-family:'Plus Jakarta Sans',system-ui,sans-serif;ove
         <span style="width: 14px; height: 14px; border-radius: 50%; border: 2px solid #6E5B85; box-sizing: border-box"></span>
       </div>
       <button onClick="{{unlock}}" style="min-height: 52px; width: 100%; border: 0; border-radius: 16px; background: #FFB59E; color: #2A1A16; font-size: 16px; font-weight: 800; cursor: pointer">Unlock with Face ID</button>
-      <a href="Main.dc.html" style="font-size: 13px; color: #C9BCD8; padding: 12px">Back to Bloom</a>
+      <a href="Main.dc.html" style="font-size: 13px; color: #C9BCD8; padding: 12px">Back to Nneka</a>
     </div>
   </sc-if>
 
@@ -376,7 +376,7 @@ body{background:#EAE3F1;font-family:'Plus Jakarta Sans',system-ui,sans-serif;ove
 
     <a href="Vault.dc.html" style="background: #241B2F; color: #fff; border-radius: 18px; padding: 16px; display: flex; flex-direction: column; gap: 4px">
       <span style="font-weight: 700; font-size: 15px">Feeling unsafe at home?</span>
-      <span style="font-size: 13px; color: #D9CDE6; line-height: 1.45">Talk to a trained domestic-abuse counsellor. Calls show up as “Bloom Wellness” on your bill.</span>
+      <span style="font-size: 13px; color: #D9CDE6; line-height: 1.45">Talk to a trained domestic-abuse counsellor. Calls show up as “Nneka Wellness” on your bill.</span>
     </a>
   </div>
 </div></template>
@@ -388,7 +388,7 @@ body{background:#EAE3F1;font-family:'Plus Jakarta Sans',system-ui,sans-serif;ove
       </a>
       <div>
         <h1 style="margin: 0; font-size: 24px; font-weight: 800">Guides</h1>
-        <div style="font-size: 12px; color: #6B5F78">Reviewed by Bloom midwives</div>
+        <div style="font-size: 12px; color: #6B5F78">Reviewed by Nneka midwives</div>
       </div>
     </div>
 
@@ -494,7 +494,7 @@ body{background:#EAE3F1;font-family:'Plus Jakarta Sans',system-ui,sans-serif;ove
     </div>
 
     <div style="background: #E3F1EC; border-radius: 16px; padding: 14px; font-size: 13px; line-height: 1.5; color: #1F4D3A">
-      <strong>Stay safe:</strong> your address is never shown. Arrange pickup in chat and meet at a public place or a Bloom partner clinic.
+      <strong>Stay safe:</strong> your address is never shown. Arrange pickup in chat and meet at a public place or a Nneka partner clinic.
     </div>
   </div>
 
@@ -558,7 +558,7 @@ body{background:#EAE3F1;font-family:'Plus Jakarta Sans',system-ui,sans-serif;ove
       <div class="stagger" style="display: flex; flex-direction: column; gap: 14px">
         <div style="background: #5B2A86; color: #fff; border-radius: 20px; padding: 18px; position: relative; overflow: hidden; isolation: isolate; flex-shrink: 0">
       <svg aria-hidden="true" width="130" height="84" viewBox="0 0 156 100" style="position: absolute; right: -16px; top: -12px; z-index: -1; opacity: .35"><path d="M150 6 C118 14 96 26 74 44 C56 58 34 66 6 70" fill="none" stroke="#7A4A3A" stroke-width="3" stroke-linecap="round"></path><path d="M96 28 C92 42 96 56 104 70" fill="none" stroke="#7A4A3A" stroke-width="2" stroke-linecap="round"></path><path d="M52 60 C46 72 48 82 54 92" fill="none" stroke="#7A4A3A" stroke-width="1.6" stroke-linecap="round"></path><g transform="translate(120 14) scale(1.15) rotate(10)"><path d="M0 -1.2 C-3.2 -3.6 -4.2 -8 -1.6 -10.6 L0 -9.2 L1.6 -10.6 C4.2 -8 3.2 -3.6 0 -1.2z" fill="#FBC6D4" transform="rotate(0)"></path><path d="M0 -1.2 C-3.2 -3.6 -4.2 -8 -1.6 -10.6 L0 -9.2 L1.6 -10.6 C4.2 -8 3.2 -3.6 0 -1.2z" fill="#FBC6D4" transform="rotate(72)"></path><path d="M0 -1.2 C-3.2 -3.6 -4.2 -8 -1.6 -10.6 L0 -9.2 L1.6 -10.6 C4.2 -8 3.2 -3.6 0 -1.2z" fill="#FBC6D4" transform="rotate(144)"></path><path d="M0 -1.2 C-3.2 -3.6 -4.2 -8 -1.6 -10.6 L0 -9.2 L1.6 -10.6 C4.2 -8 3.2 -3.6 0 -1.2z" fill="#FBC6D4" transform="rotate(216)"></path><path d="M0 -1.2 C-3.2 -3.6 -4.2 -8 -1.6 -10.6 L0 -9.2 L1.6 -10.6 C4.2 -8 3.2 -3.6 0 -1.2z" fill="#FBC6D4" transform="rotate(288)"></path><circle r="2.2" fill="#F48FB1"></circle><circle r="1" fill="#C2185B"></circle></g><g transform="translate(86 34) scale(1) rotate(40)"><path d="M0 -1.2 C-3.2 -3.6 -4.2 -8 -1.6 -10.6 L0 -9.2 L1.6 -10.6 C4.2 -8 3.2 -3.6 0 -1.2z" fill="#FBC6D4" transform="rotate(0)"></path><path d="M0 -1.2 C-3.2 -3.6 -4.2 -8 -1.6 -10.6 L0 -9.2 L1.6 -10.6 C4.2 -8 3.2 -3.6 0 -1.2z" fill="#FBC6D4" transform="rotate(72)"></path><path d="M0 -1.2 C-3.2 -3.6 -4.2 -8 -1.6 -10.6 L0 -9.2 L1.6 -10.6 C4.2 -8 3.2 -3.6 0 -1.2z" fill="#FBC6D4" transform="rotate(144)"></path><path d="M0 -1.2 C-3.2 -3.6 -4.2 -8 -1.6 -10.6 L0 -9.2 L1.6 -10.6 C4.2 -8 3.2 -3.6 0 -1.2z" fill="#FBC6D4" transform="rotate(216)"></path><path d="M0 -1.2 C-3.2 -3.6 -4.2 -8 -1.6 -10.6 L0 -9.2 L1.6 -10.6 C4.2 -8 3.2 -3.6 0 -1.2z" fill="#FBC6D4" transform="rotate(288)"></path><circle r="2.2" fill="#F48FB1"></circle><circle r="1" fill="#C2185B"></circle></g><g transform="translate(104 70) scale(0.95) rotate(-20)"><path d="M0 -1.2 C-3.2 -3.6 -4.2 -8 -1.6 -10.6 L0 -9.2 L1.6 -10.6 C4.2 -8 3.2 -3.6 0 -1.2z" fill="#FBC6D4" transform="rotate(0)"></path><path d="M0 -1.2 C-3.2 -3.6 -4.2 -8 -1.6 -10.6 L0 -9.2 L1.6 -10.6 C4.2 -8 3.2 -3.6 0 -1.2z" fill="#FBC6D4" transform="rotate(72)"></path><path d="M0 -1.2 C-3.2 -3.6 -4.2 -8 -1.6 -10.6 L0 -9.2 L1.6 -10.6 C4.2 -8 3.2 -3.6 0 -1.2z" fill="#FBC6D4" transform="rotate(144)"></path><path d="M0 -1.2 C-3.2 -3.6 -4.2 -8 -1.6 -10.6 L0 -9.2 L1.6 -10.6 C4.2 -8 3.2 -3.6 0 -1.2z" fill="#FBC6D4" transform="rotate(216)"></path><path d="M0 -1.2 C-3.2 -3.6 -4.2 -8 -1.6 -10.6 L0 -9.2 L1.6 -10.6 C4.2 -8 3.2 -3.6 0 -1.2z" fill="#FBC6D4" transform="rotate(288)"></path><circle r="2.2" fill="#F48FB1"></circle><circle r="1" fill="#C2185B"></circle></g><g transform="translate(60 52) scale(1.1) rotate(5)"><path d="M0 -1.2 C-3.2 -3.6 -4.2 -8 -1.6 -10.6 L0 -9.2 L1.6 -10.6 C4.2 -8 3.2 -3.6 0 -1.2z" fill="#FBC6D4" transform="rotate(0)"></path><path d="M0 -1.2 C-3.2 -3.6 -4.2 -8 -1.6 -10.6 L0 -9.2 L1.6 -10.6 C4.2 -8 3.2 -3.6 0 -1.2z" fill="#FBC6D4" transform="rotate(72)"></path><path d="M0 -1.2 C-3.2 -3.6 -4.2 -8 -1.6 -10.6 L0 -9.2 L1.6 -10.6 C4.2 -8 3.2 -3.6 0 -1.2z" fill="#FBC6D4" transform="rotate(144)"></path><path d="M0 -1.2 C-3.2 -3.6 -4.2 -8 -1.6 -10.6 L0 -9.2 L1.6 -10.6 C4.2 -8 3.2 -3.6 0 -1.2z" fill="#FBC6D4" transform="rotate(216)"></path><path d="M0 -1.2 C-3.2 -3.6 -4.2 -8 -1.6 -10.6 L0 -9.2 L1.6 -10.6 C4.2 -8 3.2 -3.6 0 -1.2z" fill="#FBC6D4" transform="rotate(288)"></path><circle r="2.2" fill="#F48FB1"></circle><circle r="1" fill="#C2185B"></circle></g><g transform="translate(30 64) scale(0.85) rotate(30)"><path d="M0 -1.2 C-3.2 -3.6 -4.2 -8 -1.6 -10.6 L0 -9.2 L1.6 -10.6 C4.2 -8 3.2 -3.6 0 -1.2z" fill="#FBC6D4" transform="rotate(0)"></path><path d="M0 -1.2 C-3.2 -3.6 -4.2 -8 -1.6 -10.6 L0 -9.2 L1.6 -10.6 C4.2 -8 3.2 -3.6 0 -1.2z" fill="#FBC6D4" transform="rotate(72)"></path><path d="M0 -1.2 C-3.2 -3.6 -4.2 -8 -1.6 -10.6 L0 -9.2 L1.6 -10.6 C4.2 -8 3.2 -3.6 0 -1.2z" fill="#FBC6D4" transform="rotate(144)"></path><path d="M0 -1.2 C-3.2 -3.6 -4.2 -8 -1.6 -10.6 L0 -9.2 L1.6 -10.6 C4.2 -8 3.2 -3.6 0 -1.2z" fill="#FBC6D4" transform="rotate(216)"></path><path d="M0 -1.2 C-3.2 -3.6 -4.2 -8 -1.6 -10.6 L0 -9.2 L1.6 -10.6 C4.2 -8 3.2 -3.6 0 -1.2z" fill="#FBC6D4" transform="rotate(288)"></path><circle r="2.2" fill="#F48FB1"></circle><circle r="1" fill="#C2185B"></circle></g><g transform="translate(54 92) scale(0.7) rotate(15)"><path d="M0 -1.2 C-3.2 -3.6 -4.2 -8 -1.6 -10.6 L0 -9.2 L1.6 -10.6 C4.2 -8 3.2 -3.6 0 -1.2z" fill="#FBC6D4" transform="rotate(0)"></path><path d="M0 -1.2 C-3.2 -3.6 -4.2 -8 -1.6 -10.6 L0 -9.2 L1.6 -10.6 C4.2 -8 3.2 -3.6 0 -1.2z" fill="#FBC6D4" transform="rotate(72)"></path><path d="M0 -1.2 C-3.2 -3.6 -4.2 -8 -1.6 -10.6 L0 -9.2 L1.6 -10.6 C4.2 -8 3.2 -3.6 0 -1.2z" fill="#FBC6D4" transform="rotate(144)"></path><path d="M0 -1.2 C-3.2 -3.6 -4.2 -8 -1.6 -10.6 L0 -9.2 L1.6 -10.6 C4.2 -8 3.2 -3.6 0 -1.2z" fill="#FBC6D4" transform="rotate(216)"></path><path d="M0 -1.2 C-3.2 -3.6 -4.2 -8 -1.6 -10.6 L0 -9.2 L1.6 -10.6 C4.2 -8 3.2 -3.6 0 -1.2z" fill="#FBC6D4" transform="rotate(288)"></path><circle r="2.2" fill="#F48FB1"></circle><circle r="1" fill="#C2185B"></circle></g><circle cx="140" cy="20" r="2.6" fill="#F8A5BE"></circle><circle cx="18" cy="74" r="2.2" fill="#F8A5BE"></circle><circle cx="74" cy="50" r="2" fill="#F8A5BE"></circle></svg>
-          <div style="font-size: 18px; font-weight: 800">Become a Bloom volunteer</div>
+          <div style="font-size: 18px; font-weight: 800">Become a Nneka volunteer</div>
           <div style="font-size: 13px; color: #E6D9F2; margin-top: 6px; line-height: 1.5">Be a friendly voice on the phone, or walk beside a mum to her antenatal visits. First read our volunteer guide and pass a 30-question quiz (24 to pass, 2 attempts), then an ID check and short training.</div>
         </div>
 
@@ -601,7 +601,7 @@ body{background:#EAE3F1;font-family:'Plus Jakarta Sans',system-ui,sans-serif;ove
           <div style="width: 52px; height: 52px; border-radius: 50%; background: {{sheetTint}}; display: flex; align-items: center; justify-content: center; font-weight: 800; color: #5B2A86; flex: none">{{sheetInitials}}</div>
           <div style="flex: 1; min-width: 0">
             <div style="font-size: 18px; font-weight: 800">Chat with {{sheetName}}</div>
-            <div style="font-size: 13px; color: #2E7D5B; font-weight: 700">Verified Bloom volunteer · on WhatsApp</div>
+            <div style="font-size: 13px; color: #2E7D5B; font-weight: 700">Verified Nneka volunteer · on WhatsApp</div>
           </div>
         </div>
         <div style="background: #E8F5EC; border-radius: 16px 16px 16px 4px; padding: 12px 14px; font-size: 14px; line-height: 1.45; color: #1F3B2A">{{sheetMsg}}</div>
@@ -730,10 +730,10 @@ body{background:#EAE3F1;font-family:'Plus Jakarta Sans',system-ui,sans-serif;ove
       </a>
       <div>
         <h1 style="margin: 0; font-size: 24px; font-weight: 800">Disguise mode</h1>
-        <div style="font-size: 12px; color: #6B5F78">Hide Bloom behind an everyday app</div>
+        <div style="font-size: 12px; color: #6B5F78">Hide Nneka behind an everyday app</div>
       </div>
     </div>
-    <p style="margin: 0; font-size: 14px; line-height: 1.5; color: #4A3F57">On your home screen Bloom will look and work like the app you choose. Only your secret code opens Bloom.</p>
+    <p style="margin: 0; font-size: 14px; line-height: 1.5; color: #4A3F57">On your home screen Nneka will look and work like the app you choose. Only your secret code opens Nneka.</p>
     <div class="stagger" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px">
       <sc-for list="{{options}}" as="o" hint-placeholder-count="4">
         <button onClick="{{o.pick}}" style="{{o.style}}">
@@ -759,7 +759,7 @@ body{background:#EAE3F1;font-family:'Plus Jakarta Sans',system-ui,sans-serif;ove
   <sc-if value="{{showCalc}}" hint-placeholder-val="{{false}}">
   <div class="rise" style="flex: 1; background: #17141C; color: #fff; display: flex; flex-direction: column; justify-content: flex-end; padding: 24px 18px 34px; gap: 14px">
     <sc-if value="{{unlocked}}" hint-placeholder-val="{{false}}">
-      <a href="Main.dc.html" class="pop" style="align-self: stretch; min-height: 56px; border-radius: 18px; background: #5B2A86; color: #fff; font-weight: 800; font-size: 16px; display: flex; align-items: center; justify-content: center">Code accepted · Open Bloom</a>
+      <a href="Main.dc.html" class="pop" style="align-self: stretch; min-height: 56px; border-radius: 18px; background: #5B2A86; color: #fff; font-weight: 800; font-size: 16px; display: flex; align-items: center; justify-content: center">Code accepted · Open Nneka</a>
     </sc-if>
     <div style="text-align: right; font-size: 72px; font-weight: 300; line-height: 1.1; overflow: hidden; white-space: nowrap; font-variant-numeric: tabular-nums" aria-live="polite">{{display}}</div>
     <div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px">
@@ -779,12 +779,12 @@ body{background:#EAE3F1;font-family:'Plus Jakarta Sans',system-ui,sans-serif;ove
       </a>
       <div style="width: 44px; height: 44px; border-radius: 50%; background: #5B2A86; display: flex; align-items: center; justify-content: center; flex: none" class="pop"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#FFB59E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"></path><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"></path></svg></div>
       <div style="flex: 1; min-width: 0">
-        <h1 style="margin: 0; font-size: 18px; font-weight: 800">Bloom Companion</h1>
+        <h1 style="margin: 0; font-size: 18px; font-weight: 800">Nneka Companion</h1>
         <div style="font-size: 12px; color: #2E7D5B; font-weight: 600"><span class="pulse" style="display: inline-block">●</span> Morning check-in</div>
       </div>
       <button onClick="{{toggleMem}}" style="min-height: 44px; border: 0; border-radius: 12px; background: #EDE6F3; color: #5B2A86; font-size: 12px; font-weight: 800; padding: 0 12px; cursor: pointer">{{memLabel}}</button>
     </div>
-    <div style="font-size: 11.5px; color: #6B5F78; line-height: 1.4">Bloom Companion is an AI. It remembers what you tell it so you never repeat yourself, but it doesn't replace your midwife or doctor.</div>
+    <div style="font-size: 11.5px; color: #6B5F78; line-height: 1.4">Nneka Companion is an AI. It remembers what you tell it so you never repeat yourself, but it doesn't replace your midwife or doctor.</div>
   </header>
 
   <sc-if value="{{showMem}}" hint-placeholder-val="{{false}}">
@@ -839,7 +839,7 @@ body{background:#EAE3F1;font-family:'Plus Jakarta Sans',system-ui,sans-serif;ove
   </div>
 </div></template>
 <script>
-/* Tiny runtime that plays the Bloom design screens in a normal browser.
+/* Tiny runtime that plays the Nneka design screens in a normal browser.
    Supports what the screens use: {{ path }} holes, <sc-for>, <sc-if>,
    onClick / onChange handlers, links between screens, and DCLogic classes. */
 
@@ -1263,7 +1263,7 @@ class Component extends DCLogic {
     vols.forEach((v, i) => { v.chat = () => open(i, 2); });
     const c = this.state.chat;
     const cv = c == null ? null : vols[c];
-    const msg = cv ? 'Hi ' + cv.name.split(' ')[0] + ', I found you on Bloom. ' + needs[this.state.need] : '';
+    const msg = cv ? 'Hi ' + cv.name.split(' ')[0] + ', I found you on Nneka. ' + needs[this.state.need] : '';
     return {
       hasChat: !!cv,
       sheetName: cv ? cv.name : '', sheetFirst: cv ? cv.name.split(' ')[0] : '', sheetInitials: cv ? cv.initials : '', sheetTint: cv ? cv.tint : '#fff', sheetMsg: msg,
@@ -1287,7 +1287,7 @@ class Component extends DCLogic {
   constructor(p) { super(p); this.state = { sent: false }; }
   renderVals() {
     const sent = this.state.sent;
-    const people = [['Mama (Mum)', 'Family', 'M', '#FFE9E2'], ['Tolu', 'Best friend', 'T', '#E3F1EC'], ['Bisi O.', 'Bloom volunteer', 'B', '#EDE6F3']];
+    const people = [['Mama (Mum)', 'Family', 'M', '#FFE9E2'], ['Tolu', 'Best friend', 'T', '#E3F1EC'], ['Bisi O.', 'Nneka volunteer', 'B', '#EDE6F3']];
     return {
       sent, idle: !sent,
       send: () => this.setState({ sent: true }),

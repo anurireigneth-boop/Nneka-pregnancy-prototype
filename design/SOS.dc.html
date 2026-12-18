@@ -90,7 +90,7 @@ class Component extends DCLogic {
   constructor(p) { super(p); this.state = { sent: false }; }
   renderVals() {
     const sent = this.state.sent;
-    const people = [['Mama (Mum)', 'Family', 'M', '#FFE9E2'], ['Tolu', 'Best friend', 'T', '#E3F1EC'], ['Bisi O.', 'Bloom volunteer', 'B', '#EDE6F3']];
+    const people = [['Mama (Mum)', 'Family', 'M', '#FFE9E2'], ['Tolu', 'Best friend', 'T', '#E3F1EC'], ['Bisi O.', 'Nneka volunteer', 'B', '#EDE6F3']];
     return {
       sent, idle: !sent,
       send: () => this.setState({ sent: true }),

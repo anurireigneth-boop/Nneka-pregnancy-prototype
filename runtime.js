@@ -1,4 +1,4 @@
-/* Tiny runtime that plays the Bloom design screens in a normal browser.
+/* Tiny runtime that plays the Nneka design screens in a normal browser.
    Supports what the screens use: {{ path }} holes, <sc-for>, <sc-if>,
    onClick / onChange handlers, links between screens, and DCLogic classes. */
 

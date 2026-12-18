@@ -4,7 +4,7 @@
     "v": 1,
     "at": "2026-12-17T22:30:00Z"
   },
-  "title": "Bloom pregnancy app UX",
+  "title": "Nneka pregnancy app UX",
   "launch": {
     "view": "canvas"
   },
@@ -103,7 +103,7 @@
       "y": 0,
       "w": 390,
       "h": 844,
-      "title": "11 · Bloom Companion (AI check-in)",
+      "title": "11 · Nneka Companion (AI check-in)",
       "is_interactive": true
     }
   },
@@ -125,7 +125,7 @@
     "title": {
       "x": -470,
       "y": -300,
-      "text": "Bloom: community, safety & care for pregnant women",
+      "text": "Nneka: community, safety & care for pregnant women",
       "kind": "title1",
       "maxW": 5560,
       "w": 240

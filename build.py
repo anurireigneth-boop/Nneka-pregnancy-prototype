@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build a standalone index.html from the Bloom design screens in design/.
+"""Build a standalone index.html from the Nneka design screens in design/.
 
 Each design/*.dc.html screen holds markup (with {{ }} holes, <sc-for>, <sc-if>),
 styles in <helmet>, and a small `class Component extends DCLogic` script.
@@ -36,14 +36,14 @@ for f in order:
     code = re.search(r"<script[^>]*data-dc-script[^>]*>(.*?)</script>", src, re.S).group(1)
     scripts.append(f"screens[{json.dumps(name)}] = (function () {{\n{code.strip()}\nreturn Component;\n}})();")
 
-title = canvas.get("title", "Bloom")
+title = canvas.get("title", "Nneka")
 out = f"""<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Bloom: pregnancy app prototype</title>
-<meta name="description" content="Interactive prototype of Bloom, a community, care and safety app for pregnant women.">
+<title>Nneka: pregnancy app prototype</title>
+<meta name="description" content="Interactive prototype of Nneka, a community, care and safety app for pregnant women.">
 <meta name="theme-color" content="#5B2A86">
 {chr(10).join(links)}
 <style>
@@ -63,7 +63,7 @@ body{{background:#EAE3F1;font-family:'Plus Jakarta Sans',system-ui,sans-serif;ov
 <div id="stage">
   <div id="phone"></div>
   <div id="info">
-    <h1>Bloom</h1>
+    <h1>Nneka</h1>
     <p>A community, care and safety app for pregnant women. This is an interactive prototype: tap around as if it were the real app.</p>
     <p>Try the SOS button, unlock the Safe Vault, time a contraction, or open the shield icon and try the calculator disguise (type <kbd>1234</kbd> then <kbd>=</kbd>).</p>
   </div>
