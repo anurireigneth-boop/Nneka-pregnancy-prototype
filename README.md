@@ -1,11 +1,13 @@
 # bloom-pregnancy-prototype
 
+**Nneka** is a pregnancy support app for mums anywhere in the world. Her phone number sets her country, so she joins circles of mums in her own country and sees local languages, care and emergency numbers. Nigeria is the first launch market.
+
 
 ## Sign-up flow (design)
 
 ![Nneka sign-up flow](docs/sign-up/Nneka-sign-up-flow.png)
 
-A planned sign-up of 8 steps, about a minute: phone **or** email with a one-time code (no password),
+A planned sign-up of 8 steps, about a minute: phone **or** email with a one-time code (no password; the phone number's country code sets her country, email users pick theirs),
 a nickname instead of a real name, due date (which picks her week and circle), language and preferences,
 optional privacy settings (private PIN, calculator disguise, trusted contacts, hidden notification text),
 and a community promise. Codes sent by text or email never mention Nneka.
